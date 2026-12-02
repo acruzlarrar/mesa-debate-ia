@@ -110,7 +110,7 @@ Si algo falla, la respuesta tiene `ok: false`, un `error` con `codigo`, `proveed
 | HTTP | Código | Causa |
 | --- | --- | --- |
 | 400 | `entrada_invalida` | Pregunta vacía o demasiado larga, perfil desconocido o JSON incorrecto |
-| 500 | `configuracion` | Falta una clave en el servidor |
+| 500 | `configuracion` | Falta una clave en el servidor o está mal copiada |
 | 500 | `error_interno` | Fallo inesperado del servidor |
 | 502 | `error_proveedor` | El proveedor ha devuelto un error |
 | 502 | `respuesta_invalida` | El proveedor ha respondido con un formato inesperado |

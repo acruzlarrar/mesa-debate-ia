@@ -19,8 +19,15 @@ const entorno = {
       ollama: process.env.OLLAMA_MODEL || "deepseek-r1:8b",
     })[p],
   clave: (p: Participante) =>
-    p === "openai" ? process.env.OPENAI_API_KEY : process.env.MISTRAL_API_KEY,
-  ollamaUrl: () => process.env.OLLAMA_URL || "http://127.0.0.1:11434",
+    (p === "openai"
+      ? process.env.OPENAI_API_KEY
+      : process.env.MISTRAL_API_KEY
+    )?.trim(),
+  // Sin espacios ni barra final, que se cuelan al copiar la dirección
+  ollamaUrl: () =>
+    process.env.OLLAMA_URL?.trim().replace(/\/+$/, "") ||
+    "http://127.0.0.1:11434",
+  ollamaToken: () => process.env.OLLAMA_TOKEN?.trim(),
   timeout: (p: Proveedor) =>
     p === "ollama"
       ? Number(process.env.TIMEOUT_OLLAMA_MS) || 285_000
@@ -29,16 +36,30 @@ const entorno = {
 
 export const modeloDe = entorno.modelo
 
-/** Falla antes de empezar si falta una clave, para no gastar llamadas. */
+// Con un salto de línea o «••••» pegados por error, fetch falla sin enviar nada
+const malCopiada = (clave: string) => !/^[!-~]+$/.test(clave)
+
+/** Falla antes de empezar si una clave falta o está mal, para no gastar llamadas. */
 export function comprobarClaves() {
   for (const p of ["openai", "mistral"] as const) {
-    if (!entorno.clave(p)) {
+    const clave = entorno.clave(p)
+    if (!clave || malCopiada(clave)) {
       throw new ErrorDebate(
         "configuracion",
         p,
-        `Falta la clave de ${NOMBRES[p]} en el entorno del servidor.`
+        clave
+          ? `La clave de ${NOMBRES[p]} está mal copiada en el entorno del servidor: contiene espacios, saltos de línea o símbolos.`
+          : `Falta la clave de ${NOMBRES[p]} en el entorno del servidor.`
       )
     }
+  }
+  const token = entorno.ollamaToken()
+  if (token && malCopiada(token)) {
+    throw new ErrorDebate(
+      "configuracion",
+      "ollama",
+      "OLLAMA_TOKEN está mal copiado en el entorno del servidor: contiene espacios, saltos de línea o símbolos."
+    )
   }
 }
 
@@ -211,7 +232,7 @@ export async function pedirAOllama(
       prompt: `<｜begin▁of▁sentence｜>${sinMarcas(instrucciones)}<｜User｜>${sinMarcas(entrada)}<｜Assistant｜><think>\n\n</think>\n\n`,
     },
     // Solo hace falta si Ollama está detrás del túnel (scripts/tunel.mjs)
-    { clave: process.env.OLLAMA_TOKEN, senal }
+    { clave: entorno.ollamaToken(), senal }
   )) as { response?: unknown } | null
   return exigirTexto("ollama", datos?.response)
 }

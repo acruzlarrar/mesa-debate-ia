@@ -256,6 +256,28 @@ describe("fallos de integración", () => {
     expect(llamadas).toHaveLength(0)
   })
 
+  it.each([
+    ["OPENAI_API_KEY", "openai", "sk-secreta\nOTRA=1"],
+    ["MISTRAL_API_KEY", "mistral", "••••••"],
+    ["OLLAMA_TOKEN", "ollama", "secreta con espacios"],
+  ])("%s mal copiada: lo dice sin mostrarla", async (variable, proveedor, valor) => {
+    vi.stubEnv(variable, valor)
+    const { estado, json } = await enviar(valida)
+    expect(estado).toBe(500)
+    expect(json.error).toMatchObject({ codigo: "configuracion", proveedor })
+    expect(json.error.mensaje).toContain("mal copiad")
+    expect(JSON.stringify(json)).not.toContain("secreta")
+    expect(llamadas).toHaveLength(0)
+  })
+
+  it("ignora los espacios y la barra final que se cuelan al pegar", async () => {
+    vi.stubEnv("OPENAI_API_KEY", `${CLAVES.openai}\n`)
+    vi.stubEnv("OLLAMA_URL", " https://tunel.example/ \n")
+    const { estado } = await enviar(valida)
+    expect(estado).toBe(200)
+    expect(llamadas[4].url).toBe("https://tunel.example/api/generate")
+  })
+
   it("el registro no contiene claves", async () => {
     await enviar(valida)
     const registro = JSON.stringify(vi.mocked(console.log).mock.calls)
