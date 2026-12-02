@@ -71,6 +71,7 @@ export const GESTO_DE_PERFIL: Record<PerfilId, GestoId> = {
 export const MAX_PREGUNTA = 500
 
 export type Participante = "openai" | "mistral"
+export type Hablante = Participante | "deepseek"
 export type Proveedor = Participante | "ollama"
 
 export const NOMBRES: Record<Proveedor, string> = {

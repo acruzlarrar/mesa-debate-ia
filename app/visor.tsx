@@ -5,20 +5,23 @@ import {
   CloseIcon,
   Heading,
   Sheet,
+  SoundIcon,
   StickyNote,
   Tag,
 } from "@plop-ui/react"
-import { useCallback, useEffect, useState, type ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 
 import {
   GESTOS,
   NOMBRES,
   PERFILES,
+  type Hablante,
   type Sintesis,
   type Turno,
 } from "@/lib/debate"
-import { ACCIONES, Avatar, type Hablante } from "./avatar"
+import { ACCIONES, Avatar } from "./avatar"
 import { Boton } from "./boton"
+import { hayVoz, useLectura, type ControlLectura } from "./lectura"
 
 type Filtro = "todos" | Hablante
 
@@ -29,12 +32,6 @@ const FILTROS: Record<Filtro, string> = {
   deepseek: "DeepSeek",
 }
 
-/** Tiempo para leer un turno: unas 240 palabras por minuto y un margen. */
-function duracion(paso: Turno | Sintesis) {
-  const texto = "texto" in paso ? paso.texto : ""
-  return 3000 + texto.split(/\s+/).length * 250
-}
-
 /**
  * Recorre un debate ya recibido, sin más peticiones. Cada debate monta un visor
  * nuevo, así que el turno, el filtro y la reproducción empiezan de cero.
@@ -43,14 +40,22 @@ export function Visor({
   pregunta,
   turnos,
   sintesis,
+  conVoz,
+  alCambiarVoz,
 }: {
   pregunta: string
   turnos: Turno[]
   sintesis?: Sintesis
+  conVoz: boolean
+  alCambiarVoz: (conVoz: boolean) => void
 }) {
   const [filtro, setFiltro] = useState<Filtro>("todos")
   const [indice, setIndice] = useState(0)
   const [reproduciendo, setReproduciendo] = useState(false)
+  // Último turno leído hasta el final
+  const [leido, setLeido] = useState<Turno | Sintesis>()
+  const [vuelta, setVuelta] = useState(0)
+  const [aviso, setAviso] = useState("")
 
   const todos = sintesis ? [...turnos, sintesis] : turnos
   const filtrar = (f: Filtro) =>
@@ -59,24 +64,41 @@ export function Visor({
   const paso = visibles[indice]
   const ultimo = visibles.length - 1
 
-  const ms = duracion(paso)
+  function ir(n: number) {
+    setIndice(n)
+    setLeido(undefined)
+  }
 
-  const ir = useCallback(
-    (n: number) => {
-      setIndice(n)
-      if (n >= ultimo) setReproduciendo(false)
+  function reproducir() {
+    // Ya no queda nada por leer: se vuelve a empezar
+    if (leido === paso && indice === ultimo) {
+      ir(0)
+      setVuelta(vuelta + 1) // monta los turnos de nuevo, sin subrayar
+    }
+    setReproduciendo(true)
+  }
+
+  const lectura: ControlLectura = {
+    leyendo: reproduciendo,
+    conVoz,
+    alTerminar() {
+      if (indice < ultimo) return ir(indice + 1)
+      setReproduciendo(false)
+      setLeido(paso)
     },
-    [ultimo]
-  )
-
-  useEffect(() => {
-    if (!reproduciendo) return
-    const reloj = setTimeout(() => ir(indice + 1), ms)
-    return () => clearTimeout(reloj)
-  }, [reproduciendo, indice, ms, ir])
+    alFallarVoz(motivo) {
+      alCambiarVoz(false)
+      setAviso(`${motivo} La lectura sigue en silencio.`)
+    },
+  }
 
   return (
-    <section className="debate" aria-label="Debate">
+    <section
+      className="debate"
+      aria-label="Debate"
+      // Para que un lector de pantalla no hable a la vez que la voz
+      aria-live={reproduciendo && conVoz ? "off" : undefined}
+    >
       <Heading level={2}>Debate</Heading>
       <p className="pregunta">{pregunta}</p>
 
@@ -108,44 +130,65 @@ export function Visor({
         <Boton inactivo={indice === ultimo} onClick={() => ir(indice + 1)}>
           Siguiente
         </Boton>
-        <Boton
-          inactivo={ultimo === 0}
-          onClick={() => {
-            // Al final del debate, vuelve a empezar
-            if (!reproduciendo && indice === ultimo) setIndice(0)
-            setReproduciendo(!reproduciendo)
-          }}
-        >
-          {reproduciendo ? "Pausar" : "Reproducir"}
-        </Boton>
+        <div className="lector">
+          {hayVoz() && (
+            <Boton
+              aria-pressed={conVoz}
+              onClick={() => {
+                setAviso("")
+                alCambiarVoz(!conVoz)
+                if (!conVoz) reproducir()
+              }}
+            >
+              <SoundIcon off={!conVoz} /> Con voz
+            </Boton>
+          )}
+          <Boton
+            onClick={() =>
+              reproduciendo ? setReproduciendo(false) : reproducir()
+            }
+          >
+            {reproduciendo ? "Pausar" : "Reproducir"}
+          </Boton>
+        </div>
       </div>
 
-      <div className="pista" aria-hidden="true">
-        {reproduciendo && (
-          <span
-            key={`${filtro}-${indice}`}
-            style={{ animationDuration: `${ms}ms` }}
-          />
-        )}
-      </div>
+      <p className="aviso" role="status">
+        {aviso}
+      </p>
 
       {"texto" in paso ? (
-        <Intervencion key={paso.orden} turno={paso} />
+        <Intervencion
+          key={`${vuelta}-${paso.orden}`}
+          turno={paso}
+          lectura={lectura}
+        />
       ) : (
-        <Conclusion key="sintesis" sintesis={paso} />
+        <Conclusion
+          key={`${vuelta}-sintesis`}
+          sintesis={paso}
+          lectura={lectura}
+        />
       )}
     </section>
   )
 }
 
-function Intervencion({ turno }: { turno: Turno }) {
+function Intervencion({
+  turno,
+  lectura,
+}: {
+  turno: Turno
+  lectura: ControlLectura
+}) {
+  const texto = useLectura(turno.hablante, [turno.texto], lectura)
   return (
     <article className={`turno ${turno.hablante}`}>
       <Avatar
         quien={turno.hablante}
         perfil={turno.perfil}
         accion={ACCIONES[turno.gesto]}
-        habla
+        leyendo={lectura.leyendo}
       />
       <StickyNote
         className="papel nota"
@@ -158,7 +201,7 @@ function Intervencion({ turno }: { turno: Turno }) {
             {GESTOS[turno.gesto]}
           </Tag>
         </div>
-        <p>{turno.texto}</p>
+        <p>{texto(0)}</p>
       </StickyNote>
     </article>
   )
@@ -170,12 +213,39 @@ function accionModeradora({ acuerdos, desacuerdos }: Sintesis) {
   return acuerdos.length >= desacuerdos.length ? "success" : "affirm"
 }
 
-function Conclusion({ sintesis }: { sintesis: Sintesis }) {
+const oNinguno = (elementos: string[]) =>
+  elementos.length ? elementos : ["No se ha señalado ninguno."]
+
+function Conclusion({
+  sintesis,
+  lectura,
+}: {
+  sintesis: Sintesis
+  lectura: ControlLectura
+}) {
+  const acuerdos = oNinguno(sintesis.acuerdos)
+  const desacuerdos = oNinguno(sintesis.desacuerdos)
+  const bloques = [
+    "Acuerdos",
+    ...acuerdos,
+    "Desacuerdos",
+    ...desacuerdos,
+    "Cuestión abierta",
+    sintesis.cuestionAbierta,
+  ]
+  const texto = useLectura("deepseek", bloques, lectura)
+  const segundaLista = 1 + acuerdos.length
+  const cuestion = bloques.length - 2
+
   return (
     <article>
       <Sheet className="papel sintesis" tape="periwinkle" tilt={-0.3}>
         <div className="cabecera">
-          <Avatar quien="deepseek" accion={accionModeradora(sintesis)} habla />
+          <Avatar
+            quien="deepseek"
+            accion={accionModeradora(sintesis)}
+            leyendo={lectura.leyendo}
+          />
           <div>
             <Heading level={3} scribble>
               Síntesis
@@ -185,19 +255,19 @@ function Conclusion({ sintesis }: { sintesis: Sintesis }) {
         </div>
         <div className="columnas">
           <Lista
-            titulo="Acuerdos"
-            icono={<CheckIcon />}
-            elementos={sintesis.acuerdos}
+            titulo={texto(0)}
+            icono={sintesis.acuerdos.length > 0 && <CheckIcon />}
+            elementos={acuerdos.map((_, i) => texto(1 + i))}
           />
           <Lista
-            titulo="Desacuerdos"
-            icono={<CloseIcon />}
-            elementos={sintesis.desacuerdos}
+            titulo={texto(segundaLista)}
+            icono={sintesis.desacuerdos.length > 0 && <CloseIcon />}
+            elementos={desacuerdos.map((_, i) => texto(segundaLista + 1 + i))}
           />
         </div>
         <StickyNote className="papel nota cuestion" tilt={0.5}>
-          <Heading level={4}>Cuestión abierta</Heading>
-          <p>{sintesis.cuestionAbierta}</p>
+          <Heading level={4}>{texto(cuestion)}</Heading>
+          <p>{texto(cuestion + 1)}</p>
         </StickyNote>
       </Sheet>
     </article>
@@ -209,14 +279,15 @@ function Lista({
   icono,
   elementos,
 }: {
-  titulo: string
+  titulo: ReactNode
+  /** Sin él no hay lista, solo la frase que dice que está vacía */
   icono: ReactNode
-  elementos: string[]
+  elementos: ReactNode[]
 }) {
   return (
     <div className="lista">
       <Heading level={4}>{titulo}</Heading>
-      {elementos.length ? (
+      {icono ? (
         <ul>
           {elementos.map((texto, i) => (
             <li key={i}>
@@ -226,7 +297,7 @@ function Lista({
           ))}
         </ul>
       ) : (
-        <p>No se ha señalado ninguno.</p>
+        <p>{elementos[0]}</p>
       )}
     </div>
   )

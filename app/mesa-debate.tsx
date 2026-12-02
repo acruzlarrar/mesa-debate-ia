@@ -20,11 +20,12 @@ import {
   NOMBRES,
   PERFILES,
   type Configuracion,
+  type Hablante,
   type Participante,
   type PerfilId,
   type RespuestaDebate,
 } from "@/lib/debate"
-import { Avatar, COLORES, type Hablante } from "./avatar"
+import { Avatar, COLORES } from "./avatar"
 import { Boton } from "./boton"
 import { FiltrosDeTrazo } from "./trazo"
 import { Visor } from "./visor"
@@ -51,6 +52,8 @@ export function MesaDebate() {
     mistral: "esceptica",
   })
   const [estado, setEstado] = useState<Estado>({ fase: "inicial" })
+  // Aquí y no en el visor, para que se conserve de un debate a otro
+  const [conVoz, setConVoz] = useState(false)
   const campo = useRef<HTMLTextAreaElement>(null)
   const resultado = useRef<HTMLDivElement>(null)
   const cargando = estado.fase === "cargando"
@@ -210,6 +213,8 @@ export function MesaDebate() {
                 sintesis={
                   estado.respuesta.ok ? estado.respuesta.sintesis : undefined
                 }
+                conVoz={conVoz}
+                alCambiarVoz={setConVoz}
               />
             )}
           </>

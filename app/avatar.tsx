@@ -3,7 +3,7 @@
 import type { BoopFace, BoopFaceAction } from "boopface/lite"
 import { useEffect, useRef, type HTMLAttributes, type Ref } from "react"
 
-import type { GestoId, Participante, PerfilId } from "@/lib/debate"
+import type { GestoId, Hablante, PerfilId } from "@/lib/debate"
 import { Accesorio } from "./accesorios"
 
 declare module "react" {
@@ -20,8 +20,6 @@ declare module "react" {
     }
   }
 }
-
-export type Hablante = Participante | "deepseek"
 
 // Paleta de globals.css: BoopFace necesita los colores como atributos
 export const COLORES: Record<Hablante, string> = {
@@ -59,6 +57,7 @@ const CARACTER: Record<PerfilId, BoopFaceAction[]> = {
 }
 
 const PAUSA = 450
+const HABLANDO = 3500
 // Si alguien toca el robot, la acción a medias puede no terminar nunca
 const MAXIMO_POR_ACCION = 9000
 
@@ -72,13 +71,13 @@ export function Avatar({
   quien,
   perfil,
   accion,
-  habla = false,
+  leyendo = false,
 }: {
   quien: Hablante
   perfil?: PerfilId
   accion?: BoopFaceAction
-  /** Empieza hablando un momento antes de entrar en el bucle */
-  habla?: boolean
+  /** Se está leyendo lo que dice: habla entre gesto y gesto */
+  leyendo?: boolean
 }) {
   const ref = useRef<BoopFace>(null)
 
@@ -99,12 +98,13 @@ export function Avatar({
     async function animar(avatar: BoopFace) {
       // Se carga aquí porque BoopFace solo existe en el navegador
       await import("boopface/lite")
-      if (habla && activo) {
-        avatar.play("speaking")
-        await esperar(2000)
-      }
       const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches
       for (let i = 0; activo; i = (i + 1) % acciones.length) {
+        if (leyendo) {
+          avatar.play("speaking")
+          await esperar(HABLANDO)
+          if (!activo) return
+        }
         await Promise.race([
           avatar.play(acciones[i]),
           esperar(MAXIMO_POR_ACCION),
@@ -119,7 +119,7 @@ export function Avatar({
       activo = false
       clearTimeout(reloj)
     }
-  }, [perfil, accion, habla])
+  }, [perfil, accion, leyendo])
 
   return (
     <span className="robot" data-perfil={perfil} aria-hidden="true">

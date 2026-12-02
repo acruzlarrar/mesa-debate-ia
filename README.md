@@ -40,8 +40,15 @@ Cada participante tiene su propio selector con las ocho personalidades. Al elegi
 - **Envío**: una pregunta vacía o con solo espacios muestra un aviso y no genera ninguna petición. Mientras se debate, el envío está desactivado.
 - **Errores**: se puede reintentar sin volver a escribir nada. Si ya había intervenciones, se pueden leer.
 - **Navegación**: Anterior, Siguiente, contador («Turno 2 de 5») y filtro por participante. La síntesis es el último turno. Todo usa los datos ya recibidos.
-- **Reproducir y Pausar**: avanza solo, dejando a cada turno un tiempo acorde con su longitud. Se detiene en el último turno, al cambiar de filtro o al iniciar otro debate.
+- **Reproducir y Pausar**: un rotulador va marcando el texto al ritmo de la lectura y, al acabar un turno, pasa al siguiente. Al pausar se queda en la palabra por la que iba. Se detiene cuando termina de leer el último turno, al cambiar de filtro o al iniciar otro debate.
+- **Con voz**: lee el debate en alto mientras lo marca, con una voz distinta para cada IA.
 - **Otro debate**: cada respuesta monta un visor nuevo (`app/visor.tsx`), así que el turno y el filtro empiezan de cero.
+
+### La lectura en voz alta
+
+La voz la pone el navegador (Web Speech API), así que no gasta las claves ni pasa por el servidor. `lib/lectura.ts` reparte las voces en español que encuentre: una para cada IA y, si hay alguna de hombre, para Mistral. Además, cada una habla con su tono y su velocidad, para que se distingan aunque el ordenador tenga una sola voz.
+
+Las voces dependen del navegador y del sistema. Las de Windows avisan de cada palabra y el rotulador las sigue. Las de Google no avisan: se calcula por dónde van y se corrige al acabar cada frase. Esas voces, y las «Online» de Edge, envían el texto al servicio de su fabricante. Si la voz falla o no hay ninguna en español, se avisa y la lectura sigue en silencio.
 
 ### Diseño pneumórfico de papelería
 
@@ -130,6 +137,8 @@ Las claves se leen de variables de entorno en módulos marcados con `server-only
 - `lib/server/gestos.ts`: gesto que acompaña a cada intervención.
 - `app/mesa-debate.tsx`: configuración, envío, espera y errores.
 - `app/visor.tsx`: navegación, filtro, reproducción y síntesis.
+- `app/lectura.tsx`: lectura en voz alta y rotulador que la acompaña.
+- `lib/lectura.ts`: separación en frases, tiempos y reparto de voces.
 - `app/boton.tsx`: botón en relieve.
 - `app/avatar.tsx`: robots de quienes debaten. Son de [BoopFace](https://boopface.com), de CX ArtLab (código con licencia MIT). Aquí está la secuencia de gestos de cada personalidad.
 - `app/accesorios.tsx`: dibujo que acompaña a cada personalidad.

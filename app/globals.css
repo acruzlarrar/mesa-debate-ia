@@ -501,9 +501,6 @@ header p {
 @keyframes aparecer {
   from { opacity: 0; transform: translateY(0.6rem); }
 }
-@keyframes llenar {
-  from { transform: scaleX(0); }
-}
 
 /* Configuración */
 
@@ -526,11 +523,13 @@ header p {
 .openai {
   --propio: #ffc8dd;
   --plop-paper: #a2d2ff;
+  --rotulador: #a2d2ff;
 }
 
 .mistral {
   --propio: #bde0fe;
   --plop-paper: #ffafcc;
+  --rotulador: #ffafcc;
 }
 
 .participante,
@@ -653,8 +652,32 @@ header p {
   gap: 0.9rem;
 }
 
-.navegacion > :last-child {
+/* Se queda a la vista, para poder pausar durante la lectura */
+.navegacion {
+  position: sticky;
+  z-index: 2;
+  top: 0.6rem;
+  padding: 0.7rem;
+  border-radius: 1.5rem 1.3rem 1.6rem 1.4rem;
+  background: var(--base);
+  box-shadow: var(--relieve-bajo);
+}
+
+.lector {
+  display: flex;
+  gap: 0.9rem;
   margin-left: auto;
+}
+
+.lector svg {
+  width: 1.25em;
+  height: 1.25em;
+  margin-right: 0.15em;
+  vertical-align: -0.25em;
+}
+
+.aviso:empty {
+  display: none;
 }
 
 .contador {
@@ -663,24 +686,48 @@ header p {
   text-align: center;
 }
 
-.pista {
-  height: 0.6rem;
-  overflow: hidden;
-  border-radius: 1rem;
-  box-shadow: inset 2px 2px 4px var(--sombra), inset -2px -2px 4px var(--luz);
+/* Rotulador fluorescente: cada palabra leída es una pasada, con la inclinación
+   un poco distinta. El color contrasta con el de la nota. */
+.palabra {
+  --pasada: 179deg;
+  background: linear-gradient(
+      var(--pasada),
+      transparent 12%,
+      var(--rotulador) 18% 86%,
+      transparent 92%
+    )
+    0 0 / 0 100% no-repeat;
 }
 
-.pista span {
-  display: block;
-  height: 100%;
-  background: var(--trazo);
-  transform-origin: left;
-  animation: llenar linear;
+.palabra:nth-child(3n) {
+  --pasada: 181.5deg;
+}
+
+.palabra:nth-child(5n + 2) {
+  --pasada: 178deg;
+}
+
+.palabra.leida {
+  background-size: 100% 100%;
+}
+
+/* La palabra por la que va, además, subrayada a pluma */
+.palabra.actual {
+  text-decoration: underline wavy var(--trazo) 2px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .palabra.leida {
+    transition: background-size 0.22s ease-out;
+  }
 }
 
 .turno {
   display: flex;
   align-items: start;
+  margin-top: 0.8rem;
   gap: 1.8rem;
 }
 
@@ -713,6 +760,7 @@ header p {
 /* Síntesis: la única hoja con marco, rayada y pegada con cinta lila */
 .sintesis {
   --propio: #f3e9f8;
+  --rotulador: #ffafcc;
   display: grid;
   gap: 1.4rem;
   margin-top: 0.8rem;
@@ -760,6 +808,7 @@ header p {
 .cuestion {
   --propio: #ffc8dd;
   --plop-paper: #cdb4db;
+  --rotulador: #a2d2ff;
   margin-top: 0.6rem;
   padding: 1.4rem 1.3rem 1.5rem;
 }
@@ -816,8 +865,7 @@ header p {
     padding: 0.4rem;
   }
 
-  .filtros,
-  .navegacion {
+  .filtros {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.7rem;
@@ -825,16 +873,31 @@ header p {
 
   .filtros .boton,
   .navegacion .boton {
-    margin: 0;
-    padding: 0.55rem;
+    padding: 0.5rem;
   }
 
-  .contador,
-  .navegacion > :last-child {
-    grid-column: 1 / -1;
+  .navegacion {
+    gap: 0.6rem;
+    padding: 0.6rem;
+  }
+
+  .navegacion .boton {
+    font-size: 1rem;
   }
 
   .contador {
-    order: -1;
+    flex: 1;
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .lector {
+    flex: 1 0 100%;
+    gap: 0.6rem;
+  }
+
+  .lector .boton {
+    flex: 1;
   }
 }

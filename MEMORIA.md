@@ -7,7 +7,7 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 ## Estado actual
 
 - Actividad 0613 y su ampliación: terminadas y probadas con los modelos reales, en local y en Vercel.
-- Pruebas automáticas: 46, todas correctas (`npm test`).
+- Pruebas automáticas: 58, todas correctas (`npm test`).
 - Publicada en https://mesa-debate-ia-five.vercel.app. Vercel despliega solo cada cambio que se sube a `main`. La moderadora necesita que el ordenador, Ollama y el túnel estén en marcha, y si se reabre el túnel hay que cambiar `OLLAMA_URL` en Vercel y volver a desplegar.
 - Recomendado: renovar las claves de OpenAI y Mistral, porque se pegaron en un chat durante el desarrollo.
 
@@ -109,3 +109,20 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 - El servidor detecta las claves mal copiadas y dice cuál es, sin mostrarla. También ignora los espacios y la barra final que se cuelan al pegar.
 
 **Comprobado:** 46 pruebas automáticas y dos debates reales completos en la web publicada, uno de ellos desde el navegador.
+
+## 9. Lectura con rotulador y con voz
+
+**Pedido:** que al reproducir se vaya subrayando el texto, con la estética de la página, y que se pueda leer en voz alta con una voz distinta para cada IA.
+
+**Hecho:**
+- Un rotulador de la paleta marca las palabras leídas, azul sobre las notas rosas y rosa sobre las demás. La palabra actual lleva además un subrayado ondulado a pluma. Sustituye a la barra de progreso.
+- El botón «Con voz» lee el debate con las voces del navegador. El reparto está en `lib/lectura.ts`.
+- La barra de controles se queda a la vista al bajar, para poder pausar.
+
+**Decisiones:**
+- Voz del navegador y no de una API: es gratis, no gasta las claves y no añade llamadas al servidor.
+- El texto se lee frase a frase, porque Chrome corta las locuciones largas.
+- Al pausar se cancela la voz y al seguir se retoma en la misma palabra: la pausa propia del navegador falla con algunas voces.
+- El último turno también se lee antes de parar. Antes la reproducción se detenía nada más llegar.
+
+**Comprobado:** 58 pruebas automáticas y 14 comprobaciones en Chrome con el volumen a cero: ritmo, pausa, fin, voces (Helena, Pablo y Laura en el ordenador de desarrollo), silencio al pausar, filtrar o empezar otro debate, y aviso si la voz falla.
