@@ -4,13 +4,20 @@ import {
   NOMBRES,
   PERFILES,
   type Configuracion,
+  type ExpresionId,
   type Participante,
   type Proveedor,
   type Sintesis,
   type Turno,
 } from "@/lib/debate"
 import { ErrorDebate } from "./errores"
-import { instruccionGesto, separarGesto } from "./gestos"
+import {
+  CATALOGO,
+  ESQUEMA_INTERVENCION,
+  instruccionExpresion,
+  leerIntervencion,
+  validarExpresion,
+} from "./expresiones"
 import { INSTRUCCIONES } from "./perfiles"
 import {
   comprobarClaves,
@@ -33,13 +40,17 @@ const ESQUEMA_SINTESIS = {
     acuerdos: LISTA,
     desacuerdos: LISTA,
     cuestionAbierta: FRASE,
+    expresion: { type: "string", enum: CATALOGO },
   },
-  required: ["acuerdos", "desacuerdos", "cuestionAbierta"],
+  required: ["acuerdos", "desacuerdos", "cuestionAbierta", "expresion"],
 }
 
 const transcribir = (turnos: Turno[]) =>
   turnos
-    .map((t) => `${t.nombre} (${PERFILES[t.perfil].nombre}):\n${t.texto}`)
+    .map((t) => {
+      const perfil = t.personalidad ? ` (${PERFILES[t.personalidad].nombre})` : ""
+      return `${t.nombre}${perfil}:\n${t.texto}`
+    })
     .join("\n\n")
 
 function instruccionesDe(
@@ -53,9 +64,9 @@ function instruccionesDe(
     `Participas como ${NOMBRES[hablante]} en un debate con ${NOMBRES[rival]}.`,
     "Mantén tu personalidad en todo momento. Responde en español, en un máximo de 100 palabras, en texto corrido, sin listas, sin Markdown y sin escribir tu nombre al principio.",
     "No inventes estudios, cifras ni citas: si necesitas un dato que no tienes, dilo o usa un ejemplo hipotético.",
-    instruccionGesto(
-      turnos.filter((t) => t.hablante === hablante).map((t) => t.gesto),
-      turnos.length === 0
+    "Contesta con un JSON con los campos texto (tu intervención) y expresion.",
+    instruccionExpresion(
+      turnos.filter((t) => t.modelo === hablante).map((t) => t.expresion)
     ),
   ].join("\n")
 }
@@ -69,7 +80,7 @@ function entradaDe(pregunta: string, turnos: Turno[]) {
 }
 
 /** Registra cada llamada sin incluir claves, cabeceras ni textos. */
-async function registrar<T>(
+async function registrar<T extends { expresion: ExpresionId }>(
   id: string,
   numero: number,
   proveedor: Proveedor,
@@ -82,7 +93,9 @@ async function registrar<T>(
   console.log(`${etiqueta} -> modelo=${modeloDe(proveedor)} ${detalle}`)
   try {
     const resultado = await llamada()
-    console.log(`${etiqueta} <- OK en ${segundos()} s`)
+    console.log(
+      `${etiqueta} <- OK en ${segundos()} s expresion=${resultado.expresion}`
+    )
     return resultado
   } catch (e) {
     const codigo = e instanceof ErrorDebate ? e.codigo : "error_interno"
@@ -110,25 +123,33 @@ function leerSintesis(texto: string): Sintesis {
     throw respuestaInvalida("ollama")
   }
   return {
-    hablante: "deepseek",
+    modelo: "deepseek",
     rol: "moderadora",
-    modelo: modeloDe("ollama"),
+    version: modeloDe("ollama"),
     acuerdos: datos.acuerdos,
     desacuerdos: datos.desacuerdos,
     cuestionAbierta: datos.cuestionAbierta.trim(),
+    expresion: validarExpresion(datos.expresion),
   }
 }
 
+const INSTRUCCIONES_MODERADORA = [
+  "Eres la moderadora neutral de un debate entre OpenAI y Mistral. Resume solo lo que aparece en las intervenciones, sin añadir argumentos tuyos ni tomar partido.",
+  "Responde en español con un JSON que tenga: acuerdos (de 0 a 3 ideas que afirman los dos; si solo la defiende uno, no es un acuerdo), desacuerdos (de 1 a 3 puntos en los que chocan, indicando qué defiende cada uno), cuestionAbierta (una sola pregunta breve sobre un punto concreto que ha surgido y queda sin resolver; no repitas la pregunta del debate) y expresion. Cada elemento es una única frase corta y completa. Si no hay acuerdos, deja esa lista vacía.",
+  instruccionExpresion(),
+].join("\n")
+
+// Va al final de la entrada: con el resto de instrucciones, DeepSeek no la tiene en cuenta
+const EXPRESION_FINAL =
+  "Ahora escribe el JSON. Decide expresion por cómo ha acabado este debate concreto: success si han llegado a una solución común; affirm si uno le ha dado la razón al otro; refuse si ninguno ha cedido; wary si se han pedido pruebas que nadie ha dado; love si les han preocupado sobre todo las personas; wink si ha habido humor; surprise si ha salido una idea inesperada; dizzy si ha sido confuso."
+
 function moderar(pregunta: string, turnos: Turno[], senal?: AbortSignal) {
-  return pedirAOllama(
-    {
-      instrucciones:
-        "Eres la moderadora neutral de un debate entre OpenAI y Mistral. Resume solo lo que aparece en las intervenciones, sin añadir argumentos tuyos ni tomar partido. Responde en español con un JSON que tenga: acuerdos (de 0 a 3 ideas que afirman los dos; si solo la defiende uno, no es un acuerdo), desacuerdos (de 1 a 3 puntos en los que chocan, indicando qué defiende cada uno) y cuestionAbierta (una sola pregunta breve sobre un punto concreto que ha surgido y queda sin resolver; no repitas la pregunta del debate). Cada elemento es una única frase corta y completa. Si no hay acuerdos, deja esa lista vacía.",
-      entrada: `Pregunta del debate: ${pregunta}\n\nIntervenciones:\n\n${transcribir(turnos)}`,
-      senal,
-    },
-    ESQUEMA_SINTESIS
-  ).then(leerSintesis)
+  return pedirAOllama({
+    instrucciones: INSTRUCCIONES_MODERADORA,
+    entrada: `Pregunta del debate: ${pregunta}\n\nIntervenciones:\n\n${transcribir(turnos)}\n\n${EXPRESION_FINAL}`,
+    esquema: ESQUEMA_SINTESIS,
+    senal,
+  }).then(leerSintesis)
 }
 
 /**
@@ -146,30 +167,30 @@ export async function celebrarDebate(
   for (const hablante of ORDEN) {
     const perfil = config.perfiles[hablante]
     const orden = turnos.length + 1
-    const { texto, gesto } = await registrar(
+    const { texto, expresion } = await registrar(
       id,
       orden,
       hablante,
       `perfil=${perfil}`,
-      async () => {
-        const respuesta = await pedirA[hablante]({
-          instrucciones: instruccionesDe(hablante, config, turnos),
-          entrada: entradaDe(config.pregunta, turnos),
-          senal,
-        })
-        const intervencion = separarGesto(respuesta, perfil)
-        if (!intervencion.texto) throw respuestaInvalida(hablante)
-        return intervencion
-      }
+      async () =>
+        leerIntervencion(
+          hablante,
+          await pedirA[hablante]({
+            instrucciones: instruccionesDe(hablante, config, turnos),
+            entrada: entradaDe(config.pregunta, turnos),
+            esquema: ESQUEMA_INTERVENCION,
+            senal,
+          })
+        )
     )
     turnos.push({
       orden,
-      hablante,
+      modelo: hablante,
       nombre: NOMBRES[hablante],
-      perfil,
-      modelo: modeloDe(hablante),
+      personalidad: perfil,
+      version: modeloDe(hablante),
       texto,
-      gesto,
+      expresion,
     })
   }
 

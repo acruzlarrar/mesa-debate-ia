@@ -11,7 +11,6 @@ import {
   StickyNote,
   Tag,
   TextArea,
-  type TagProps,
 } from "@plop-ui/react"
 import { useEffect, useRef, useState, type FormEvent } from "react"
 
@@ -20,29 +19,24 @@ import {
   NOMBRES,
   PERFILES,
   type Configuracion,
-  type Hablante,
   type Participante,
   type PerfilId,
   type RespuestaDebate,
 } from "@/lib/debate"
+import { crearEjemplo } from "@/lib/ejemplo"
 import { Avatar, COLORES } from "./avatar"
 import { Boton } from "./boton"
+import { Reparto, TONOS } from "./reparto"
 import { FiltrosDeTrazo } from "./trazo"
-import { Visor } from "./visor"
+import { separarPasos, Visor, type Pasos } from "./visor"
 
 const PARTICIPANTES: Participante[] = ["openai", "mistral"]
 const IDS = Object.keys(PERFILES) as PerfilId[]
 
-// En globals.css, estos tonos de Plop UI son el rosa, el azul y el lila
-const TONOS: Record<Hablante, TagProps["tone"]> = {
-  openai: "bubblegum",
-  mistral: "mint",
-  deepseek: "periwinkle",
-}
-
 type Estado =
   | { fase: "inicial" | "cargando" | "sin-conexion" }
   | { fase: "terminado"; pregunta: string; respuesta: RespuestaDebate }
+  | { fase: "ejemplo"; pasos: Pasos }
 
 export function MesaDebate() {
   const [pregunta, setPregunta] = useState("")
@@ -63,7 +57,7 @@ export function MesaDebate() {
     if (estado.fase === "inicial") return
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches
     resultado.current?.scrollIntoView({
-      block: estado.fase === "terminado" ? "start" : "nearest",
+      block: "respuesta" in estado || "pasos" in estado ? "start" : "nearest",
       behavior: quieto ? "auto" : "smooth",
     })
   }, [estado])
@@ -165,8 +159,9 @@ export function MesaDebate() {
             <div>
               <Tag tone={TONOS.deepseek} seed="deepseek">
                 DeepSeek
-              </Tag>
-              <p>Modera y cierra el debate.</p>
+              </Tag>{" "}
+              <span className="rol">Moderadora</span>
+              <p>Escucha a los dos y cierra el debate.</p>
             </div>
           </div>
           <Button
@@ -181,11 +176,19 @@ export function MesaDebate() {
           >
             Empezar el debate
           </Button>
+          <Boton
+            inactivo={cargando}
+            onClick={() =>
+              setEstado({ fase: "ejemplo", pasos: crearEjemplo(perfiles) })
+            }
+          >
+            Probar las 28 expresiones
+          </Boton>
         </div>
       </form>
 
       <div ref={resultado} className="resultado" aria-live="polite">
-        {cargando && <Espera />}
+        {cargando && <Espera perfiles={perfiles} />}
         {estado.fase === "sin-conexion" && (
           <Fallo
             titulo="Sin conexión"
@@ -208,16 +211,26 @@ export function MesaDebate() {
             )}
             {estado.respuesta.turnos.length > 0 && (
               <Visor
+                titulo="Debate"
                 pregunta={estado.pregunta}
-                turnos={estado.respuesta.turnos}
-                sintesis={
+                pasos={separarPasos(
+                  estado.respuesta.turnos,
                   estado.respuesta.ok ? estado.respuesta.sintesis : undefined
-                }
+                )}
                 conVoz={conVoz}
                 alCambiarVoz={setConVoz}
               />
             )}
           </>
+        )}
+        {estado.fase === "ejemplo" && (
+          <Visor
+            titulo="Debate de ejemplo"
+            pregunta="¿Necesitan recreo los robots? Un turno inventado por cada expresión."
+            pasos={estado.pasos}
+            conVoz={conVoz}
+            alCambiarVoz={setConVoz}
+          />
         )}
       </div>
     </div>
@@ -228,7 +241,7 @@ export function MesaDebate() {
  * La respuesta llega entera al final: mientras tanto, los robots se turnan para
  * hablar como ambientación, sin seguir las llamadas reales.
  */
-function Espera() {
+function Espera({ perfiles }: { perfiles: Configuracion["perfiles"] }) {
   const [turno, setTurno] = useState(0)
 
   useEffect(() => {
@@ -238,11 +251,14 @@ function Espera() {
 
   return (
     <div className="espera">
-      <div className="trio">
-        <Avatar quien="openai" accion={turno % 2 ? "waiting-wave" : "speaking"} />
-        <Avatar quien="deepseek" accion="waiting-spin" />
-        <Avatar quien="mistral" accion={turno % 2 ? "speaking" : "waiting-wave"} />
-      </div>
+      <Reparto
+        personalidades={perfiles}
+        acciones={{
+          openai: turno % 2 ? "waiting-wave" : "speaking",
+          mistral: turno % 2 ? "speaking" : "waiting-wave",
+          deepseek: "waiting-spin",
+        }}
+      />
       <Heading level={2} scribble={false} writeOn={false}>
         Debatiendo…
       </Heading>

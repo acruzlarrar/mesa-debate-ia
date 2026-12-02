@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { POST } from "@/app/api/debate/route"
-import { PERFILES, type PerfilId } from "@/lib/debate"
+import { EXPRESIONES, PERFILES, type PerfilId } from "@/lib/debate"
+import { crearEjemplo } from "@/lib/ejemplo"
 import { INSTRUCCIONES } from "@/lib/server/perfiles"
 
 const CLAVES = { openai: "sk-secreta-openai", mistral: "secreta-mistral" }
@@ -13,13 +14,14 @@ const sintesis = {
   acuerdos: ["a"],
   desacuerdos: ["b"],
   cuestionAbierta: "¿c?",
+  expresion: "success",
 }
 
 type Llamada = { url: string; cuerpo: Record<string, unknown> }
 let llamadas: Llamada[]
 let fallo: ((url: string) => Response | Error | undefined) | undefined
 let salidaOllama: string
-let marca: string
+let intervencion: (n: number) => string
 
 const enviar = async (cuerpo: unknown) => {
   const res = await POST(
@@ -34,7 +36,7 @@ const enviar = async (cuerpo: unknown) => {
 beforeEach(() => {
   llamadas = []
   fallo = undefined
-  marca = ""
+  intervencion = (n) => JSON.stringify({ texto: `texto-${n}`, expresion: "wary" })
   salidaOllama = JSON.stringify(sintesis)
   vi.stubEnv("OPENAI_API_KEY", CLAVES.openai)
   vi.stubEnv("MISTRAL_API_KEY", CLAVES.mistral)
@@ -51,12 +53,12 @@ beforeEach(() => {
       return Response.json({
         output: [
           { type: "reasoning" },
-          { content: [{ type: "output_text", text: `texto-${n}${marca}` }] },
+          { content: [{ type: "output_text", text: intervencion(n) }] },
         ],
       })
     }
     if (url.includes("mistral")) {
-      return Response.json({ choices: [{ message: { content: `texto-${n}` } }] })
+      return Response.json({ choices: [{ message: { content: intervencion(n) } }] })
     }
     return Response.json({ response: salidaOllama })
   })
@@ -91,13 +93,13 @@ describe("debate completo", () => {
   it("alterna OpenAI y Mistral y termina con la moderadora", async () => {
     const { estado, json } = await enviar(valida)
     expect(estado).toBe(200)
-    expect(json.turnos.map((t: { hablante: string }) => t.hablante)).toEqual([
+    expect(json.turnos.map((t: { modelo: string }) => t.modelo)).toEqual([
       "openai",
       "mistral",
       "openai",
       "mistral",
     ])
-    expect(json.sintesis).toMatchObject({ hablante: "deepseek", ...sintesis })
+    expect(json.sintesis).toMatchObject({ modelo: "deepseek", ...sintesis })
     expect(llamadas.map((l) => new URL(l.url).host)).toEqual([
       "api.openai.com",
       "api.mistral.ai",
@@ -131,55 +133,112 @@ describe("personalidades", () => {
   })
 })
 
-describe("gestos", () => {
-  it.each([
-    ["\n[gesto: enfado]", "enfado"],
-    [" [Gesto: Ironía].", "ironia"],
-    ["\n**[gesto: acuerdo]**", "acuerdo"],
-    ["\n[gesto: bailar]", "examen"],
-    ["\n[gesto: constructor]", "examen"],
-    ["", "examen"],
-  ])("separa %j del texto", async (m, gesto) => {
-    marca = m
+describe("expresiones", () => {
+  it("el servidor añade el modelo y la personalidad a lo que genera cada uno", async () => {
+    // Aunque el modelo diga ser otro
+    intervencion = (n) =>
+      JSON.stringify({ texto: `texto-${n}`, expresion: "wary", modelo: "deepseek" })
     const { json } = await enviar(valida)
-    expect(json.turnos[0]).toMatchObject({ texto: "texto-1", gesto })
-    expect(llamadas[2].cuerpo.input).not.toMatch(/gesto/i)
+    expect(json.turnos[1]).toEqual({
+      orden: 2,
+      modelo: "mistral",
+      nombre: "Mistral",
+      personalidad: "esceptica",
+      version: "mistral-small-latest",
+      texto: "texto-2",
+      expresion: "wary",
+    })
+  })
+
+  it.each(Object.keys(EXPRESIONES))("acepta %s", async (expresion) => {
+    intervencion = () => JSON.stringify({ texto: "hola", expresion })
+    salidaOllama = JSON.stringify({ ...sintesis, expresion })
+    const { json } = await enviar(valida)
+    expect(json.turnos[0]).toMatchObject({ texto: "hola", expresion })
+    expect(json.sintesis.expresion).toBe(expresion)
   })
 
   it.each([
-    [" [reflexión]", "texto-1", "reflexion"],
-    [" **[enfado]**", "texto-1", "enfado"],
-    [" [sic]", "texto-1 [sic]", "examen"],
-  ])("entiende la marca sin la palabra gesto: %j", async (m, texto, gesto) => {
-    marca = m
+    ["falta", {}],
+    ["es desconocida", { expresion: "bailar" }],
+    ["es heredada de Object", { expresion: "constructor" }],
+    ["no es un texto", { expresion: 7 }],
+    ["es null", { expresion: null }],
+  ])("si %s, conserva el texto y usa idle", async (_, campo) => {
+    intervencion = () => JSON.stringify({ texto: "hola", ...campo })
+    salidaOllama = JSON.stringify({ ...sintesis, expresion: undefined, ...campo })
+    const { estado, json } = await enviar(valida)
+    expect(estado).toBe(200)
+    expect(json.turnos[0]).toMatchObject({ texto: "hola", expresion: "idle" })
+    expect(json.sintesis).toMatchObject({ ...sintesis, expresion: "idle" })
+  })
+
+  it.each([
+    ["sin JSON", "hola", "idle"],
+    ["en un bloque de código", '```json\n{"texto":"hola","expresion":"bow"}\n```', "bow"],
+  ])("entiende una respuesta %s", async (_, respuesta, expresion) => {
+    intervencion = () => respuesta
     const { json } = await enviar(valida)
-    expect(json.turnos[0]).toMatchObject({ texto, gesto })
+    expect(json.turnos[0]).toMatchObject({ texto: "hola", expresion })
+  })
+
+  it.each([
+    ["sin texto", '{"expresion":"wary"}'],
+    ["con el texto vacío", '{"texto":" ","expresion":"wary"}'],
+    ["cortada", '{"texto":"hol'],
+    ["que es una lista", "[]"],
+  ])("una respuesta %s no vale como intervención", async (_, respuesta) => {
+    intervencion = () => respuesta
+    const { estado, json } = await enviar(valida)
+    expect(estado).toBe(502)
+    expect(json.error).toMatchObject({ codigo: "respuesta_invalida", proveedor: "openai" })
+  })
+
+  it("los tres modelos reciben el catálogo completo", async () => {
+    await enviar(valida)
+    const catalogo = Object.keys(EXPRESIONES)
+    expect(catalogo).toHaveLength(28)
+    const [openai, mistral, , , ollama] = llamadas.map((l) => l.cuerpo) as {
+      text: { format: { schema: Esquema } }
+      response_format: { json_schema: { schema: Esquema } }
+      format: Esquema
+      instructions: string
+      prompt: string
+    }[]
+    type Esquema = { properties: { expresion: { enum: string[] } } }
+    for (const esquema of [
+      openai.text.format.schema,
+      mistral.response_format.json_schema.schema,
+      ollama.format,
+    ]) {
+      expect(esquema.properties.expresion.enum).toEqual(catalogo)
+    }
+    for (const id of catalogo) {
+      expect(openai.instructions).toContain(`${id} (`)
+      expect(ollama.prompt).toContain(`${id} (`)
+    }
   })
 
   it("quita los asteriscos de Markdown sin tocar las operaciones", async () => {
-    marca = " y *esto* o **lo otro**, pero 2*3*4 no"
+    intervencion = () =>
+      JSON.stringify({ texto: "Y *esto* o **lo otro**, pero 2*3*4 no", expresion: "wary" })
     const { json } = await enviar(valida)
-    expect(json.turnos[0].texto).toBe("texto-1 y esto o lo otro, pero 2*3*4 no")
+    expect(json.turnos[0].texto).toBe("Y esto o lo otro, pero 2*3*4 no")
   })
+})
 
-  it("no ofrece a cada modelo el gesto que ya ha usado", async () => {
-    marca = " [gesto: enfado]"
-    await enviar(valida)
-    expect(llamadas[0].cuerpo.instructions).toContain("enfado (")
-    expect(llamadas[0].cuerpo.instructions).not.toContain("desacuerdo (")
-    expect(llamadas[2].cuerpo.instructions).not.toContain("enfado (")
-    expect(JSON.stringify(llamadas[1].cuerpo.messages)).toContain("enfado (")
-  })
+describe("debate de ejemplo", () => {
+  const ejemplo = crearEjemplo({ openai: "analitica", mistral: "esceptica" })
 
-  it("una respuesta con solo el gesto no vale como intervención", async () => {
-    fallo = (u) =>
-      u.includes("mistral")
-        ? Response.json({ choices: [{ message: { content: "[gesto: duda]" } }] })
-        : undefined
-    const { estado, json } = await enviar(valida)
-    expect(estado).toBe(502)
-    expect(json.error).toMatchObject({ codigo: "respuesta_invalida", proveedor: "mistral" })
-  })
+  it.each(["todos", "openai", "mistral", "deepseek"] as const)(
+    "%s: un turno por cada una de las 28 expresiones",
+    (quien) => {
+      expect(ejemplo[quien].map((t) => t.expresion)).toEqual(Object.keys(EXPRESIONES))
+      expect(new Set(ejemplo[quien].map((t) => t.modelo))).toEqual(
+        new Set(quien === "todos" ? ["openai", "mistral", "deepseek"] : [quien])
+      )
+    }
+  )
 })
 
 describe("fallos de integración", () => {

@@ -3,7 +3,23 @@ import type { ReactNode } from "react"
 import type { PerfilId } from "@/lib/debate"
 
 // Sin contorno: lo añade el filtro de trazo.tsx, igual que a los robots
-const DIBUJOS: Record<PerfilId, ReactNode> = {
+const DIBUJOS: Record<PerfilId | "moderadora", ReactNode> = {
+  // Mazo
+  moderadora: (
+    <>
+      <path
+        d="M18 18l19 19"
+        stroke="var(--plop-mustard)"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <path d="M21 3l8 8-18 18-8-8z" fill="var(--plop-bubblegum)" />
+      <path
+        d="M21-1l12 12-4 4L17 3zM3 17l12 12-4 4L-1 21z"
+        fill="var(--plop-mint)"
+      />
+    </>
+  ),
   // Lupa
   analitica: (
     <>
@@ -91,11 +107,11 @@ const DIBUJOS: Record<PerfilId, ReactNode> = {
   ),
 }
 
-/** Dibujo que acompaña al robot para reconocer su personalidad de un vistazo. */
-export function Accesorio({ perfil }: { perfil: PerfilId }) {
+/** Dibujo que acompaña al robot para reconocer de un vistazo su personalidad o su papel. */
+export function Accesorio({ de }: { de: PerfilId | "moderadora" }) {
   return (
-    <svg key={perfil} className="accesorio" viewBox="0 0 40 40" fill="none">
-      {DIBUJOS[perfil]}
+    <svg key={de} className="accesorio" viewBox="0 0 40 40" fill="none">
+      {DIBUJOS[de]}
     </svg>
   )
 }

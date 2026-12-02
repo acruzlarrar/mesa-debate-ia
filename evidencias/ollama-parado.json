@@ -10,7 +10,7 @@
     "estadoHttp": 503,
     "respuesta": {
       "ok": false,
-      "id": "c2db6a62",
+      "id": "d0843b9a",
       "error": {
         "codigo": "no_disponible",
         "proveedor": "ollama",
@@ -19,39 +19,39 @@
       "turnos": [
         {
           "orden": 1,
-          "hablante": "openai",
+          "modelo": "openai",
           "nombre": "OpenAI",
-          "perfil": "analitica",
-          "modelo": "gpt-5.4-mini",
-          "texto": "No creo que deba prohibirse en bloque. La cuestión real es qué se evalúa: si se busca medir razonamiento, diseño y depuración, entonces usar IA sin declarar sí distorsiona la prueba; eso sí debe limitarse. Pero si la tarea se parece al trabajo real, donde la IA ya existe, prohibirla por completo evalúa una habilidad artificial. Esto vale si la prueba define claramente qué asistencia es aceptable. Mi postura es regular su uso, exigir transparencia y separar ejercicios “sin IA” de otros “con IA” para evitar tanto fraude como una evaluación irrelevante.",
-          "gesto": "examen"
+          "personalidad": "analitica",
+          "version": "gpt-5.4-mini",
+          "texto": "Mi postura es que no debería prohibirse de forma absoluta. Sí debe regularse según el objetivo de la prueba: si se evalúa razonamiento y dominio básico, la IA puede limitarse o prohibirse; si se evalúa trabajo profesional, conviene permitirla con reglas claras y declaración de uso. Esto vale si la prueba distingue entre aprender, resolver y producir. Prohibirla siempre puede medir peor las capacidades reales; permitirla sin control, en cambio, falsea el mérito. La clave es qué competencia se quiere medir.",
+          "expresion": "think"
         },
         {
           "orden": 2,
-          "hablante": "mistral",
+          "modelo": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptica",
-          "modelo": "mistral-small-latest",
-          "texto": "Dices que si la prueba simula el trabajo real, prohibir la IA es evaluar una habilidad artificial. Pero ¿qué pasa cuando un programador usa IA para tareas rutinarias y luego comete errores en pasos críticos que la IA no detectó? Un ejemplo hipotético: un junior usa IA para escribir código de una API, pero no revisa los límites de entrada, y en producción falla por un desbordamiento. ¿Esa \"habilidad artificial\" que mides incluye detectar esos fallos? Si no, tu argumento se desmorona. Además, ¿quién define qué es \"trabajo real\"? ¿Un equipo que usa IA sin protocolos de revisión? Eso no es real, es negligente.",
-          "gesto": "duda"
+          "personalidad": "esceptica",
+          "version": "mistral-small-latest",
+          "texto": "¿Y qué pasa con el candidato que usa IA para resolver un problema básico y luego modifica el código a mano para demostrar comprensión? Si la prueba evalúa 'trabajo profesional', ¿no es eso exactamente lo que hará en su trabajo? Prohibir la IA en esos casos solo mide si el candidato sabe ocultar su uso, no su habilidad real.",
+          "expresion": "wary"
         },
         {
           "orden": 3,
-          "hablante": "openai",
+          "modelo": "openai",
           "nombre": "OpenAI",
-          "perfil": "analitica",
-          "modelo": "gpt-5.4-mini",
-          "texto": "El punto decisivo es que su ejemplo no refuta mi postura, sino que muestra por qué hace falta una prueba bien diseñada. Si el junior no revisa límites de entrada, el problema no es solo la IA, sino la ausencia de verificación humana; eso vale si la prueba pretende medir criterio, no solo velocidad. Y sobre “quién define” el trabajo real: lo definen los requisitos del puesto, no una intuición. Lo nuevo es esto: una evaluación útil puede exigir declarar IA, justificar cada cambio y defender decisiones técnicas; así se mide comprensión, no simple producción de código.",
-          "gesto": "reflexion"
+          "personalidad": "analitica",
+          "version": "gpt-5.4-mini",
+          "texto": "Tu objeción es válida si la prueba pretende simular un flujo de trabajo real; en ese caso, usar IA y luego explicar las modificaciones sí puede ser una evidencia útil. Pero no prueba lo mismo que una prueba sin IA: ahí quiero medir si la persona puede razonar sola ante un fallo, una restricción o una API desconocida. Lo nuevo es esto: no es una disputa sobre “usar o no usar”, sino sobre la validez de la evidencia. La misma conducta puede ser competente en un contexto e irrelevante en otro.",
+          "expresion": "affirm"
         },
         {
           "orden": 4,
-          "hablante": "mistral",
+          "modelo": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptica",
-          "modelo": "mistral-small-latest",
-          "texto": "Dices que la prueba debe exigir declarar el uso de IA y justificar cambios, pero eso asume que el evaluado tiene criterio para detectar errores introducidos por la IA. ¿Y si el error no es obvio? Imagina un junior que usa IA para optimizar un algoritmo: la IA genera código más rápido, pero con un bug en el manejo de excepciones que solo aparece en condiciones de carrera. El candidato, confiado en la IA, no lo detecta y lo justifica como \"optimización válida\". Tu propuesta de \"defender decisiones técnicas\" falla cuando el candidato no tiene la experiencia para cuestionar lo que la IA le dio. La IA no solo acelera, también oculta fallos que requieren años de práctica para ver.",
-          "gesto": "examen"
+          "personalidad": "esceptica",
+          "version": "mistral-small-latest",
+          "texto": "¿Y si el candidato que razona solo ante un fallo también usa IA para generar código inicial en su trabajo? La prueba sin IA mide una habilidad que no se aplica en el entorno profesional que dice evaluar. ¿No es eso falsear el mérito al revés? Además, ¿cómo defines 'razonar solo' si el candidato ya internalizó patrones de IA y los aplica sin darse cuenta?",
+          "expresion": "wary"
         }
       ]
     }

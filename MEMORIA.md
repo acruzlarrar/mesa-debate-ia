@@ -6,9 +6,9 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 
 ## Estado actual
 
-- Actividad 0613 y su ampliación: terminadas y probadas con los modelos reales, en local y en Vercel.
-- Pruebas automáticas: 58, todas correctas (`npm test`).
-- Publicada en https://mesa-debate-ia-five.vercel.app. Vercel despliega solo cada cambio que se sube a `main`. La moderadora necesita que el ordenador, Ollama y el túnel estén en marcha, y si se reabre el túnel hay que cambiar `OLLAMA_URL` en Vercel y volver a desplegar.
+- Actividad 0613, su ampliación y la extensión de los avatares: terminadas y probadas con los modelos reales, en local y en Vercel.
+- Pruebas automáticas: 92, todas correctas (`npm test`).
+- Publicada en https://mesa-debate-ia-five.vercel.app. Vercel despliega solo cada cambio que se sube a `main`. La moderadora necesita que el ordenador, Ollama y el túnel estén en marcha, y si se reabre el túnel (por ejemplo, tras apagar el ordenador) hay que cambiar `OLLAMA_URL` en Vercel y volver a desplegar.
 - Recomendado: renovar las claves de OpenAI y Mistral, porque se pegaron en un chat durante el desarrollo.
 
 ## 1. Servidor y primera interfaz
@@ -126,3 +126,28 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 - El último turno también se lee antes de parar. Antes la reproducción se detenía nada más llegar.
 
 **Comprobado:** 58 pruebas automáticas y 14 comprobaciones en Chrome con el volumen a cero: ritmo, pausa, fin, voces (Helena, Pablo y Laura en el ordenador de desarrollo), silencio al pausar, filtrar o empezar otro debate, y aviso si la voz falla.
+
+## 10. Extensión final: avatares, expresiones y fondo
+
+**Pedido:** tres avatares reconocibles con su nombre y la moderadora etiquetada; que cada modelo devuelva su `expresion` de un catálogo de 28 y el avatar la reproduzca; un modo para probar las 28; y un fondo que dé protagonismo al chat. Todo sin cambiar la estética, la paleta ni la identidad de los robots, y con un fondo de cuaderno en el que aparezcan textos entre los renglones y bocetos.
+
+**Hecho:**
+- **Robots:** mantienen el dibujo a tinta y cera. Ahora cada uno tiene además su forma de cabeza y su manera de pintar, y DeepSeek lleva un mazo. Están los tres a la vista durante el debate y se marca quién tiene la palabra.
+- **Expresiones:** los modelos contestan con JSON (`texto` y `expresion`) en lugar de la marca `[gesto: …]`. Los 28 estados sustituyen a los 12 gestos anteriores. Si la expresión falta o no existe, se conserva el texto y se usa `idle`.
+- **Formato:** los turnos usan los nombres del enunciado: `modelo`, `personalidad`, `texto` y `expresion`. La versión concreta del modelo va en `version`.
+- **Debate de ejemplo:** 28 turnos con el mismo visor que los debates reales, repartidos entre los tres o hechos todos por uno.
+- **Fondo:** frases que se escriben solas y bocetos que se dibujan, se quedan un rato y se borran.
+- **Letra:** la «j» dejaba un hueco delante («e jemplo»). Corregido en `scripts/letra-espanol.py`.
+
+**Decisiones:**
+- En un turno solo se mueve la cabeza del robot con su expresión. La personalidad se ve en el accesorio y, en la configuración, en su animación en bucle. Antes se mezclaban y no se distinguía cuál era cuál.
+- No se usa un vídeo de fondo: el cuaderno animado cumple esa función sin descargar nada y respeta «reducir movimiento».
+
+**Problemas:**
+- `wake` no hace nada si el robot está despierto: se le duerme antes un momento.
+- DeepSeek elegía siempre `ponder`. Se le recuerda al final de la petición cómo decidir, y ahora cambia según el debate.
+
+**Comprobado:**
+- 92 pruebas automáticas y las evidencias de entrega repetidas con los modelos reales.
+- 223 comprobaciones en Chrome de las 28 expresiones con los tres robots, al avanzar y al retroceder.
+- Las pruebas de teclado y de voz, con movimiento reducido, en claro y en oscuro, y a 1920, 1280, 375 y 320 px.

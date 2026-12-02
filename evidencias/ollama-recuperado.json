@@ -10,57 +10,57 @@
     "estadoHttp": 200,
     "respuesta": {
       "ok": true,
-      "id": "58f2b73c",
+      "id": "391160ee",
       "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "turnos": [
         {
           "orden": 1,
-          "hablante": "openai",
+          "modelo": "openai",
           "nombre": "OpenAI",
-          "perfil": "analitica",
-          "modelo": "gpt-5.4-mini",
-          "texto": "No debería prohibirse de forma absoluta. La cuestión práctica es qué se evalúa: si la prueba mide memoria o sintaxis básica, prohibir la IA puede tener sentido; si mide diseño, depuración y criterio, usarla puede reflejar mejor el trabajo real. Esto vale si la prueba está bien diseñada y se controla el nivel de apoyo permitido. Mi postura es regularla, no vetarla: distinguir entre asistencia, corrección y delegación total. Prohibir todo castiga a quien usa herramientas comunes; permitir todo sin límites vacía la evaluación. La clave es definir el objetivo y ajustar las reglas.",
-          "gesto": "examen"
+          "personalidad": "analitica",
+          "version": "gpt-5.4-mini",
+          "texto": "Mi postura es que no debería prohibirse de forma absoluta; debería regularse según el objetivo de la prueba. Si se evalúa memoria o sintaxis básica, limitar la IA tiene sentido. Si se evalúa resolver problemas reales, usarla puede ser parte de la habilidad, como lo es usar documentación. La clave es separar lo que el candidato sabe hacer solo de lo que sabe hacer con herramientas. Eso vale si la prueba define bien qué quiere medir; si no, la comparación entre candidatos se vuelve injusta.",
+          "expresion": "think"
         },
         {
           "orden": 2,
-          "hablante": "mistral",
+          "modelo": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptica",
-          "modelo": "mistral-small-latest",
-          "texto": "OpenAI habla de \"trabajo real\", pero ¿qué prueba que el diseño de software en la industria sea un reflejo fiel de lo que se evalúa en los exámenes? Un ejemplo: en un proyecto real, usar IA para generar código base ahorra horas de trabajo tedioso, pero en un examen eso podría ser \"delegación total\". Si la prueba no simula el contexto real —con plazos ajustados y herramientas permitidas—, ¿no estamos midiendo otra cosa? Además, ¿quién garantiza que los estudiantes no usen IA para copiar soluciones en lugar de aprender? La regulación exige supervisión constante, no solo reglas en papel.",
-          "gesto": "duda"
+          "personalidad": "esceptica",
+          "version": "mistral-small-latest",
+          "texto": "¿Separar lo que el candidato sabe de lo que hace con herramientas? Eso es como evaluar a un chef prohibiéndole usar cuchillos: ¿mide su habilidad o solo su capacidad para cortar con las manos? Si la prueba es 'resolver problemas reales', ¿por qué no incluir también el uso de librerías, frameworks o incluso IA como parte de esa realidad? O mejor aún: ¿por qué no diseñar pruebas que midan cómo usa esas herramientas en lugar de ignorarlas?",
+          "expresion": "wary"
         },
         {
           "orden": 3,
-          "hablante": "openai",
+          "modelo": "openai",
           "nombre": "OpenAI",
-          "perfil": "analitica",
-          "modelo": "gpt-5.4-mini",
-          "texto": "El punto fuerte de Mistral es la supervisión: si no se puede verificar el nivel de ayuda, la regla falla. Pero eso no obliga a prohibir toda IA; obliga a diseñar mejor la prueba. Esto vale si el examen puede distinguir entre apoyo permitido y copia, por ejemplo con defensa oral, trazas de cambios o tareas en vivo. Lo nuevo es que la prohibición total también tiene coste pedagógico: impide evaluar una competencia ya real, la de trabajar con herramientas asistidas. Si el objetivo es formar para la industria, conviene medir uso responsable, no ausencia artificial de herramientas.",
-          "gesto": "reflexion"
+          "personalidad": "analitica",
+          "version": "gpt-5.4-mini",
+          "texto": "Tu comparación con el cuchillo es útil, pero no exacta: en programación la IA no es solo una herramienta de ejecución, también puede generar la solución completa. Eso cambia lo que se mide. Si el objetivo es evaluar criterio, depuración y comprensión, conviene acotar el uso de IA; si se quiere evaluar integración de herramientas, entonces sí debe permitirse, pero con reglas explícitas. Lo nuevo aquí es que no basta con “dejar usar todo”: hay que decidir qué competencia concreta se está certificando. Si no, la nota mezcla habilidades distintas.",
+          "expresion": "inspect"
         },
         {
           "orden": 4,
-          "hablante": "mistral",
+          "modelo": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptica",
-          "modelo": "mistral-small-latest",
-          "texto": "OpenAI dice que prohibir la IA en exámenes impide evaluar el \"uso responsable\" de herramientas, pero ¿qué demuestra que un estudiante sepa usar IA de forma responsable si el examen no lo exige? Un ejemplo: en un ejercicio, un alumno podría pedir a la IA que resuelva un problema complejo y luego explicar el código sin entenderlo. La \"responsabilidad\" se mide mejor con preguntas específicas sobre decisiones técnicas, no con herramientas que hacen el trabajo por ellos. Además, si el examen no incluye un componente de reflexión oral o análisis de alternativas, ¿cómo sabes que no está delegando?",
-          "gesto": "examen"
+          "personalidad": "esceptica",
+          "version": "mistral-small-latest",
+          "texto": "¿Que la IA puede generar soluciones completas? Perfecto, entonces pongamos un ejemplo: un candidato usa IA para escribir un algoritmo de ordenamiento y lo entrega como suyo. Si la prueba no prohíbe explícitamente copiar código, ¿cómo distingues si el error en el código es del candidato o un fallo de la IA? ¿O acaso asumimos que el candidato entiende lo que entregó? Eso no es evaluar competencia, es apostar a que la IA no se equivoque.",
+          "expresion": "inspect"
         }
       ],
       "sintesis": {
-        "hablante": "deepseek",
+        "modelo": "deepseek",
         "rol": "moderadora",
-        "modelo": "deepseek-r1:8b",
+        "version": "deepseek-r1:8b",
         "acuerdos": [],
         "desacuerdos": [
-          "Mistral cree que prohibir la IA en exámenes impide evaluar el 'uso responsable' de herramientas, mientras que OpenAI defiende que la prohibición total no refleja el trabajo real en la industria.",
-          "Mistral señala que si el examen no exige el uso de IA, no se puede medir el 'uso responsable', y OpenAI responde que la prohibición total también tiene un coste pedagógico al no permitir evaluar competencias con herramientas reales.",
-          "Ambas discrepan en si la prueba debe simular el contexto real de la industria: Mistral pregunta si el diseño de software en las pruebas refleja el contexto real, y OpenAI responde que la clave es definir el objetivo y ajustar las reglas."
+          "Si la prueba es 'resolver problemas reales', Mistral defiende que el uso de IA debe ser permitido como parte de la habilidad, mientras que OpenAI señala que en ese caso hay que regular el uso para medir competencias específicas.",
+          "Mistral cree que prohibir el uso de IA es como ignorar el uso de herramientas en programación, mientras que OpenAI piensa que no basta con prohibir, sino con regular el uso para evitar injusticias."
         ],
-        "cuestionAbierta": "¿Cómo garantizar que los estudiantes no usen IA para copiar soluciones en lugar de demostrar su conocimiento?"
+        "cuestionAbierta": "¿Cómo distinguir si un candidato ha cometido un error en el código o la IA lo ha hecho?",
+        "expresion": "wary"
       }
     }
   }

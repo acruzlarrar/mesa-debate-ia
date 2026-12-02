@@ -6,6 +6,8 @@ import { ErrorDebate } from "./errores"
 export type Peticion = {
   instrucciones: string
   entrada: string
+  /** JSON Schema de la respuesta */
+  esquema: object
   /** Se cancela si el navegador corta la petición */
   senal?: AbortSignal
 }
@@ -158,7 +160,7 @@ function exigirTexto(proveedor: Proveedor, texto: unknown) {
 }
 
 /** OpenAI: Responses API. */
-async function pedirAOpenAI({ instrucciones, entrada, senal }: Peticion) {
+async function pedirAOpenAI({ instrucciones, entrada, esquema, senal }: Peticion) {
   const datos = (await postJson(
     "openai",
     "https://api.openai.com/v1/responses",
@@ -167,6 +169,9 @@ async function pedirAOpenAI({ instrucciones, entrada, senal }: Peticion) {
       instructions: instrucciones,
       input: entrada,
       max_output_tokens: 1500,
+      text: {
+        format: { type: "json_schema", name: "intervencion", strict: true, schema: esquema },
+      },
       store: false,
     },
     { clave: entorno.clave("openai"), senal }
@@ -182,7 +187,7 @@ async function pedirAOpenAI({ instrucciones, entrada, senal }: Peticion) {
 }
 
 /** Mistral: Chat Completions API. */
-async function pedirAMistral({ instrucciones, entrada, senal }: Peticion) {
+async function pedirAMistral({ instrucciones, entrada, esquema, senal }: Peticion) {
   const datos = (await postJson(
     "mistral",
     "https://api.mistral.ai/v1/chat/completions",
@@ -192,7 +197,11 @@ async function pedirAMistral({ instrucciones, entrada, senal }: Peticion) {
         { role: "system", content: instrucciones },
         { role: "user", content: entrada },
       ],
-      max_tokens: 600,
+      max_tokens: 800,
+      response_format: {
+        type: "json_schema",
+        json_schema: { name: "intervencion", strict: true, schema: esquema },
+      },
     },
     { clave: entorno.clave("mistral"), senal }
   )) as { choices?: { message?: { content?: unknown } }[] } | null
@@ -215,10 +224,12 @@ const sinMarcas = (texto: string) =>
  * límite, y `think: false` no lo evita con este modelo. Por eso se usa el modo
  * `raw` con su plantilla y el bloque <think> ya cerrado: contesta directamente.
  */
-export async function pedirAOllama(
-  { instrucciones, entrada, senal }: Peticion,
-  esquema: object
-) {
+export async function pedirAOllama({
+  instrucciones,
+  entrada,
+  esquema,
+  senal,
+}: Peticion) {
   const datos = (await postJson(
     "ollama",
     `${entorno.ollamaUrl()}/api/generate`,

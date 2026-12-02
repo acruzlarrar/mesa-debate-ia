@@ -38,35 +38,42 @@ export const PERFILES = {
 
 export type PerfilId = keyof typeof PERFILES
 
-/** Gestos que puede elegir cada modelo para acompañar lo que dice. */
-export const GESTOS = {
-  entusiasmo: "Con entusiasmo",
-  orgullo: "Con orgullo",
-  ironia: "Con ironía",
-  acuerdo: "Dando la razón",
-  empatia: "Con empatía",
-  sorpresa: "Con sorpresa",
-  duda: "Con recelo",
-  examen: "Examinando los datos",
-  reflexion: "Pensándolo",
-  desacuerdo: "En desacuerdo",
-  enfado: "Con enfado",
-  confusion: "Con confusión",
+/**
+ * Los 28 estados de BoopFace. La clave es el valor que devuelve el modelo y que
+ * recibe avatar.play().
+ */
+export const EXPRESIONES = {
+  idle: "Reposo",
+  bored: "Aburrido",
+  "waiting-spin": "Espera · giro",
+  "waiting-wrap": "Espera · vuelta",
+  "waiting-wave": "Espera · ola",
+  input: "Escribiendo",
+  affirm: "Asentir",
+  success: "Éxito",
+  failure: "Fallo",
+  wary: "Recelo",
+  inspect: "Examinar",
+  observe: "Observar",
+  think: "Pensar",
+  ponder: "Cavilar",
+  bow: "Reverencia",
+  angry: "Enfado",
+  refuse: "Negar",
+  shake: "Apartar la vista",
+  surprise: "Sorpresa",
+  love: "Amor",
+  wink: "Guiño",
+  smug: "Presumido",
+  bounce: "Rebote",
+  "smug-bounce": "Rebote presumido",
+  dizzy: "Mareo",
+  random: "Azar",
+  sleep: "Dormir",
+  wake: "Despertar",
 } as const
 
-export type GestoId = keyof typeof GESTOS
-
-/** Gesto de cada perfil, por si el modelo no elige ninguno válido. */
-export const GESTO_DE_PERFIL: Record<PerfilId, GestoId> = {
-  analitica: "examen",
-  esceptica: "duda",
-  pragmatica: "examen",
-  creativa: "entusiasmo",
-  empatica: "empatia",
-  estratega: "reflexion",
-  pedagogica: "entusiasmo",
-  conciliadora: "acuerdo",
-}
+export type ExpresionId = keyof typeof EXPRESIONES
 
 export const MAX_PREGUNTA = 500
 
@@ -80,6 +87,13 @@ export const NOMBRES: Record<Proveedor, string> = {
   ollama: "DeepSeek (Ollama)",
 }
 
+/** Cómo se llama cada robot en la tarjeta. */
+export const NOMBRE_DE: Record<Hablante, string> = {
+  openai: "OpenAI",
+  mistral: "Mistral",
+  deepseek: "DeepSeek",
+}
+
 export type Configuracion = {
   pregunta: string
   perfiles: Record<Participante, PerfilId>
@@ -87,22 +101,26 @@ export type Configuracion = {
 
 export type Turno = {
   orden: number
-  hablante: Participante
+  /** Quién habla. Lo pone el servidor, no el modelo */
+  modelo: Hablante
   nombre: string
-  perfil: PerfilId
-  modelo: string
+  /** La moderadora no tiene; solo interviene así en el debate de ejemplo */
+  personalidad?: PerfilId
+  /** Versión del modelo, por ejemplo mistral-small-latest */
+  version: string
   texto: string
-  /** Expresión que ha elegido el modelo para esta intervención */
-  gesto: GestoId
+  /** La ha elegido el modelo para esta intervención */
+  expresion: ExpresionId
 }
 
 export type Sintesis = {
-  hablante: "deepseek"
+  modelo: "deepseek"
   rol: "moderadora"
-  modelo: string
+  version: string
   acuerdos: string[]
   desacuerdos: string[]
   cuestionAbierta: string
+  expresion: ExpresionId
 }
 
 export type CodigoError =

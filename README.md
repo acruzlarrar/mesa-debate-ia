@@ -35,11 +35,29 @@ Cada participante tiene su propio selector con las ocho personalidades. Al elegi
 | `pedagogica` | Explica con ejemplos sencillos y preguntas | Asiente y guiña un ojo con una pizarra |
 | `conciliadora` | Busca puntos en común y propone acuerdos | Se inclina y junta dos círculos |
 
+### Los tres robots
+
+Los tres son de [BoopFace](https://boopface.com), dibujados con el mismo contorno de tinta y relleno de cera. Se distinguen por el color, la forma y el acabado:
+
+| Robot | Color | Cabeza | Cera | Lleva |
+| --- | --- | --- | --- | --- |
+| OpenAI | Rosa | Redonda | A rayas horizontales | El accesorio de su personalidad |
+| Mistral | Azul | Cuadrada | A rayas verticales | El accesorio de su personalidad |
+| DeepSeek | Lila | Intermedia | Frotada, con grano de tiza | Un mazo y la etiqueta «Moderadora» |
+
+Durante el debate están los tres a la vista con su nombre. Quien tiene el turno se ve más grande, con un garabato detrás y el texto «Tiene la palabra», y el bocadillo sale hacia él. Su nombre aparece también en la barra de controles, que no se pierde al bajar. Así se sabe quién habla sin depender del color ni del movimiento.
+
+### Probar las 28 expresiones
+
+El botón **Probar las 28 expresiones** abre un debate de ejemplo con un turno por cada estado de BoopFace, sin llamar a ningún modelo. Usa el mismo visor que un debate real (`app/visor.tsx`). Con «Todos», los turnos se reparten entre los tres robots. Con «OpenAI», «Mistral» o «DeepSeek», ese robot hace las 28, y al cambiar de uno a otro se conserva la expresión para compararla.
+
+![Las 28 expresiones](evidencias/capturas/8-expresiones.png)
+
 ### Recorrer el debate
 
 - **Envío**: una pregunta vacía o con solo espacios muestra un aviso y no genera ninguna petición. Mientras se debate, el envío está desactivado.
 - **Errores**: se puede reintentar sin volver a escribir nada. Si ya había intervenciones, se pueden leer.
-- **Navegación**: Anterior, Siguiente, contador («Turno 2 de 5») y filtro por participante. La síntesis es el último turno. Todo usa los datos ya recibidos.
+- **Navegación**: Anterior, Siguiente, contador («Turno 2 de 5»), filtro por participante y «Ver la conclusión», que lleva a la síntesis de DeepSeek, el último turno. Todo usa los datos ya recibidos.
 - **Reproducir y Pausar**: un rotulador va marcando el texto al ritmo de la lectura y, al acabar un turno, pasa al siguiente. Al pausar se queda en la palabra por la que iba. Se detiene cuando termina de leer el último turno, al cambiar de filtro o al iniciar otro debate.
 - **Con voz**: lee el debate en alto mientras lo marca, con una voz distinta para cada IA.
 - **Otro debate**: cada respuesta monta un visor nuevo (`app/visor.tsx`), así que el turno y el filtro empiezan de cero.
@@ -52,11 +70,11 @@ Las voces dependen del navegador y del sistema. Las de Windows avisan de cada pa
 
 ### Diseño pneumórfico de papelería
 
-El fondo es una hoja de cuaderno y la tarjeta, un bloc con espiral del mismo papel. El relieve sale de dos sombras, una clara y otra oscura. Lo que se puede pulsar sobresale; lo seleccionado se hunde y su contorno se engrosa; lo desactivado pierde el relieve y queda con borde discontinuo.
+El fondo es una hoja de cuaderno en la que se van escribiendo frases entre los renglones y dibujando bocetos (`app/fondo.tsx`). Van en los márgenes, a lápiz y más claros que la tarjeta, para no quitarle protagonismo; en pantallas estrechas, encima y debajo de ella. La tarjeta es un bloc con espiral del mismo papel. El relieve sale de dos sombras, una clara y otra oscura. Lo que se puede pulsar sobresale; lo seleccionado se hunde y su contorno se engrosa; lo desactivado pierde el relieve y queda con borde discontinuo.
 
 Cada zona usa un papel distinto: la configuración son dos notas adhesivas, rosa para OpenAI y azul para Mistral; las intervenciones van en un hueco de papel cuadriculado, en una nota del color de quien habla; y la síntesis es la única hoja rayada con marco, pegada con cinta lila.
 
-Se puede usar entera con el teclado. Los botones desactivados usan `aria-disabled` en vez de `disabled` para no perder el foco al llegar al último turno. Con «reducir movimiento» activado en el sistema, las animaciones en bucle se paran.
+Se puede usar entera con el teclado. Los botones desactivados usan `aria-disabled` en vez de `disabled` para no perder el foco al llegar al último turno. Con «reducir movimiento» activado en el sistema, las animaciones en bucle se paran y el fondo aparece ya dibujado.
 
 ## Cómo funciona el servidor
 
@@ -73,7 +91,7 @@ Se puede usar entera con el teclado. Los botones desactivados usan `aria-disable
 2. **Debate** en dos rondas: OpenAI, Mistral, OpenAI, Mistral. Cada modelo recibe las instrucciones de su perfil y todas las intervenciones anteriores.
 3. **Modera**: envía el diálogo completo a DeepSeek y comprueba que devuelve el formato pedido. Si la síntesis llega cortada o mal formada, lo intenta una vez más.
 
-Son cinco llamadas a tres proveedores: dos a OpenAI, dos a Mistral y una a Ollama (dos si hay reintento). El registro del servidor muestra cada una con su proveedor, modelo, perfil y duración, sin claves.
+Son cinco llamadas a tres proveedores: dos a OpenAI, dos a Mistral y una a Ollama (dos si hay reintento). El registro del servidor muestra cada una con su proveedor, modelo, perfil, duración y expresión elegida, sin claves.
 
 Respuesta correcta:
 
@@ -82,8 +100,8 @@ Respuesta correcta:
   "ok": true,
   "id": "…",
   "pregunta": "…",
-  "turnos": [{ "orden": 1, "hablante": "openai", "nombre": "OpenAI", "perfil": "analitica", "modelo": "…", "texto": "…", "gesto": "examen" }],
-  "sintesis": { "hablante": "deepseek", "rol": "moderadora", "modelo": "…", "acuerdos": [], "desacuerdos": [], "cuestionAbierta": "…" }
+  "turnos": [{ "orden": 1, "modelo": "openai", "nombre": "OpenAI", "personalidad": "analitica", "version": "gpt-5.4-mini", "texto": "…", "expresion": "think" }],
+  "sintesis": { "modelo": "deepseek", "rol": "moderadora", "version": "deepseek-r1:8b", "acuerdos": [], "desacuerdos": [], "cuestionAbierta": "…", "expresion": "success" }
 }
 ```
 
@@ -95,16 +113,22 @@ Ejemplo real, en `evidencias/personalidades.json`: la misma pregunta («¿Deber�
 
 | OpenAI | Cómo abre el debate |
 | --- | --- |
-| `analitica` | «La cuestión es qué se quiere medir: si la prueba evalúa razonamiento, diseño y depuración, la IA puede ser una herramienta legítima […]. Esto vale si la prueba está bien diseñada» |
-| `creativa` | «No lo prohibiría en bloque; pondría un modo “cocina abierta”. […] Prohibirla toda sería como vetar los destornilladores por miedo a los tornillos.» |
+| `analitica` | «La pregunta clave es qué se evalúa: si se mide programación básica en un entorno controlado, limitar la IA puede tener sentido […]. Esto vale si la prueba define con precisión qué ayuda externa está permitida» |
+| `creativa` | «No la prohibiría en bloque: me parece más útil cambiar la prueba que perseguir al fantasma. […] Es como dejar usar calculadora en un taller de carpintería» |
 
-Las dos rechazan la prohibición total, pero argumentan distinto. La analítica separa qué se mide y declara sus supuestos («esto vale si…»). La creativa propone una alternativa con nombre propio y la explica con comparaciones. También cambia la síntesis: con la analítica la moderadora encuentra un acuerdo y con la creativa, ninguno.
+Las dos rechazan la prohibición total, pero argumentan distinto. La analítica separa qué se mide y declara sus supuestos («esto vale si…»). La creativa propone cambiar la prueba y lo explica con comparaciones. También cambia la expresión con la que abren: `think` la analítica y `bounce` la creativa.
 
 Las instrucciones piden no inventar estudios ni cifras, pero son modelos de lenguaje: cualquier dato que aparezca en un debate hay que comprobarlo.
 
-### Los gestos de los robots
+### Las expresiones
 
-Cada modelo termina su intervención con una marca, por ejemplo `[gesto: ironia]`, que elige de una lista según lo que acaba de decir. El servidor la separa del texto (`lib/server/gestos.ts`) y la devuelve en el campo `gesto` del turno. Si falta o no está en la lista, usa el gesto habitual del perfil. Para que varíen, a cada modelo no se le ofrecen los que ya ha usado en ese debate. DeepSeek no elige el suyo: depende de cuántos acuerdos y desacuerdos haya encontrado.
+La personalidad la elige el usuario y marca cómo argumenta cada participante. La expresión la decide el modelo en cada intervención, según lo que dice.
+
+1. **Petición**: cada modelo contesta con un JSON que tiene `texto` y `expresion`. Las instrucciones de cada personalidad orientan sus expresiones, y todos reciben el catálogo de 28 valores con cuándo usar cada uno (`lib/server/expresiones.ts`). DeepSeek elige la suya según cómo ha acabado el debate.
+2. **Validación**: el servidor comprueba que `expresion` está en el catálogo. Si falta o no existe, conserva el texto y usa `idle`. El modelo solo aporta esos dos campos: `modelo` y `personalidad` los pone el servidor.
+3. **Reproducción**: al mostrar un turno, el robot de ese modelo ejecuta `avatar.play(turno.expresion)` y la repite mientras el turno está a la vista, tanto al avanzar como al retroceder. Los otros dos se quedan en reposo. La etiqueta de la nota muestra el nombre del estado y su valor.
+
+`wake` solo se aprecia en un robot dormido, así que antes se le duerme un momento. Con la voz activada, el robot alterna su expresión con la de hablar.
 
 ### La moderadora
 
@@ -134,14 +158,17 @@ Las claves se leen de variables de entorno en módulos marcados con `server-only
 - `lib/server/validar.ts`: validación de la entrada.
 - `lib/server/debate.ts`: orden de los turnos, contexto, moderación y registro.
 - `lib/server/proveedores.ts`: llamadas a OpenAI, Mistral y Ollama.
-- `lib/server/gestos.ts`: gesto que acompaña a cada intervención.
+- `lib/server/expresiones.ts`: catálogo para los modelos, validación de la expresión y lectura de cada intervención.
+- `lib/ejemplo.ts`: debate de ejemplo con las 28 expresiones.
 - `app/mesa-debate.tsx`: configuración, envío, espera y errores.
 - `app/visor.tsx`: navegación, filtro, reproducción y síntesis.
 - `app/lectura.tsx`: lectura en voz alta y rotulador que la acompaña.
 - `lib/lectura.ts`: separación en frases, tiempos y reparto de voces.
 - `app/boton.tsx`: botón en relieve.
-- `app/avatar.tsx`: robots de quienes debaten. Son de [BoopFace](https://boopface.com), de CX ArtLab (código con licencia MIT). Aquí está la secuencia de gestos de cada personalidad.
-- `app/accesorios.tsx`: dibujo que acompaña a cada personalidad.
+- `app/reparto.tsx`: los tres robots con su nombre, y quién tiene la palabra.
+- `app/avatar.tsx`: robot de [BoopFace](https://boopface.com), de CX ArtLab (código con licencia MIT). Reproduce la expresión del turno o, en la configuración, la secuencia de la personalidad.
+- `app/fondo.tsx`: apuntes y bocetos del cuaderno.
+- `app/accesorios.tsx`: dibujo que acompaña a cada personalidad y a la moderadora.
 - `app/trazo.tsx`: filtros SVG que redibujan los robots a mano, con contorno de tinta y relleno de cera.
 - `app/globals.css`: colores, relieve, distribución y animaciones. Cambia los colores de [Plop UI](https://plopui.com) (licencia MIT), de donde salen las notas, las hojas, los campos, los títulos, las etiquetas y los avisos.
 - `app/letras/`: la letra [Sketchpop](https://plopui.com), de Lark Sigmuond Babao (licencia OFL 1.1), con las tildes, la ñ, ¿ y ¡ que le faltaban. La genera `scripts/letra-espanol.py`.
@@ -162,7 +189,7 @@ Las pruebas con los modelos reales necesitan la aplicación y Ollama en marcha. 
 
 `evidencias/registro-servidor.log` es el registro del servidor durante esas pruebas. Cada debate se localiza por su `id`.
 
-`evidencias/capturas/` muestra un debate real completado solo con el teclado, y la tarjeta en una pantalla de 375 px.
+`evidencias/capturas/` muestra un debate real completado solo con el teclado, la tarjeta en una pantalla de 375 px, el fondo en una de 1920 px y las 28 expresiones.
 
 ## Desplegar en Vercel
 

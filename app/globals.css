@@ -85,6 +85,7 @@
 }
 
 body {
+  position: relative;
   min-height: 100vh;
   margin: 0;
   line-height: 1.5;
@@ -92,6 +93,7 @@ body {
 }
 
 main {
+  position: relative;
   max-width: 64rem;
   margin: 0 auto;
   padding: 2rem 1rem 4rem;
@@ -104,6 +106,74 @@ p {
 :focus-visible {
   outline: 3px solid var(--trazo);
   outline-offset: 4px;
+}
+
+/* Fondo: apuntes y bocetos en los márgenes del cuaderno. Van a lápiz, más
+   claros que cualquier texto de la tarjeta, para no quitarle protagonismo. */
+
+.fondo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--trazo) 52%, transparent);
+  pointer-events: none;
+}
+
+.apunte {
+  position: absolute;
+  transition: opacity 0.8s;
+}
+
+.apunte.borrando {
+  opacity: 0;
+}
+
+.apunte svg {
+  display: block;
+  width: min(100%, 7rem);
+  margin: 0 auto;
+  overflow: visible;
+  filter: url(#plop-wob1);
+}
+
+.lapiz {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.mancha {
+  translate: 2.5px 2px;
+}
+
+/* 32 px por línea, como los renglones, y apoyada en ellos */
+.apunte p {
+  translate: 0 5px;
+  font: italic 700 21px / 32px var(--plop-font-letter);
+  text-align: center;
+}
+
+.apunte p > span {
+  background: linear-gradient(
+      179deg,
+      transparent 24%,
+      var(--rotulador) 28% 78%,
+      transparent 82%
+    )
+    0 0 / 100% 100% no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  .apunte p > span {
+    background: none;
+  }
+
+  .mancha {
+    opacity: 0.45;
+  }
 }
 
 /* Cabecera */
@@ -324,8 +394,24 @@ header p {
   height: 100%;
 }
 
+/* Cada robot, con su forma de pintar */
+[data-quien="openai"] {
+  --trazo-1: url(#trazo-openai-1);
+  --trazo-2: url(#trazo-openai-2);
+}
+
+[data-quien="mistral"] {
+  --trazo-1: url(#trazo-mistral-1);
+  --trazo-2: url(#trazo-mistral-2);
+}
+
+[data-quien="deepseek"] {
+  --trazo-1: url(#trazo-deepseek-1);
+  --trazo-2: url(#trazo-deepseek-2);
+}
+
 .avatar {
-  filter: url(#trazo-1);
+  filter: var(--trazo-1);
   transform-origin: 50% 85%;
 }
 
@@ -421,18 +507,51 @@ header p {
     animation: acercar-derecha 3s ease-in-out infinite;
   }
 
-  .turno,
-  .sintesis {
+  .turno {
     animation: aparecer 0.35s ease-out;
   }
 
+  /* Solo se mueve quien tiene la palabra, y solo con su expresión */
+  .reparto .robot {
+    --cabeza: quieta;
+  }
+
+  /* La lupa, a un lado: delante de los ojos taparía la expresión */
+  .reparto [data-perfil="analitica"] {
+    --objeto: balancear;
+    --ritmo-objeto: 3.2s;
+  }
+
+  .reparto:has([aria-current]) li:not([aria-current]) :is(.avatar, .accesorio) {
+    animation: none;
+  }
+
+  .lapiz {
+    animation: trazar 0.9s ease-in-out backwards;
+  }
+
+  .mancha {
+    animation: aparecer-mancha 0.8s ease-out backwards;
+  }
+
+  .apunte p > span {
+    animation: marcar 0.7s var(--escrita) ease-out backwards;
+  }
+
+  .apunte p > span > span {
+    animation: escribir 0.12s backwards;
+  }
+
+  .apunte svg {
+    animation: hervir 1.1s steps(1) infinite;
+  }
 }
 
 @keyframes quieta {
 }
 @keyframes temblar {
   50% {
-    filter: url(#trazo-2);
+    filter: var(--trazo-2);
   }
 }
 @keyframes ladear {
@@ -498,6 +617,23 @@ header p {
   0%, 100% { transform: translateX(3px); }
   50%, 70% { transform: translateX(-4px); }
 }
+@keyframes trazar {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes aparecer-mancha {
+  from { opacity: 0; }
+}
+@keyframes escribir {
+  from { opacity: 0; }
+}
+@keyframes marcar {
+  from { background-size: 0 100%; }
+}
+@keyframes hervir {
+  50% { filter: url(#plop-wob2); }
+}
 @keyframes aparecer {
   from { opacity: 0; transform: translateY(0.6rem); }
 }
@@ -529,6 +665,12 @@ header p {
 .mistral {
   --propio: #bde0fe;
   --plop-paper: #ffafcc;
+  --rotulador: #ffafcc;
+}
+
+.deepseek {
+  --propio: #e6d6ef;
+  --plop-paper: #ffc8dd;
   --rotulador: #ffafcc;
 }
 
@@ -607,18 +749,78 @@ header p {
   gap: 0.6rem;
 }
 
-.trio {
-  display: flex;
+/* Los tres robots a la mesa */
+.reparto {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
-  gap: clamp(0.2rem, 3vw, 2rem);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
 }
 
-.trio .robot {
-  --lado: clamp(5rem, 22vw, 8.5rem);
+.reparto li {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0.3rem;
+  padding-bottom: 1.7rem;
 }
 
-.trio :nth-child(2).robot {
-  --lado: clamp(4.2rem, 18vw, 7rem);
+.reparto .robot {
+  --lado: clamp(4.2rem, 19vw, 6.2rem);
+  transition: width 0.25s, height 0.25s, opacity 0.25s;
+}
+
+.reparto [aria-current] .robot {
+  --lado: clamp(5.4rem, 25vw, 8.4rem);
+}
+
+.reparto:has([aria-current]) li:not([aria-current]) .robot {
+  opacity: 0.55;
+}
+
+/* Garabato de cera detrás de quien tiene la palabra */
+.reparto [aria-current]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 8%;
+  width: min(11.5rem, 100%);
+  height: 52%;
+  border-radius: 48% 52% 55% 45%;
+  background: repeating-linear-gradient(
+    -24deg,
+    var(--propio) 0 7px,
+    transparent 7px 10px
+  );
+  filter: url(#plop-wob2);
+}
+
+.rol {
+  color: var(--plop-on-soft);
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.deepseek > .rol,
+.moderadora .rol {
+  padding: 0.1rem 0.7rem;
+  border: 2px solid var(--trazo);
+  border-radius: 1rem 0.8rem 1.1rem 0.9rem;
+  color: var(--plop-on);
+  font-weight: 700;
+}
+
+.en-turno {
+  position: absolute;
+  bottom: 0;
+  font: italic 700 1.05rem / 1.3 var(--plop-font-letter);
+  white-space: nowrap;
 }
 
 .fallo {
@@ -640,16 +842,24 @@ header p {
   justify-self: start;
 }
 
+/* Lo primero que se lee */
 .pregunta {
-  font-size: 1.25rem;
+  font: italic 700 clamp(1.25rem, 3.4vw, 1.65rem) / 1.35 var(--plop-font-letter);
+  text-wrap: balance;
 }
 
+.saltos,
 .filtros,
 .navegacion {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.9rem;
+}
+
+.conclusion {
+  margin-left: auto;
+  background: var(--lila);
 }
 
 /* Se queda a la vista, para poder pausar durante la lectura */
@@ -683,7 +893,18 @@ header p {
 .contador {
   min-width: 8.5rem;
   font-size: 1.15rem;
+  line-height: 1.25;
   text-align: center;
+}
+
+.contador strong {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 0.6rem;
+  border-radius: 0.5rem 0.7rem 0.4rem 0.6rem;
+  background: var(--propio);
+  color: #3a2749;
 }
 
 /* Rotulador fluorescente: cada palabra leída es una pasada, con la inclinación
@@ -725,19 +946,43 @@ header p {
 }
 
 .turno {
-  display: flex;
-  align-items: start;
-  margin-top: 0.8rem;
-  gap: 1.8rem;
+  position: relative;
 }
 
-.turno.mistral {
-  flex-direction: row-reverse;
+/* Pico de bocadillo que sale del texto hacia quien habla */
+.pico {
+  position: absolute;
+  top: -0.95rem;
+  left: calc(50% - 1.1rem);
+  width: 2.2rem;
+  height: 1.2rem;
+  background: var(--propio);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.openai .pico {
+  left: calc(16.6% - 1.1rem);
+}
+
+.mistral .pico {
+  left: calc(83.3% - 1.1rem);
 }
 
 .nota {
-  flex: 1;
   padding: 1.6rem 1.5rem 1.7rem;
+}
+
+/* La cinta, donde no tape el pico */
+.turno.deepseek .nota::before {
+  left: 22%;
+}
+
+.expresion code {
+  margin-left: 0.2em;
+  font: inherit;
+  font-weight: 400;
+  text-transform: none;
+  opacity: 0.85;
 }
 
 .nota p {
@@ -753,7 +998,7 @@ header p {
   margin-bottom: 0.7rem;
 }
 
-.nota .cabecera > :last-child {
+.cabecera > :last-child {
   margin-left: auto;
 }
 
@@ -763,7 +1008,6 @@ header p {
   --rotulador: #ffafcc;
   display: grid;
   gap: 1.4rem;
-  margin-top: 0.8rem;
   padding: 2.2rem clamp(1rem, 3vw, 1.8rem) 2rem;
   background:
     repeating-linear-gradient(transparent 0 31px, rgb(205 180 219 / 0.45) 31px 32px),
@@ -829,19 +1073,19 @@ header p {
     display: none;
   }
 
-  .turno,
-  .turno.mistral {
-    flex-direction: column;
-    gap: 0.8rem;
+  /* Sitio para los apuntes del fondo, que aquí no tienen márgenes */
+  main {
+    padding-top: 5.5rem;
+    padding-bottom: 10rem;
   }
 
-  .turno.mistral .robot {
-    align-self: end;
-    margin-right: 1rem;
+  .saltos {
+    display: grid;
+    gap: 0.7rem;
   }
 
-  .nota {
-    width: 100%;
+  .conclusion {
+    margin: 0;
   }
 
   .tarjeta {
@@ -885,6 +1129,15 @@ header p {
     font-size: 1rem;
   }
 
+  .navegacion > .boton {
+    padding-inline: 0.35rem;
+  }
+
+  .en-turno,
+  .reparto .rol {
+    font-size: 0.95rem;
+  }
+
   .contador {
     flex: 1;
     min-width: 0;
@@ -899,5 +1152,21 @@ header p {
 
   .lector .boton {
     flex: 1;
+  }
+}
+
+@media (max-width: 23rem) {
+  /* Etiquetas con el nombre, para que quepan las tres */
+  .reparto li > .etiqueta {
+    zoom: 0.82;
+  }
+
+  .reparto .rol {
+    padding-inline: 0.3rem;
+    font-size: 0.85rem;
+  }
+
+  .contador strong {
+    padding: 0 0.2rem;
   }
 }

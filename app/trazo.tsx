@@ -1,3 +1,15 @@
+import type { Hablante } from "@/lib/debate"
+
+/**
+ * Cómo pinta la cera cada robot: a rayas horizontales, a rayas verticales o
+ * frotada, con grano de tiza.
+ */
+const ACABADOS: Record<Hablante, string> = {
+  openai: "0.035 0.5",
+  mistral: "0.4 0.03",
+  deepseek: "0.16 0.2",
+}
+
 /**
  * Filtros SVG que redibujan los robots a mano: contorno de tinta tembloroso,
  * relleno de cera y borde blanco de pegatina. Se aplican desde globals.css.
@@ -5,21 +17,35 @@
 export function FiltrosDeTrazo() {
   return (
     <svg width="0" height="0" className="filtros-svg" aria-hidden="true">
-      <Trazo id="trazo-1" tinta={2.6} borde={6} temblor={7} semilla={7} />
-      <Trazo id="trazo-2" tinta={2.6} borde={6} temblor={7} semilla={23} />
-      <Trazo id="trazo" tinta={1.8} borde={4.5} temblor={5} semilla={7} />
+      {(Object.keys(ACABADOS) as Hablante[]).flatMap((quien) =>
+        // Dos versiones del mismo dibujo, para que el contorno tiemble
+        [7, 23].map((semilla, i) => (
+          <Trazo
+            key={`${quien}-${i}`}
+            id={`trazo-${quien}-${i + 1}`}
+            cera={ACABADOS[quien]}
+            tinta={2.6}
+            borde={6}
+            temblor={7}
+            semilla={semilla}
+          />
+        ))
+      )}
+      <Trazo id="trazo" cera={ACABADOS.openai} tinta={1.8} borde={4.5} temblor={5} semilla={7} />
     </svg>
   )
 }
 
 function Trazo({
   id,
+  cera,
   tinta,
   borde,
   temblor,
   semilla,
 }: {
   id: string
+  cera: string
   tinta: number
   borde: number
   temblor: number
@@ -45,7 +71,7 @@ function Trazo({
       {/* Huecos blancos de la cera, solo sobre los colores claros (no en los ojos) */}
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.035 0.5"
+        baseFrequency={cera}
         numOctaves={2}
         seed={4}
         result="grano"

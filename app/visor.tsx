@@ -12,40 +12,58 @@ import {
 import { useState, type ReactNode } from "react"
 
 import {
-  GESTOS,
-  NOMBRES,
+  EXPRESIONES,
+  NOMBRE_DE,
   PERFILES,
+  type ExpresionId,
   type Hablante,
+  type PerfilId,
   type Sintesis,
   type Turno,
 } from "@/lib/debate"
-import { ACCIONES, Avatar } from "./avatar"
 import { Boton } from "./boton"
 import { hayVoz, useLectura, type ControlLectura } from "./lectura"
+import { Reparto } from "./reparto"
 
+type Paso = Turno | Sintesis
 type Filtro = "todos" | Hablante
 
-const FILTROS: Record<Filtro, string> = {
-  todos: "Todos",
-  openai: NOMBRES.openai,
-  mistral: NOMBRES.mistral,
-  deepseek: "DeepSeek",
+/** Lo que se recorre con cada filtro. */
+export type Pasos = Record<Filtro, Paso[]>
+
+const FILTROS: Record<Filtro, string> = { todos: "Todos", ...NOMBRE_DE }
+
+export function separarPasos(turnos: Turno[], sintesis?: Sintesis): Pasos {
+  const todos = sintesis ? [...turnos, sintesis] : turnos
+  const de = (quien: Hablante) => todos.filter((p) => p.modelo === quien)
+  return {
+    todos,
+    openai: de("openai"),
+    mistral: de("mistral"),
+    deepseek: de("deepseek"),
+  }
 }
+
+const esSintesis = (paso: Paso): paso is Sintesis => "acuerdos" in paso
+
+// En el debate de ejemplo, el mismo turno lo hace un robot distinto en cada filtro
+const esElMismo = (a: Paso) => (b: Paso) =>
+  esSintesis(a) || esSintesis(b) ? a === b : a.orden === b.orden
 
 /**
  * Recorre un debate ya recibido, sin más peticiones. Cada debate monta un visor
  * nuevo, así que el turno, el filtro y la reproducción empiezan de cero.
  */
 export function Visor({
+  titulo,
   pregunta,
-  turnos,
-  sintesis,
+  pasos,
   conVoz,
   alCambiarVoz,
 }: {
+  titulo: string
   pregunta: string
-  turnos: Turno[]
-  sintesis?: Sintesis
+  pasos: Pasos
   conVoz: boolean
   alCambiarVoz: (conVoz: boolean) => void
 }) {
@@ -53,16 +71,19 @@ export function Visor({
   const [indice, setIndice] = useState(0)
   const [reproduciendo, setReproduciendo] = useState(false)
   // Último turno leído hasta el final
-  const [leido, setLeido] = useState<Turno | Sintesis>()
+  const [leido, setLeido] = useState<Paso>()
   const [vuelta, setVuelta] = useState(0)
   const [aviso, setAviso] = useState("")
 
-  const todos = sintesis ? [...turnos, sintesis] : turnos
-  const filtrar = (f: Filtro) =>
-    todos.filter((p) => f === "todos" || p.hablante === f)
-  const visibles = filtrar(filtro)
+  const visibles = pasos[filtro]
   const paso = visibles[indice]
   const ultimo = visibles.length - 1
+  const conclusion = pasos.todos.findIndex(esSintesis)
+
+  const personalidades: Partial<Record<Hablante, PerfilId>> = {}
+  for (const p of pasos.todos) {
+    if (!esSintesis(p)) personalidades[p.modelo] = p.personalidad
+  }
 
   function ir(n: number) {
     setIndice(n)
@@ -92,32 +113,45 @@ export function Visor({
     },
   }
 
+  function filtrar(f: Filtro, n: number) {
+    setFiltro(f)
+    setIndice(Math.max(0, n))
+    setReproduciendo(false)
+  }
+
   return (
     <section
       className="debate"
-      aria-label="Debate"
+      aria-label={titulo}
       // Para que un lector de pantalla no hable a la vez que la voz
       aria-live={reproduciendo && conVoz ? "off" : undefined}
     >
-      <Heading level={2}>Debate</Heading>
+      <Heading level={2}>{titulo}</Heading>
       <p className="pregunta">{pregunta}</p>
 
-      <div className="filtros" role="group" aria-label="Filtrar por participante">
-        {(Object.keys(FILTROS) as Filtro[]).map((f) => (
-          <Boton
-            key={f}
-            aria-pressed={f === filtro}
-            inactivo={!filtrar(f).length}
-            onClick={() => {
-              setFiltro(f)
+      <div className="saltos">
+        <div className="filtros" role="group" aria-label="Filtrar por participante">
+          {(Object.keys(FILTROS) as Filtro[]).map((f) => (
+            <Boton
+              key={f}
+              aria-pressed={f === filtro}
+              inactivo={!pasos[f].length}
               // Si el turno que se está leyendo sigue en la lista, no se pierde
-              setIndice(Math.max(0, filtrar(f).indexOf(paso)))
-              setReproduciendo(false)
-            }}
+              onClick={() => filtrar(f, pasos[f].findIndex(esElMismo(paso)))}
+            >
+              {FILTROS[f]}
+            </Boton>
+          ))}
+        </div>
+        {conclusion >= 0 && (
+          <Boton
+            className="boton conclusion"
+            inactivo={esSintesis(paso)}
+            onClick={() => filtrar("todos", conclusion)}
           >
-            {FILTROS[f]}
+            Ver la conclusión
           </Boton>
-        ))}
+        )}
       </div>
 
       <div className="navegacion" role="group" aria-label="Recorrer el debate">
@@ -125,7 +159,8 @@ export function Visor({
           Anterior
         </Boton>
         <p className="contador">
-          Turno {indice + 1} de {visibles.length}
+          Turno {`${indice + 1}\u00a0de\u00a0${visibles.length}`}
+          <strong className={paso.modelo}>{NOMBRE_DE[paso.modelo]}</strong>
         </p>
         <Boton inactivo={indice === ultimo} onClick={() => ir(indice + 1)}>
           Siguiente
@@ -157,16 +192,24 @@ export function Visor({
         {aviso}
       </p>
 
-      {"texto" in paso ? (
-        <Intervencion
-          key={`${vuelta}-${paso.orden}`}
-          turno={paso}
-          lectura={lectura}
-        />
-      ) : (
+      <Reparto
+        personalidades={personalidades}
+        acciones={{ [paso.modelo]: paso.expresion }}
+        activo={paso.modelo}
+        turno={`${vuelta}-${filtro}-${indice}`}
+        hablando={reproduciendo && conVoz}
+      />
+
+      {esSintesis(paso) ? (
         <Conclusion
           key={`${vuelta}-sintesis`}
           sintesis={paso}
+          lectura={lectura}
+        />
+      ) : (
+        <Intervencion
+          key={`${vuelta}-${paso.orden}-${paso.modelo}`}
+          turno={paso}
           lectura={lectura}
         />
       )}
@@ -181,25 +224,22 @@ function Intervencion({
   turno: Turno
   lectura: ControlLectura
 }) {
-  const texto = useLectura(turno.hablante, [turno.texto], lectura)
+  const texto = useLectura(turno.modelo, [turno.texto], lectura)
   return (
-    <article className={`turno ${turno.hablante}`}>
-      <Avatar
-        quien={turno.hablante}
-        perfil={turno.perfil}
-        accion={ACCIONES[turno.gesto]}
-        leyendo={lectura.leyendo}
-      />
+    <article className={`turno ${turno.modelo}`}>
+      <span className="pico" aria-hidden="true" />
       <StickyNote
         className="papel nota"
-        tilt={turno.hablante === "openai" ? -0.6 : 0.6}
+        tilt={turno.modelo === "openai" ? -0.6 : 0.6}
       >
         <div className="cabecera">
           <Heading level={3}>{turno.nombre}</Heading>
-          <span>Personalidad {PERFILES[turno.perfil].nombre.toLowerCase()}</span>
-          <Tag tone="periwinkle" pattern="dots" seed={turno.orden}>
-            {GESTOS[turno.gesto]}
-          </Tag>
+          <span>
+            {turno.personalidad
+              ? `Personalidad ${PERFILES[turno.personalidad].nombre.toLowerCase()}`
+              : "Moderadora"}
+          </span>
+          <Expresion id={turno.expresion} />
         </div>
         <p>{texto(0)}</p>
       </StickyNote>
@@ -207,10 +247,13 @@ function Intervencion({
   )
 }
 
-/** La moderadora reacciona según lo cerca que hayan quedado. */
-function accionModeradora({ acuerdos, desacuerdos }: Sintesis) {
-  if (!acuerdos.length) return "refuse"
-  return acuerdos.length >= desacuerdos.length ? "success" : "affirm"
+/** Nombre del estado y, al lado, el valor que ha devuelto el modelo. */
+function Expresion({ id }: { id: ExpresionId }) {
+  return (
+    <Tag tone="periwinkle" pattern="dots" seed={id} className="expresion">
+      {EXPRESIONES[id]} <code>{id}</code>
+    </Tag>
+  )
 }
 
 const oNinguno = (elementos: string[]) =>
@@ -238,20 +281,15 @@ function Conclusion({
   const cuestion = bloques.length - 2
 
   return (
-    <article>
+    <article className="turno deepseek">
+      <span className="pico" aria-hidden="true" />
       <Sheet className="papel sintesis" tape="periwinkle" tilt={-0.3}>
         <div className="cabecera">
-          <Avatar
-            quien="deepseek"
-            accion={accionModeradora(sintesis)}
-            leyendo={lectura.leyendo}
-          />
-          <div>
-            <Heading level={3} scribble>
-              Síntesis
-            </Heading>
-            <p>DeepSeek, moderadora</p>
-          </div>
+          <Heading level={3} scribble>
+            Síntesis
+          </Heading>
+          <span>DeepSeek, moderadora</span>
+          <Expresion id={sintesis.expresion} />
         </div>
         <div className="columnas">
           <Lista

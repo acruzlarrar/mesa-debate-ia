@@ -80,6 +80,19 @@ nueva("—", "emdash", [[(0.0, 0.34), (0.75, 0.34)]])
 nueva("…", "ellipsis", [dot(0, 0.02), dot(0.25, 0.02), dot(0.5, 0.02)])
 nueva("%", "percent", [arc(0.14, 0.78, 0.13, 0.17, 0, 360, 30), [(0.56, 1.0), (0.06, 0.0)], arc(0.5, 0.2, 0.13, 0.17, 0, 360, 30)])
 
+glifo_original = ns["build_glyph"]
+
+
+def glifo(caracter, *resto):
+    forma, avance = glifo_original(caracter, *resto)
+    if caracter == "j":
+        # El gancho va por debajo de la letra anterior, sin dejar un hueco («e jemplo»)
+        forma = ns["affinity"].translate(forma, -115, 0)
+        avance -= 115
+    return forma, avance
+
+
+ns["build_glyph"] = glifo
 nombre_original = ns["gname"]
 ns["gname"] = lambda c: nombres.get(c) or nombre_original(c)
 # El generador escribe en HERE/../fonts

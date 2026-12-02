@@ -3,7 +3,7 @@
 import type { BoopFace, BoopFaceAction } from "boopface/lite"
 import { useEffect, useRef, type HTMLAttributes, type Ref } from "react"
 
-import type { GestoId, Hablante, PerfilId } from "@/lib/debate"
+import type { Hablante, PerfilId } from "@/lib/debate"
 import { Accesorio } from "./accesorios"
 
 declare module "react" {
@@ -16,6 +16,7 @@ declare module "react" {
         color?: string
         "eye-color"?: string
         "auto-sleep"?: string
+        "wake-on"?: string
       }
     }
   }
@@ -29,20 +30,8 @@ export const COLORES: Record<Hablante, string> = {
 }
 const TINTA = "#3a2749"
 
-export const ACCIONES: Record<GestoId, BoopFaceAction> = {
-  entusiasmo: "smug-bounce",
-  orgullo: "smug",
-  ironia: "wink",
-  acuerdo: "affirm",
-  empatia: "love",
-  sorpresa: "surprise",
-  duda: "wary",
-  examen: "inspect",
-  reflexion: "ponder",
-  desacuerdo: "shake",
-  enfado: "angry",
-  confusion: "dizzy",
-}
+/** Redondez de la cabeza, de 0 (cuadrada) a 100 (redonda). */
+const FORMAS: Record<Hablante, number> = { openai: 100, mistral: 0, deepseek: 50 }
 
 /** Lo que repite cada personalidad. El movimiento de cabeza va en globals.css. */
 const CARACTER: Record<PerfilId, BoopFaceAction[]> = {
@@ -58,35 +47,37 @@ const CARACTER: Record<PerfilId, BoopFaceAction[]> = {
 
 const PAUSA = 450
 const HABLANDO = 3500
+const DORMIDO = 1800
 // Si alguien toca el robot, la acción a medias puede no terminar nunca
 const MAXIMO_POR_ACCION = 9000
 
 /**
- * Robot de BoopFace (https://boopface.com) con el color de quien habla. Repite
- * en bucle el gesto indicado seguido de los de su personalidad. Va sin skin:
- * las skins llevan brillos, y aquí el aspecto de dibujo lo dan los filtros de
- * trazo.tsx.
+ * Robot de BoopFace (https://boopface.com). Cada modelo tiene su color, su forma
+ * de cabeza y su acabado de cera. Va sin skin: las skins llevan brillos, y aquí
+ * el aspecto de dibujo lo dan los filtros de trazo.tsx.
+ *
+ * Repite en bucle la acción indicada o, si no hay, las de la personalidad.
  */
 export function Avatar({
   quien,
   perfil,
   accion,
-  leyendo = false,
+  turno,
+  hablando = false,
 }: {
   quien: Hablante
   perfil?: PerfilId
   accion?: BoopFaceAction
-  /** Se está leyendo lo que dice: habla entre gesto y gesto */
-  leyendo?: boolean
+  /** Al cambiar, vuelve a empezar la acción aunque sea la misma */
+  turno?: string
+  /** Se oye su voz: habla entre expresión y expresión */
+  hablando?: boolean
 }) {
   const ref = useRef<BoopFace>(null)
 
   useEffect(() => {
     const avatar = ref.current
-    const acciones = [
-      ...(accion ? [accion] : []),
-      ...(perfil ? CARACTER[perfil] : []),
-    ]
+    const acciones = accion ? [accion] : perfil ? CARACTER[perfil] : []
     if (!avatar || !acciones.length) return
     let activo = true
     let reloj: ReturnType<typeof setTimeout>
@@ -98,20 +89,30 @@ export function Avatar({
     async function animar(avatar: BoopFace) {
       // Se carga aquí porque BoopFace solo existe en el navegador
       await import("boopface/lite")
+      if (!activo) return
+      avatar.setHeadRoundness(FORMAS[quien])
       const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches
       for (let i = 0; activo; i = (i + 1) % acciones.length) {
-        if (leyendo) {
-          avatar.play("speaking")
-          await esperar(HABLANDO)
+        // BoopFace solo despierta a quien está dormido
+        if (acciones[i] === "wake") {
+          avatar.play("sleep")
+          await esperar(DORMIDO)
           if (!activo) return
         }
         await Promise.race([
           avatar.play(acciones[i]),
           esperar(MAXIMO_POR_ACCION),
         ])
-        if (quieto) return
         clearTimeout(reloj)
-        if (activo) await esperar(PAUSA)
+        if (quieto || !activo) return
+        if (hablando) {
+          avatar.play("speaking")
+          await esperar(HABLANDO)
+        } else if (acciones[i] === "idle") {
+          return // el reposo no se repite: dura hasta la siguiente acción
+        } else {
+          await esperar(PAUSA)
+        }
       }
     }
     animar(avatar)
@@ -119,19 +120,27 @@ export function Avatar({
       activo = false
       clearTimeout(reloj)
     }
-  }, [perfil, accion, leyendo])
+  }, [quien, perfil, accion, turno, hablando])
 
+  const accesorio = quien === "deepseek" ? "moderadora" : perfil
   return (
-    <span className="robot" data-perfil={perfil} aria-hidden="true">
+    <span
+      className="robot"
+      data-quien={quien}
+      data-perfil={perfil}
+      aria-hidden="true"
+    >
       <span className="avatar">
         <boop-face
           ref={ref}
           color={COLORES[quien]}
           eye-color={TINTA}
           auto-sleep="0"
+          // Si no, al mover el ratón se despierta en plena expresión
+          wake-on="manual"
         />
       </span>
-      {perfil && <Accesorio perfil={perfil} />}
+      {accesorio && <Accesorio de={accesorio} />}
     </span>
   )
 }
