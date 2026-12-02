@@ -6,9 +6,9 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 
 ## Estado actual
 
-- Actividad 0613 y su ampliación: terminadas y probadas en local con los modelos reales.
-- Pruebas automáticas: 42, todas correctas (`npm test`).
-- Pendiente: comprobar el despliegue en Vercel, que todavía no se ha probado. Necesita las cuatro variables del README y que el ordenador, Ollama y el túnel estén en marcha.
+- Actividad 0613 y su ampliación: terminadas y probadas con los modelos reales, en local y en Vercel.
+- Pruebas automáticas: 46, todas correctas (`npm test`).
+- Publicada en https://mesa-debate-ia-five.vercel.app. Vercel despliega solo cada cambio que se sube a `main`. La moderadora necesita que el ordenador, Ollama y el túnel estén en marcha, y si se reabre el túnel hay que cambiar `OLLAMA_URL` en Vercel y volver a desplegar.
 - Recomendado: renovar las claves de OpenAI y Mistral, porque se pegaron en un chat durante el desarrollo.
 
 ## 1. Servidor y primera interfaz
@@ -97,3 +97,15 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 **Decisión:** no se quita el pneumorfismo, porque lo pide la actividad. El relieve suave se aplica a cosas de papel: opciones que sobresalen de la nota, huecos hundidos en la hoja. En modo oscuro las notas siguen siendo claras, como papeles sobre una mesa oscura.
 
 **Comprobado:** 42 pruebas automáticas, las 32 comprobaciones con teclado, un debate real y las pantallas de 1280, 375 y 320 px, en claro y en oscuro.
+
+## 8. Puesta en marcha en Vercel
+
+**Pedido:** la web publicada mostraba «No se puede conectar con OpenAI» y había que comprobar y corregir las claves de Vercel.
+
+**Causa:** el valor de `OPENAI_API_KEY` en Vercel no servía para formar la petición, así que fallaba antes de salir. Pasa al pegar una clave con un salto de línea o con «••••» en vez del valor. Se reprodujo con claves falsas; el valor original no se puede leer, porque Vercel lo guarda como secreto.
+
+**Hecho:**
+- Se volvió a poner `OPENAI_API_KEY` en Vercel. Las otras tres variables estaban bien.
+- El servidor detecta las claves mal copiadas y dice cuál es, sin mostrarla. También ignora los espacios y la barra final que se cuelan al pegar.
+
+**Comprobado:** 46 pruebas automáticas y dos debates reales completos en la web publicada, uno de ellos desde el navegador.
