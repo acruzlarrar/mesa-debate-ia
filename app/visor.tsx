@@ -1,6 +1,13 @@
 "use client"
 
-import { CheckIcon, CloseIcon, Heading, Tag } from "@plop-ui/react"
+import {
+  CheckIcon,
+  CloseIcon,
+  Heading,
+  Sheet,
+  StickyNote,
+  Tag,
+} from "@plop-ui/react"
 import { useCallback, useEffect, useState, type ReactNode } from "react"
 
 import {
@@ -140,7 +147,10 @@ function Intervencion({ turno }: { turno: Turno }) {
         accion={ACCIONES[turno.gesto]}
         habla
       />
-      <div className="nota">
+      <StickyNote
+        className="papel nota"
+        tilt={turno.hablante === "openai" ? -0.6 : 0.6}
+      >
         <div className="cabecera">
           <Heading level={3}>{turno.nombre}</Heading>
           <span>Personalidad {PERFILES[turno.perfil].nombre.toLowerCase()}</span>
@@ -149,7 +159,7 @@ function Intervencion({ turno }: { turno: Turno }) {
           </Tag>
         </div>
         <p>{turno.texto}</p>
-      </div>
+      </StickyNote>
     </article>
   )
 }
@@ -162,32 +172,34 @@ function accionModeradora({ acuerdos, desacuerdos }: Sintesis) {
 
 function Conclusion({ sintesis }: { sintesis: Sintesis }) {
   return (
-    <article className="sintesis">
-      <div className="cabecera">
-        <Avatar quien="deepseek" accion={accionModeradora(sintesis)} habla />
-        <div>
-          <Heading level={3} scribble>
-            Síntesis
-          </Heading>
-          <p>DeepSeek, moderadora</p>
+    <article>
+      <Sheet className="papel sintesis" tape="periwinkle" tilt={-0.3}>
+        <div className="cabecera">
+          <Avatar quien="deepseek" accion={accionModeradora(sintesis)} habla />
+          <div>
+            <Heading level={3} scribble>
+              Síntesis
+            </Heading>
+            <p>DeepSeek, moderadora</p>
+          </div>
         </div>
-      </div>
-      <div className="columnas">
-        <Lista
-          titulo="Acuerdos"
-          icono={<CheckIcon />}
-          elementos={sintesis.acuerdos}
-        />
-        <Lista
-          titulo="Desacuerdos"
-          icono={<CloseIcon />}
-          elementos={sintesis.desacuerdos}
-        />
-      </div>
-      <div className="cuestion">
-        <Heading level={4}>Cuestión abierta</Heading>
-        <p>{sintesis.cuestionAbierta}</p>
-      </div>
+        <div className="columnas">
+          <Lista
+            titulo="Acuerdos"
+            icono={<CheckIcon />}
+            elementos={sintesis.acuerdos}
+          />
+          <Lista
+            titulo="Desacuerdos"
+            icono={<CloseIcon />}
+            elementos={sintesis.desacuerdos}
+          />
+        </div>
+        <StickyNote className="papel nota cuestion" tilt={0.5}>
+          <Heading level={4}>Cuestión abierta</Heading>
+          <p>{sintesis.cuestionAbierta}</p>
+        </StickyNote>
+      </Sheet>
     </article>
   )
 }

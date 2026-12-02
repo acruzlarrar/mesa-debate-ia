@@ -43,9 +43,11 @@ Cada participante tiene su propio selector con las ocho personalidades. Al elegi
 - **Reproducir y Pausar**: avanza solo, dejando a cada turno un tiempo acorde con su longitud. Se detiene en el último turno, al cambiar de filtro o al iniciar otro debate.
 - **Otro debate**: cada respuesta monta un visor nuevo (`app/visor.tsx`), así que el turno y el filtro empiezan de cero.
 
-### Diseño pneumórfico
+### Diseño pneumórfico de papelería
 
-La tarjeta, los controles y el fondo comparten tono, y el relieve sale de dos sombras, una clara y otra oscura. Lo que se puede pulsar sobresale; lo seleccionado se hunde y lleva contorno; lo desactivado pierde el relieve y queda con borde discontinuo. La configuración son piezas en relieve, las intervenciones van en un hueco de la tarjeta y la síntesis es la única con marco.
+El fondo es una hoja de cuaderno y la tarjeta, un bloc con espiral del mismo papel. El relieve sale de dos sombras, una clara y otra oscura. Lo que se puede pulsar sobresale; lo seleccionado se hunde y su contorno se engrosa; lo desactivado pierde el relieve y queda con borde discontinuo.
+
+Cada zona usa un papel distinto: la configuración son dos notas adhesivas, rosa para OpenAI y azul para Mistral; las intervenciones van en un hueco de papel cuadriculado, en una nota del color de quien habla; y la síntesis es la única hoja rayada con marco, pegada con cinta lila.
 
 Se puede usar entera con el teclado. Los botones desactivados usan `aria-disabled` en vez de `disabled` para no perder el foco al llegar al último turno. Con «reducir movimiento» activado en el sistema, las animaciones en bucle se paran.
 
@@ -132,7 +134,7 @@ Las claves se leen de variables de entorno en módulos marcados con `server-only
 - `app/avatar.tsx`: robots de quienes debaten. Son de [BoopFace](https://boopface.com), de CX ArtLab (código con licencia MIT). Aquí está la secuencia de gestos de cada personalidad.
 - `app/accesorios.tsx`: dibujo que acompaña a cada personalidad.
 - `app/trazo.tsx`: filtros SVG que redibujan los robots a mano, con contorno de tinta y relleno de cera.
-- `app/globals.css`: colores, relieve, distribución y animaciones. Cambia los colores de [Plop UI](https://plopui.com) (licencia MIT), de donde salen los campos, los títulos, las etiquetas y los avisos.
+- `app/globals.css`: colores, relieve, distribución y animaciones. Cambia los colores de [Plop UI](https://plopui.com) (licencia MIT), de donde salen las notas, las hojas, los campos, los títulos, las etiquetas y los avisos.
 - `app/letras/`: la letra [Sketchpop](https://plopui.com), de Lark Sigmuond Babao (licencia OFL 1.1), con las tildes, la ñ, ¿ y ¡ que le faltaban. La genera `scripts/letra-espanol.py`.
 
 ## Pruebas

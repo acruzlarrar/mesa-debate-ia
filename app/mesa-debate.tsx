@@ -1,11 +1,14 @@
 "use client"
 
 import {
+  Button,
   Callout,
+  Doodle,
   Heading,
   Radio,
   RadioGroup,
   Spinner,
+  StickyNote,
   Tag,
   TextArea,
   type TagProps,
@@ -91,6 +94,7 @@ export function MesaDebate() {
   return (
     <div className="tarjeta">
       <FiltrosDeTrazo />
+      <Doodle kind="heart" tone="bubblegum" size={58} tilt={14} className="garabato pegatina" />
       <form
         className="configuracion"
         noValidate
@@ -104,8 +108,7 @@ export function MesaDebate() {
           id="pregunta"
           className="campo"
           label="¿Sobre qué debaten?"
-          rows={2}
-          ruled={false}
+          rows={3}
           required
           maxLength={MAX_PREGUNTA}
           placeholder="¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?"
@@ -119,7 +122,11 @@ export function MesaDebate() {
 
         <div className="mesa">
           {PARTICIPANTES.map((p) => (
-            <div key={p} className={`participante ${p}`}>
+            <StickyNote
+              key={p}
+              className={`papel participante ${p}`}
+              tilt={p === "openai" ? -0.6 : 0.5}
+            >
               <div className="presentacion">
                 <Avatar quien={p} perfil={perfiles[p]} />
                 <div>
@@ -145,7 +152,7 @@ export function MesaDebate() {
                   </Radio>
                 ))}
               </RadioGroup>
-            </div>
+            </StickyNote>
           ))}
         </div>
 
@@ -159,9 +166,18 @@ export function MesaDebate() {
               <p>Modera y cierra el debate.</p>
             </div>
           </div>
-          <Boton type="submit" className="boton principal" inactivo={cargando}>
-            {cargando ? "Debatiendo…" : "Empezar el debate"}
-          </Boton>
+          <Button
+            type="submit"
+            size="lg"
+            shadow="stripes"
+            burst="stars"
+            seed="debatir"
+            className="principal"
+            loading={cargando}
+            loadingLabel="Debatiendo"
+          >
+            Empezar el debate
+          </Button>
         </div>
       </form>
 

@@ -30,32 +30,35 @@
   --plop-on-fill-plain: #4a2f7d;
 }
 
-/* Colores del texto sobre la superficie, en claro (-l) y en oscuro (-d) */
+/* Hoja de cuaderno con renglones azules y margen rosa, en claro (-l) y en
+   oscuro (-d) */
 [data-plop-surface="notebook"] {
-  --plop-bg-l: #efe6f5;
+  --plop-bg-l: #fbf4f4;
   --plop-bg-d: #33284a;
+  --plop-line-a-l: #ffafcc;
+  --plop-line-a-d: rgb(255 175 204 / 0.4);
+  --plop-line-b-l: #bde0fe;
+  --plop-line-b-d: rgb(189 224 254 / 0.14);
   --plop-on-l: #3a2749;
   --plop-on-d: #fdf3fa;
   --plop-on-soft-l: #604a78;
   --plop-on-soft-d: #d9c8e4;
+  --plop-focus-l: #4a2f7d;
+  --plop-focus-d: #ffc8dd;
+  --plop-hatch-l: #4a2f7d;
+  --plop-hatch-d: rgb(253 243 250 / 0.45);
 }
 
-/* Relieve pneumórfico: todo es del mismo material, con la luz arriba a la
+/* Relieve pneumórfico: todo es del mismo papel, con la luz arriba a la
    izquierda. Lo que sobresale lleva --relieve y lo que se hunde, --hundido. */
 :root {
-  --base: #efe6f5;
+  --base: #fbf4f4;
   --luz: #ffffff;
-  --sombra: #c9b6d9;
+  --sombra: #d8c5dc;
   --trazo: #4a2f7d;
   --error: #a01a49;
-  /* Cuánto se tiñe la superficie con el color de cada participante */
-  --tinte: 42%;
-  --brillo: 60%;
-  --oscuridad: 20%;
-
-  --rosa: color-mix(in srgb, #ffafcc var(--tinte), var(--base));
-  --azul: color-mix(in srgb, #a2d2ff var(--tinte), var(--base));
-  --lila: color-mix(in srgb, #cdb4db var(--tinte), var(--base));
+  --lila: color-mix(in srgb, #cdb4db 42%, var(--base));
+  --cuadricula: rgb(162 210 255 / 0.35);
 }
 
 /* Aquí y no en :root, para que cada pieza use su propia luz y su sombra */
@@ -72,9 +75,7 @@
     --sombra: #1f1730;
     --trazo: #e3d0ee;
     --error: #ffb3cd;
-    --tinte: 20%;
-    --brillo: 12%;
-    --oscuridad: 45%;
+    --cuadricula: rgb(162 210 255 / 0.1);
   }
 }
 
@@ -88,10 +89,6 @@ body {
   margin: 0;
   line-height: 1.5;
   overflow-x: clip;
-}
-
-body.plop-surface {
-  background: var(--base);
 }
 
 main {
@@ -139,11 +136,50 @@ header p {
 
 /* Tarjeta y controles */
 
+/* Hoja de bloc con espiral */
 .tarjeta {
-  padding: clamp(1rem, 3.5vw, 2.2rem);
-  border-radius: 2.4rem 2rem 2.6rem 1.9rem;
+  position: relative;
+  margin-top: 2.6rem;
+  padding: 3.6rem clamp(1rem, 3.5vw, 2.2rem) clamp(1rem, 3.5vw, 2.2rem);
+  border-radius: 1.2rem 1rem 1.6rem 1.1rem;
   background: var(--base);
   box-shadow: var(--relieve);
+}
+
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  top: -1.2rem;
+  right: 1.2rem;
+  left: 1.2rem;
+  height: 2.75rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cellipse cx='21' cy='36' rx='7' ry='5.5' fill='%23b39cc8'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M20 36C11 27 13 5 22 4.5c7-.5 8 8 6.5 14' stroke='%234a2f7d' stroke-width='7'/%3E%3Cpath d='M20 36C11 27 13 5 22 4.5c7-.5 8 8 6.5 14' stroke='%23e8d9f1' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 2.75rem 100% round;
+}
+
+/* Las notas y las hojas sueltas son de papel claro también en modo oscuro */
+.papel {
+  --plop-on: #3a2749;
+  --plop-on-soft: #604a78;
+  --trazo: #4a2f7d;
+  --luz: color-mix(in srgb, var(--propio), white 65%);
+  --sombra: color-mix(in srgb, var(--propio), #4a2f7d 22%);
+  color: var(--plop-on);
+}
+
+/* Las notas de Plop UI son para frases sueltas; aquí hay que leer párrafos */
+:is(.participante, .nota) > *,
+.papel p {
+  font: 400 1.15rem / 1.5 var(--plop-font-body);
+  letter-spacing: 0;
+}
+
+/* Cuadrícula de las zonas hundidas */
+.espera,
+.debate {
+  background:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0 / 1.5rem
+      1.5rem;
 }
 
 .configuracion {
@@ -172,6 +208,7 @@ header p {
 }
 
 .campo textarea {
+  background-color: transparent;
   field-sizing: content;
   min-height: 5rem;
   border-radius: 1rem;
@@ -179,8 +216,9 @@ header p {
 }
 
 .boton {
+  position: relative;
   padding: 0.7rem 1.3rem;
-  border: 2px solid transparent;
+  border: 0;
   border-radius: 1.2rem 1rem 1.3rem 1.05rem;
   background: var(--base);
   color: var(--plop-on);
@@ -189,6 +227,17 @@ header p {
   letter-spacing: 0.03em;
   cursor: pointer;
   transition: box-shadow 0.15s, background-color 0.15s;
+}
+
+/* Contorno de tinta con el pulso de Plop UI */
+.boton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--trazo);
+  border-radius: inherit;
+  filter: url(#plop-wob1);
+  pointer-events: none;
 }
 
 .boton:hover {
@@ -201,13 +250,16 @@ header p {
   box-shadow: var(--hundido);
 }
 
-.boton[aria-pressed="true"] {
-  border-color: var(--trazo);
+.boton[aria-pressed="true"]::before {
+  border-width: 3px;
 }
 
 /* Desactivado: pierde el relieve y queda dibujado en la superficie */
-.boton[aria-disabled] {
+.boton[aria-disabled]::before {
   border: 2px dashed color-mix(in srgb, var(--plop-on-soft) 55%, transparent);
+}
+
+.boton[aria-disabled] {
   background: none;
   color: var(--plop-on-soft);
   box-shadow: none;
@@ -232,15 +284,14 @@ header p {
   --lado: 6rem;
 }
 
-.principal {
-  padding: 1rem 2.4rem;
-  background: var(--plop-ink);
-  color: #fffdf9;
-  font-size: 1.4rem;
+/* El foco es la línea de recorte con tijeras de Plop UI */
+.principal:focus-visible {
+  outline: none;
 }
 
-.principal:is(:hover, :active) {
-  background: #5d3f97;
+.principal[aria-busy="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* Robots */
@@ -462,33 +513,33 @@ header p {
   gap: 1.6rem;
 }
 
-.participante {
+.participante > * {
   display: grid;
-  align-content: start;
   gap: 1.2rem;
-  padding: 1.2rem;
-  border-radius: 1.8rem 1.5rem 1.9rem 1.6rem;
-  box-shadow: var(--relieve-bajo);
 }
 
+.participante {
+  padding: 1.6rem 1.2rem 1.4rem;
+}
+
+/* Notas adhesivas. --plop-paper es el color de la cinta que las sujeta */
 .openai {
-  --propio: var(--rosa);
+  --propio: #ffc8dd;
+  --plop-paper: #a2d2ff;
 }
 
 .mistral {
-  --propio: var(--azul);
+  --propio: #bde0fe;
+  --plop-paper: #ffafcc;
 }
 
 .participante,
-.turno .nota {
-  background: var(--propio);
-}
-
-/* Dentro de una pieza de color, la luz y la sombra salen de ese color */
-.participante > *,
-.sintesis > * {
-  --luz: color-mix(in srgb, var(--propio), white var(--brillo));
-  --sombra: color-mix(in srgb, var(--propio), #2a1747 var(--oscuridad));
+.nota {
+  min-height: 0;
+  background:
+    linear-gradient(155deg, transparent 80%, rgb(74 47 125 / 0.14)),
+    var(--propio);
+  box-shadow: 5px 7px 14px rgb(74 47 125 / 0.28);
 }
 
 .presentacion {
@@ -639,16 +690,10 @@ header p {
 
 .nota {
   flex: 1;
-  padding: 1.3rem 1.5rem 1.5rem;
-  border-radius: 0.5rem 1.7rem 1.9rem 1.6rem;
-  box-shadow: var(--relieve-bajo);
+  padding: 1.6rem 1.5rem 1.7rem;
 }
 
-.mistral .nota {
-  border-radius: 1.7rem 0.5rem 1.6rem 1.9rem;
-}
-
-.nota > p {
+.nota p {
   font-size: 1.2rem;
   white-space: pre-line;
 }
@@ -665,27 +710,30 @@ header p {
   margin-left: auto;
 }
 
-/* Síntesis: la pieza con más relieve, con marco propio */
+/* Síntesis: la única hoja con marco, rayada y pegada con cinta lila */
 .sintesis {
-  --propio: var(--lila);
+  --propio: #f3e9f8;
   display: grid;
-  gap: 1.2rem;
-  padding: clamp(1rem, 3vw, 1.8rem);
-  border: 3px solid var(--trazo);
-  border-radius: 2rem 1.6rem 2.1rem 1.7rem;
-  background: var(--propio);
-  box-shadow: var(--relieve);
+  gap: 1.4rem;
+  margin-top: 0.8rem;
+  padding: 2.2rem clamp(1rem, 3vw, 1.8rem) 2rem;
+  background:
+    repeating-linear-gradient(transparent 0 31px, rgb(205 180 219 / 0.45) 31px 32px),
+    var(--propio);
+  box-shadow: 8px 10px 20px rgb(74 47 125 / 0.3);
 }
 
 .columnas {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 1.2rem;
 }
 
 .lista {
   padding: 1rem 1.2rem 1.2rem;
-  border-radius: 1.4rem;
+  border-radius: 1.1rem 0.9rem 1.2rem 0.8rem;
+  background: var(--propio);
   box-shadow: var(--hundido);
 }
 
@@ -710,14 +758,21 @@ header p {
 }
 
 .cuestion {
-  padding: 1rem 1.2rem 1.2rem;
-  border-radius: 1.4rem;
-  box-shadow: var(--relieve-bajo);
+  --propio: #ffc8dd;
+  --plop-paper: #cdb4db;
+  margin-top: 0.6rem;
+  padding: 1.4rem 1.3rem 1.5rem;
 }
 
 .cuestion p {
   margin-top: 0.4rem;
   font-size: 1.35rem;
+}
+
+.pegatina {
+  position: absolute;
+  right: -1.2rem;
+  bottom: -1rem;
 }
 
 @media (max-width: 40rem) {
@@ -740,13 +795,16 @@ header p {
     width: 100%;
   }
 
-  .tarjeta,
+  .tarjeta {
+    padding: 3rem 0.9rem 0.9rem;
+  }
+
   .debate {
     padding: 0.9rem;
   }
 
   .participante {
-    padding: 1rem 0.8rem;
+    padding: 1.4rem 0.8rem 1.2rem;
   }
 
   .perfiles {

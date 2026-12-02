@@ -84,3 +84,16 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 - 32 comprobaciones en Chrome manejando la tarjeta con el teclado y respuestas simuladas: pregunta vacía y con espacios, envío repetido, reintento, navegación, filtros, reproducción y reinicio.
 - Un debate real completo con el teclado (`evidencias/capturas/`).
 - Pantallas de 1280, 375 y 320 px sin desplazamiento lateral, y modo oscuro.
+
+## 7. Vuelve la papelería
+
+**Pedido:** recuperar el fondo de hoja de papel y la estética de papelería, que se habían perdido con el pneumorfismo. Los robots y las personalidades se quedan como están.
+
+**Hecho:**
+- Vuelve el fondo de cuaderno, con renglones azules y margen rosa. La tarjeta es un bloc con espiral.
+- Los selectores de personalidad y cada turno van en notas adhesivas de Plop UI sujetas con cinta. El debate está sobre papel cuadriculado y la síntesis, en una hoja rayada pegada con cinta lila.
+- Los botones llevan contorno de tinta y vuelve el botón principal de Plop UI.
+
+**Decisión:** no se quita el pneumorfismo, porque lo pide la actividad. El relieve suave se aplica a cosas de papel: opciones que sobresalen de la nota, huecos hundidos en la hoja. En modo oscuro las notas siguen siendo claras, como papeles sobre una mesa oscura.
+
+**Comprobado:** 42 pruebas automáticas, las 32 comprobaciones con teclado, un debate real y las pantallas de 1280, 375 y 320 px, en claro y en oscuro.
