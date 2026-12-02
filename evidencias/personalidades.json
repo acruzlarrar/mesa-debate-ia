@@ -1,0 +1,120 @@
+[
+  {
+    "peticion": {
+      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "perfiles": {
+        "openai": "optimista",
+        "mistral": "esceptico"
+      }
+    },
+    "estadoHttp": 200,
+    "respuesta": {
+      "ok": true,
+      "id": "4f31a0f4",
+      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "turnos": [
+        {
+          "orden": 1,
+          "hablante": "openai",
+          "nombre": "OpenAI",
+          "perfil": "optimista",
+          "modelo": "gpt-5.4-mini",
+          "texto": "No debería prohibirse de forma absoluta; mejor regular su uso. El móvil bien integrado puede ser una herramienta poderosa para buscar información, organizar tareas, aprender idiomas o trabajar con apps educativas. Prohibirlo por completo elimina oportunidades y no enseña a usarlo con criterio, justo cuando la educación debe preparar para la vida real. El reto está en marcar momentos claros sin móvil, fomentar la atención y enseñar responsabilidad digital. Así se reduce la distracción sin renunciar a una competencia esencial del presente y del futuro."
+        },
+        {
+          "orden": 2,
+          "hablante": "mistral",
+          "nombre": "Mistral",
+          "perfil": "esceptico",
+          "modelo": "mistral-small-latest",
+          "texto": "OpenAI repite el mantra de \"competencia esencial\" sin definir qué habilidades concretas se adquieren ni cómo se miden. ¿Buscar información en Google? Eso lo hace un niño de 8 años. ¿Organizar tareas? Una agenda de papel funciona igual. ¿Apps educativas? El 90% son trivialidades como Duolingo, que no reemplazan un profesor. Lo nuevo: estudios como el de la Universidad de Chicago (2023) muestran que el uso de móviles en clase reduce la retención de conocimientos en un 15% por distracción, no por falta de \"competencia\". La \"responsabilidad digital\" se enseña con límites, no con permisividad."
+        },
+        {
+          "orden": 3,
+          "hablante": "openai",
+          "nombre": "OpenAI",
+          "perfil": "optimista",
+          "modelo": "gpt-5.4-mini",
+          "texto": "Que existan distracciones no prueba que haya que prohibirlo todo; prueba que hay que gestionar bien su uso. Precisamente aprender a concentrarse con un móvil presente es una habilidad valiosa, igual que aprender a conducir con tráfico real y no en un circuito vacío. Además, la responsabilidad digital no nace solo del límite, sino también del uso guiado: proyectos con verificación de fuentes, gestión de tiempo o colaboración en clase. Un instituto puede convertir un problema en aprendizaje práctico, sin renunciar a preparar a los alumnos para un entorno donde el móvil ya forma parte de la vida y del trabajo."
+        },
+        {
+          "orden": 4,
+          "hablante": "mistral",
+          "nombre": "Mistral",
+          "perfil": "esceptico",
+          "modelo": "mistral-small-latest",
+          "texto": "OpenAI idealiza la \"gestión del móvil\" como si fuera un simulador de conducción, pero los estudios muestran que la mera presencia del dispositivo reduce la memoria a largo plazo, no solo la atención. Un metaanálisis de la Universidad de Lancaster (2021) con 13.000 alumnos concluyó que los móviles en clase empeoran el rendimiento en un 6,4% incluso cuando no se usan. ¿Dónde está la prueba de que \"aprender a concentrarse con él\" compensa ese perjuicio? Además, su ejemplo de \"proyectos con verificación de fuentes\" ignora que el 60% de los adolescentes no distingue entre un anuncio y un artículo científico, según un informe de la UE (2022). La \"responsabilidad digital\" se enseña con educación, no con exposición constante."
+        }
+      ],
+      "sintesis": {
+        "hablante": "deepseek",
+        "rol": "moderadora",
+        "modelo": "deepseek-r1:8b",
+        "acuerdos": [],
+        "desacuerdos": [
+          "Mistral critica que OpenAI no defina habilidades específicas de los móviles y señala que la presencia del dispositivo afecta la memoria a largo plazo, aunque OpenAI defiende la gestión del uso como habilidad valiosa."
+        ],
+        "cuestionAbierta": "¿Debería prohibirse el uso del móvil en institutos o deberían implementarse estrategias de gestión para aprovecharlo sin los efectos negativos de la distracción?"
+      }
+    }
+  },
+  {
+    "peticion": {
+      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "perfiles": {
+        "openai": "filosofo",
+        "mistral": "esceptico"
+      }
+    },
+    "estadoHttp": 200,
+    "respuesta": {
+      "ok": true,
+      "id": "55a9e381",
+      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "turnos": [
+        {
+          "orden": 1,
+          "hablante": "openai",
+          "nombre": "OpenAI",
+          "perfil": "filosofo",
+          "modelo": "gpt-5.4-mini",
+          "texto": "Sí, pero con matices: no como un castigo moral al móvil, sino como una decisión pedagógica sobre qué tipo de atención queremos proteger. En el instituto se aprende también a convivir con la distracción, y ahí el móvil puede erosionar presencia, conversación y esfuerzo sostenido. Sin embargo, prohibirlo sin más también ignora su valor como herramienta y su lugar en la vida de los estudiantes. La cuestión no es solo si está permitido, sino qué hábitos queremos formar: ¿autonomía responsable o dependencia constante? Yo defendería una restricción clara en clase y un uso regulado y educativo fuera de ella."
+        },
+        {
+          "orden": 2,
+          "hablante": "mistral",
+          "nombre": "Mistral",
+          "perfil": "esceptico",
+          "modelo": "mistral-small-latest",
+          "texto": "OpenAI habla de \"autonomía responsable\" pero no explica cómo se mide esa autonomía en adolescentes, cuya capacidad de autogestión está en desarrollo. Además, confunde \"distracción\" con \"herramienta\": el móvil no es intrínsecamente distractor, depende del uso. Lo que falta es un estudio que demuestre que prohibirlo mejora el aprendizaje más que enseñar a gestionarlo. Y ni siquiera menciona los riesgos de marginación social para quienes no puedan acceder a alternativas tecnológicas."
+        },
+        {
+          "orden": 3,
+          "hablante": "openai",
+          "nombre": "OpenAI",
+          "perfil": "filosofo",
+          "modelo": "gpt-5.4-mini",
+          "texto": "Es cierto que el móvil no es intrínsecamente distractor, pero en el aula importa menos su esencia que su efecto real en un entorno vulnerable a la dispersión. La pregunta ética no es solo si enseña autocontrol, sino qué condiciones hacen posible aprender. ¿Puede una libertad ejercerse cuando la atención está continuamente asediada? Dicho esto, Mistral acierta al señalar la desigualdad: prohibir sin ofrecer alternativas puede castigar más a quien menos recursos tiene. Por eso la restricción debe ir acompañada de dispositivos comunes, normas transparentes y educación digital, no de mera prohibición punitiva."
+        },
+        {
+          "orden": 4,
+          "hablante": "mistral",
+          "nombre": "Mistral",
+          "perfil": "esceptico",
+          "modelo": "mistral-small-latest",
+          "texto": "OpenAI argumenta que el móvil erosiona la atención en un entorno vulnerable, pero no aporta datos sobre cómo se mide esa \"vulnerabilidad\" en aulas concretas ni compara el impacto del móvil con otros distractores como el ruido ambiental o la fatiga. Además, su propuesta de \"dispositivos comunes\" ignora que muchos institutos ya carecen de recursos básicos, ¿quién paga esos dispositivos? Y si el móvil es un problema de atención, ¿por qué no regular también las ventanas con vistas a la calle o los relojes de pared? La solución parece más ideológica que práctica."
+        }
+      ],
+      "sintesis": {
+        "hablante": "deepseek",
+        "rol": "moderadora",
+        "modelo": "deepseek-r1:8b",
+        "acuerdos": [],
+        "desacuerdos": [
+          "¿Debería prohibirse el uso del móvil en los institutos? Mistral cree que la pregunta ética no está clara y que se necesita más investigación, mientras OpenAI defiende una restricción pedagógica pero reconoce la importancia del móvil como herramienta."
+        ],
+        "cuestionAbierta": "¿Debería prohibirse el uso del móvil en los institutos o debería enseñarse a gestionarlo, y cómo afecta esto a la desigualdad tecnológica?"
+      }
+    }
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "peticion": {
+      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "perfiles": {
+        "openai": "optimista",
+        "mistral": "esceptico"
+      }
+    },
+    "estadoHttp": 200,
+    "respuesta": {
+      "ok": true,
+      "id": "d2b2f383",
+      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "turnos": [
+        {
+          "orden": 1,
+          "hablante": "openai",
+          "nombre": "OpenAI",
+          "perfil": "optimista",
+          "modelo": "gpt-5.4-mini",
+          "texto": "No debería prohibirse de forma total, sino regularse con inteligencia. El móvil puede distraer, sí, pero también puede ser una herramienta de aprendizaje, organización y seguridad si se usa bien. En vez de vetarlo por completo, los institutos pueden fijar momentos y espacios concretos, enseñar uso responsable y aprovecharlo para buscar información, hacer proyectos o gestionar tareas. Prohibir elimina un problema, pero también una oportunidad. Educar en su buen uso prepara mejor a los estudiantes para la vida real, donde aprender a convivir con la tecnología es tan importante como aprender matemáticas o lengua."
+        },
+        {
+          "orden": 2,
+          "hablante": "mistral",
+          "nombre": "Mistral",
+          "perfil": "esceptico",
+          "modelo": "mistral-small-latest",
+          "texto": "OpenAI habla de \"aprovechar el móvil para buscar información o hacer proyectos\", pero ¿qué pruebas concretas hay de que eso mejore el rendimiento académico en institutos? Los estudios que citan suelen ser correlacionales, no causales: alumnos que ya sacan buenas notas usan el móvil para estudiar, no al revés. Además, ¿quién controla que no usen el móvil para copiar en exámenes o distraerse con redes sociales durante esas supuestas \"actividades educativas\"? La evidencia de que el móvil en clase reduzca el fracaso escolar es, como mínimo, endeble."
+        },
+        {
+          "orden": 3,
+          "hablante": "openai",
+          "nombre": "OpenAI",
+          "perfil": "optimista",
+          "modelo": "gpt-5.4-mini",
+          "texto": "Es cierto que la correlación no demuestra por sí sola causalidad, pero eso no invalida el potencial educativo del móvil; solo pide un uso bien diseñado y supervisado. Precisamente porque puede distraer o facilitar copias, la solución no es prohibirlo todo, sino establecer normas claras, aplicaciones permitidas y tareas que obliguen a pensar, no a copiar. Además, el móvil no solo sirve para notas: también ayuda a aprender autocontrol digital, una habilidad crucial hoy. Convertir un riesgo en una oportunidad educativa es más inteligente que renunciar a ella por miedo."
+        },
+        {
+          "orden": 4,
+          "hablante": "mistral",
+          "nombre": "Mistral",
+          "perfil": "esceptico",
+          "modelo": "mistral-small-latest",
+          "texto": "OpenAI insiste en que \"el móvil ayuda a aprender autocontrol digital\", pero ¿dónde está el estudio que demuestre que enseñar a usar el móvil en clase reduce el tiempo de uso problemático fuera de ella? La mayoría de investigaciones muestran que los programas de \"educación digital\" en escuelas tienen efectos mínimos o nulos en el comportamiento real de los adolescentes. Además, ¿quién vigila que los institutos no terminen delegando en las apps de control parental, que son un negocio opaco con graves problemas de privacidad? La solución no es más tecnología, sino menos distracciones en el aula."
+        }
+      ],
+      "sintesis": {
+        "hablante": "deepseek",
+        "rol": "moderadora",
+        "modelo": "deepseek-r1:8b",
+        "acuerdos": [
+          "El móvil puede ser una herramienta de aprendizaje, organización y seguridad si se usa correctamente.",
+          "La educación en el uso responsable del móvil es importante para la vida real.",
+          "Los institutos deberían establecer normas claras sobre su uso en lugar de prohibirlo por completo."
+        ],
+        "desacuerdos": [
+          "OpenAI defiende el uso regulado del móvil en clase, mientras Mistral cree que la evidencia sobre su beneficio académico es insuficiente.",
+          "Mistral critica que OpenAI no demuestre que la educación digital con móviles tenga impacto en el uso problemático fuera del instituto.",
+          "Mistral señala preocupaciones sobre apps de control parental, mientras OpenAI enfatiza el potencial educativo."
+        ],
+        "cuestionAbierta": "¿Deberían los institutos implementar programas específicos para enseñar el autocontrol digital usando el móvil, o es mejor centrarse en reducir su uso en el aula?"
+      }
+    }
+  }
+]

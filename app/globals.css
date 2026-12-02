@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light dark;
+  --fondo: light-dark(#f6f7f5, #15191a);
+  --panel: light-dark(#ffffff, #1f2526);
+  --texto: light-dark(#1c2424, #e6ebea);
+  --suave: light-dark(#566362, #9fadab);
+  --borde: light-dark(#d5dbd9, #364041);
+  --openai: light-dark(#0b7a5c, #4cc9a2);
+  --mistral: light-dark(#b8480b, #ff9a5c);
+  --deepseek: light-dark(#3355c4, #8ea8ff);
+  --error: light-dark(#b3261e, #ff9a92);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+header p {
+  margin: 0.25rem 0 2rem;
+  color: var(--suave);
+}
+
+h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+h2 span {
+  margin-left: 0.4rem;
+  color: var(--suave);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+h3 {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 1rem;
+}
+
+form,
+.turnos li,
+.sintesis {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+textarea,
+select {
+  width: 100%;
+  padding: 0.6rem;
+  background: var(--fondo);
+  color: inherit;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+small {
+  color: var(--suave);
+}
+
+:focus-visible {
+  outline: 2px solid var(--deepseek);
+  outline-offset: 2px;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0 1.5rem;
+}
+
+form .columnas {
+  margin: 1rem 0;
+  gap: 1rem 1.5rem;
+}
+
+button {
+  padding: 0.7rem 1.4rem;
+  background: var(--texto);
+  color: var(--panel);
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.turnos {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.turnos li {
+  width: min(100%, 42rem);
+}
+
+.turnos p,
+.sintesis p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.turnos .mistral {
+  justify-self: end;
+}
+
+.openai label,
+.openai h2 {
+  color: var(--openai);
+}
+
+.mistral label,
+.mistral h2 {
+  color: var(--mistral);
+}
+
+.sintesis {
+  border: 2px solid var(--deepseek);
+}
+
+.sintesis > h2 {
+  color: var(--deepseek);
+}
+
+.sintesis ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.aviso {
+  margin: 1.5rem 0;
+  color: var(--suave);
+}
+
+.aviso.error {
+  color: var(--error);
+}

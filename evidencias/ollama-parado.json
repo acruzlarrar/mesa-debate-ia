@@ -1,0 +1,55 @@
+[
+  {
+    "peticion": {
+      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "perfiles": {
+        "openai": "optimista",
+        "mistral": "esceptico"
+      }
+    },
+    "estadoHttp": 503,
+    "respuesta": {
+      "ok": false,
+      "id": "46f20d6e",
+      "error": {
+        "codigo": "no_disponible",
+        "proveedor": "ollama",
+        "mensaje": "No se puede conectar con Ollama. Comprueba que está en marcha en el servidor."
+      },
+      "turnos": [
+        {
+          "orden": 1,
+          "hablante": "openai",
+          "nombre": "OpenAI",
+          "perfil": "optimista",
+          "modelo": "gpt-5.4-mini",
+          "texto": "No debería prohibirse de forma total, sino regularse con sentido educativo. El móvil puede distraer, sí, pero también es una herramienta potentísima para aprender: buscar información al instante, usar apps educativas, practicar idiomas o resolver dudas con rapidez. Prohibirlo por completo sería perder una oportunidad de enseñar responsabilidad digital, que es una habilidad clave para la vida real. Mejor establecer momentos y espacios de uso, como clase guiada o recreos, y formar al alumnado en autocontrol. Así convertimos un posible problema en una oportunidad para educar mejor y prepararles para un mundo cada vez más conectado."
+        },
+        {
+          "orden": 2,
+          "hablante": "mistral",
+          "nombre": "Mistral",
+          "perfil": "esceptico",
+          "modelo": "mistral-small-latest",
+          "texto": "OpenAI habla de \"oportunidad de enseñar responsabilidad digital\", pero ¿dónde está la prueba de que los institutos tienen programas efectivos para eso? La mayoría no forma al profesorado en gestión de aulas con móviles, ni evalúa si los alumnos aplican lo aprendido. Además, ¿qué pasa con los estudios que muestran que el uso de móviles en clase reduce la retención de información un 30%? Regular no es educar; es parchear. Y si el móvil es \"herramienta potentísima\", ¿por qué no se exige que los centros demuestren que su uso mejora los resultados académicos antes de imponerlo?"
+        },
+        {
+          "orden": 3,
+          "hablante": "openai",
+          "nombre": "OpenAI",
+          "perfil": "optimista",
+          "modelo": "gpt-5.4-mini",
+          "texto": "Que falte formación no invalida la idea, la refuerza: precisamente por eso hay que acompañar la regulación con apoyo al profesorado y normas claras, no caer en la prohibición automática. Además, un dato de rendimiento en clase no lo explica todo; también importa aprender a convivir con una tecnología que ya forma parte de su vida. El reto no es esconder el móvil, sino enseñar cuándo suma y cuándo resta. Si lo integramos bien, puede servir para personalizar aprendizaje, incluir a alumnos con distintas necesidades y convertir la distracción en criterio."
+        },
+        {
+          "orden": 4,
+          "hablante": "mistral",
+          "nombre": "Mistral",
+          "perfil": "esceptico",
+          "modelo": "mistral-small-latest",
+          "texto": "OpenAI repite el mismo error: asumir que \"integrar bien\" el móvil mejorará algo sin datos. ¿Dónde están los estudios controlados que demuestren que su uso en clase aumenta el rendimiento en matemáticas o lengua? Lo único que hay son correlaciones débiles y autoinformes de alumnos, fácilmente manipulables. Y ese \"criterio\" que menciona: ¿quién lo evalúa? ¿Los profesores, que ya tienen sobrecarga, o algoritmos opacos de apps educativas? La realidad es que el móvil en el aula es un experimento sin consentimiento informado."
+        }
+      ]
+    }
+  }
+]

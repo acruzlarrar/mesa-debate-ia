@@ -1,0 +1,61 @@
+
+> mesa-debate-ia@0.1.0 start
+> next start -H localhost
+
+▲ Next.js 16.4.6
+- Local:         http://localhost:3000
+- Network:       http://localhost:3000
+✓ Ready in 145ms
+✓ Running next.config.ts took 22ms
+[debate 4d0d32ab] petición rechazada sin llamar a los modelos: La pregunta no puede estar vacía.
+[debate d7e43676] petición rechazada sin llamar a los modelos: Perfil desconocido para OpenAI. Valores permitidos: optimista, esceptico, pragmatico, filosofo.
+[debate c8e226eb] 1/5 openai -> modelo=gpt-5.4-mini perfil=optimista
+[debate c8e226eb] 1/5 openai <- OK en 2.4 s
+[debate c8e226eb] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate c8e226eb] 2/5 mistral <- OK en 1.7 s
+[debate c8e226eb] 3/5 openai -> modelo=gpt-5.4-mini perfil=optimista
+[debate c8e226eb] 3/5 openai <- OK en 1.3 s
+[debate c8e226eb] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate c8e226eb] 4/5 mistral <- OK en 1.7 s
+[debate c8e226eb] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate c8e226eb] 5/5 ollama <- OK en 21.1 s
+[debate 4f31a0f4] 1/5 openai -> modelo=gpt-5.4-mini perfil=optimista
+[debate 4f31a0f4] 1/5 openai <- OK en 1.9 s
+[debate 4f31a0f4] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate 4f31a0f4] 2/5 mistral <- OK en 1.4 s
+[debate 4f31a0f4] 3/5 openai -> modelo=gpt-5.4-mini perfil=optimista
+[debate 4f31a0f4] 3/5 openai <- OK en 1.3 s
+[debate 4f31a0f4] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate 4f31a0f4] 4/5 mistral <- OK en 1.9 s
+[debate 4f31a0f4] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate 4f31a0f4] 5/5 ollama <- OK en 14.0 s
+[debate 55a9e381] 1/5 openai -> modelo=gpt-5.4-mini perfil=filosofo
+[debate 55a9e381] 1/5 openai <- OK en 1.9 s
+[debate 55a9e381] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate 55a9e381] 2/5 mistral <- OK en 1.7 s
+[debate 55a9e381] 3/5 openai -> modelo=gpt-5.4-mini perfil=filosofo
+[debate 55a9e381] 3/5 openai <- OK en 2.1 s
+[debate 55a9e381] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate 55a9e381] 4/5 mistral <- OK en 1.5 s
+[debate 55a9e381] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate 55a9e381] 5/5 ollama <- OK en 13.6 s
+[debate 46f20d6e] 1/5 openai -> modelo=gpt-5.4-mini perfil=optimista
+[debate 46f20d6e] 1/5 openai <- OK en 2.4 s
+[debate 46f20d6e] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate 46f20d6e] 2/5 mistral <- OK en 1.5 s
+[debate 46f20d6e] 3/5 openai -> modelo=gpt-5.4-mini perfil=optimista
+[debate 46f20d6e] 3/5 openai <- OK en 1.4 s
+[debate 46f20d6e] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate 46f20d6e] 4/5 mistral <- OK en 1.4 s
+[debate 46f20d6e] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate 46f20d6e] 5/5 ollama <- FALLO no_disponible en 0.0 s
+[debate d2b2f383] 1/5 openai -> modelo=gpt-5.4-mini perfil=optimista
+[debate d2b2f383] 1/5 openai <- OK en 1.8 s
+[debate d2b2f383] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate d2b2f383] 2/5 mistral <- OK en 1.3 s
+[debate d2b2f383] 3/5 openai -> modelo=gpt-5.4-mini perfil=optimista
+[debate d2b2f383] 3/5 openai <- OK en 1.3 s
+[debate d2b2f383] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptico
+[debate d2b2f383] 4/5 mistral <- OK en 1.3 s
+[debate d2b2f383] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate d2b2f383] 5/5 ollama <- OK en 22.2 s

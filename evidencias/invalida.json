@@ -1,0 +1,42 @@
+[
+  {
+    "peticion": {
+      "pregunta": "",
+      "perfiles": {
+        "openai": "optimista",
+        "mistral": "esceptico"
+      }
+    },
+    "estadoHttp": 400,
+    "respuesta": {
+      "ok": false,
+      "id": "4d0d32ab",
+      "error": {
+        "codigo": "entrada_invalida",
+        "proveedor": null,
+        "mensaje": "La pregunta no puede estar vacía."
+      },
+      "turnos": []
+    }
+  },
+  {
+    "peticion": {
+      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "perfiles": {
+        "openai": "pirata",
+        "mistral": "esceptico"
+      }
+    },
+    "estadoHttp": 400,
+    "respuesta": {
+      "ok": false,
+      "id": "d7e43676",
+      "error": {
+        "codigo": "entrada_invalida",
+        "proveedor": null,
+        "mensaje": "Perfil desconocido para OpenAI. Valores permitidos: optimista, esceptico, pragmatico, filosofo."
+      },
+      "turnos": []
+    }
+  }
+]
