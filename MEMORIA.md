@@ -1,0 +1,86 @@
+# Memoria del proyecto
+
+Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisiones y los problemas encontrados. Lo más reciente va al final. Cómo se instala y cómo funciona está en el [README](README.md).
+
+**Cómo mantenerla:** al terminar cada cambio, añade un apartado con qué se ha pedido, qué se ha hecho, por qué y cómo se ha comprobado. Actualiza también «Estado actual». El repositorio es público: aquí no van claves, contraseñas ni la dirección del túnel.
+
+## Estado actual
+
+- Actividad 0613 y su ampliación: terminadas y probadas en local con los modelos reales.
+- Pruebas automáticas: 42, todas correctas (`npm test`).
+- Pendiente: comprobar el despliegue en Vercel, que todavía no se ha probado. Necesita las cuatro variables del README y que el ordenador, Ollama y el túnel estén en marcha.
+- Recomendado: renovar las claves de OpenAI y Mistral, porque se pegaron en un chat durante el desarrollo.
+
+## 1. Servidor y primera interfaz
+
+**Pedido:** un endpoint en el que OpenAI y Mistral debaten con sus APIs reales y DeepSeek modera en local con Ollama, con validación, errores controlados y las claves solo en el servidor.
+
+**Hecho:**
+- `POST /api/debate` en Next.js: valida, lanza dos rondas (OpenAI, Mistral, OpenAI, Mistral) y pide la síntesis a DeepSeek.
+- El navegador envía solo el identificador de cada perfil; las instrucciones viven en el servidor.
+- Cada error indica qué proveedor ha fallado y conserva las intervenciones ya generadas.
+- Cuatro pruebas de entrega con sus evidencias: debate completo, personalidades, entrada inválida y Ollama parado y recuperado.
+
+**Problema:** `deepseek-r1:8b` razonaba sin fin hasta agotar los tokens, y `think: false` no bastaba. Se resolvió enviándole el bloque de razonamiento ya cerrado (modo `raw`) y limitando la respuesta con un JSON Schema. Ahora tarda unos 15-20 segundos. Si la síntesis llega mal formada, se reintenta una vez.
+
+**Subido a GitHub** en el primer commit, `caf4e82`.
+
+## 2. Paleta de colores
+
+**Pedido:** usar la paleta [cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff](https://coolors.co/palette/cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff) y un aspecto más cuidado.
+
+**Hecho:** rosa para OpenAI, azul para Mistral y lila, que es la mezcla de los dos, para la moderadora. Se mantiene en todos los diseños posteriores.
+
+## 3. Túnel para Vercel
+
+**Pedido:** que la versión de Vercel pueda usar el Ollama del ordenador.
+
+**Hecho:** `npm run tunel` abre un túnel de Cloudflare con un filtro delante que exige contraseña y solo deja pasar la generación de texto. Se comprobó con un debate completo a través del túnel y con peticiones sin contraseña, que rechaza.
+
+**Limitación:** la dirección cambia cada vez que se abre, y entonces hay que actualizar `OLLAMA_URL` en Vercel.
+
+## 4. Robots de BoopFace
+
+**Pedido:** poner los avatares de [BoopFace](https://boopface.com) con la estética de la página y que sus gestos vayan acordes con lo que responde cada IA.
+
+**Hecho:** cada modelo termina su intervención con una marca, por ejemplo `[gesto: ironia]`. El servidor la separa del texto y el robot hace ese gesto.
+
+**Problemas:**
+- La página fallaba al poner el atributo `view` desde React, porque en BoopFace es de solo lectura. Se quitó del JSX.
+- Los modelos repetían siempre los mismos gestos. Ahora cada opción explica cuándo usarla y no se ofrecen las ya usadas.
+
+## 5. Estética dibujada a mano
+
+**Pedido:** un cambio drástico hacia una estética de papelería con los componentes de [Plop UI](https://plopui.com), y robots que parezcan dibujados.
+
+**Hecho:**
+- Campos, títulos, etiquetas y avisos de Plop UI con los colores de la paleta.
+- Los robots van lisos y con filtros SVG que imitan tinta y cera (`app/trazo.tsx`). Se probaron las skins de BoopFace, pero sus brillos y degradados se ven digitales.
+- La letra de Plop UI no tenía tildes, ñ, ¿ ni ¡. Su licencia permite modificarla, así que `scripts/letra-espanol.py` genera una versión en español.
+
+## 6. Ampliación de la actividad
+
+**Pedido:** selector de personalidad por participante, recorrido turno a turno, síntesis destacada y diseño pneumórfico. Además, que los robots repitan en bucle la animación de la personalidad elegida.
+
+**Hecho:**
+- **Personalidades:** las ocho del enunciado sustituyen a las cuatro anteriores. Cada una tiene su secuencia de gestos, su movimiento de cabeza y un accesorio dibujado.
+- **Recorrido:** Anterior, Siguiente, contador, filtro por participante y la ampliación opcional de Reproducir y Pausar. Un debate nuevo lo reinicia todo.
+- **Errores:** botón Reintentar que conserva la pregunta y las personalidades.
+- **Diseño:** relieve pneumórfico en la tarjeta y los controles. Se conservan de la etapa anterior la letra, los robots, el título y las etiquetas; el papel de cuaderno y las notas adhesivas desaparecen, porque no encajan con superficies del mismo tono.
+
+**Decisiones:**
+- La síntesis cuenta como último turno, de ahí «Turno 5 de 5».
+- La respuesta sigue llegando entera al final. El enunciado solo propone mostrar las intervenciones antes si la API ya las entregaba así.
+- Los controles van encima del texto para que no cambien de sitio según lo largo que sea cada turno.
+
+**Problemas detectados al leer los debates:**
+- Mistral citaba estudios con cifras que no se podían comprobar. Ahora las instrucciones piden no inventar datos.
+- La moderadora copiaba «(40 palabras)» de sus instrucciones. Se reescribieron. La cuestión abierta a veces sigue pareciéndose a la pregunta inicial: es un modelo pequeño.
+- Mistral usaba asteriscos de Markdown. El servidor los quita.
+- Mistral cerró una vez con `[examen]` en vez de `[gesto: examen]` y la marca se coló en el texto. El servidor ya entiende las dos formas.
+
+**Comprobado:**
+- 42 pruebas automáticas y las evidencias de entrega repetidas con los modelos reales.
+- 32 comprobaciones en Chrome manejando la tarjeta con el teclado y respuestas simuladas: pregunta vacía y con espacios, envío repetido, reintento, navegación, filtros, reproducción y reinicio.
+- Un debate real completo con el teclado (`evidencias/capturas/`).
+- Pantallas de 1280, 375 y 320 px sin desplazamiento lateral, y modo oscuro.

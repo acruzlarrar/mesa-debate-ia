@@ -1,7 +1,21 @@
 import type { Metadata } from "next"
+import localFont from "next/font/local"
+import { PlopProvider } from "@plop-ui/react"
 import type { ReactNode } from "react"
 
+import "@plop-ui/react/styles.css"
 import "./globals.css"
+
+// Sketchpop con tildes y eñes (scripts/letra-espanol.py). Plop UI la lee de
+// la variable --plop-sketchpop.
+const letra = localFont({
+  variable: "--plop-sketchpop",
+  src: [
+    { path: "./letras/mesa-sketch-regular.woff2", weight: "400", style: "normal" },
+    { path: "./letras/mesa-sketch-bold-italic.woff2", weight: "700", style: "italic" },
+    { path: "./letras/mesa-sketch-black-italic.woff2", weight: "900", style: "italic" },
+  ],
+})
 
 export const metadata: Metadata = {
   title: "Mesa de debate IA",
@@ -10,8 +24,12 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
-      <body>{children}</body>
+    <html lang="es" className={letra.variable} data-plop-surface="notebook">
+      <body className="plop-surface">
+        <PlopProvider paint={false} toaster={false}>
+          {children}
+        </PlopProvider>
+      </body>
     </html>
   )
 }

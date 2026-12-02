@@ -1,177 +1,782 @@
+/* Plop UI (https://plopui.com) con la paleta
+   https://coolors.co/palette/cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff
+   Rosa = OpenAI, azul = Mistral, lila (la mezcla de los dos) = DeepSeek. */
 :root {
-  color-scheme: light dark;
-  --fondo: light-dark(#f6f7f5, #15191a);
-  --panel: light-dark(#ffffff, #1f2526);
-  --texto: light-dark(#1c2424, #e6ebea);
-  --suave: light-dark(#566362, #9fadab);
-  --borde: light-dark(#d5dbd9, #364041);
-  --openai: light-dark(#0b7a5c, #4cc9a2);
-  --mistral: light-dark(#b8480b, #ff9a5c);
-  --deepseek: light-dark(#3355c4, #8ea8ff);
-  --error: light-dark(#b3261e, #ff9a92);
+  --plop-ink: #4a2f7d;
+  --plop-ink-text: #3a2749;
+  --plop-ink-soft: #604a78;
+  --plop-on-ink: #fffdf9;
+  --plop-paper: #fffefb;
+  --plop-paper-back: #eadff0;
+  --plop-sheet: #fffdf9;
+  --plop-track: #efe4f3;
+  --plop-placeholder: #77658c;
+  --plop-shadow: rgb(74 47 125 / 0.2);
+  --plop-shadow-strong: rgb(74 47 125 / 0.3);
+
+  /* Los tonos de Plop UI, cambiados por los de la paleta */
+  --plop-bubblegum: #ffafcc;
+  --plop-mustard: #ffc8dd;
+  --plop-mint: #a2d2ff;
+  --plop-periwinkle: #cdb4db;
+  --plop-tomato: #c2255c;
+  --plop-tomato-text: #a01a49;
+  --plop-on-fill-ink: #fffdf9;
+  --plop-on-fill-tomato: #fffdf9;
+  --plop-on-fill-bubblegum: #3a2749;
+  --plop-on-fill-mustard: #3a2749;
+  --plop-on-fill-mint: #3a2749;
+  --plop-on-fill-periwinkle: #3a2749;
+  --plop-on-fill-plain: #4a2f7d;
+}
+
+/* Colores del texto sobre la superficie, en claro (-l) y en oscuro (-d) */
+[data-plop-surface="notebook"] {
+  --plop-bg-l: #efe6f5;
+  --plop-bg-d: #33284a;
+  --plop-on-l: #3a2749;
+  --plop-on-d: #fdf3fa;
+  --plop-on-soft-l: #604a78;
+  --plop-on-soft-d: #d9c8e4;
+}
+
+/* Relieve pneumórfico: todo es del mismo material, con la luz arriba a la
+   izquierda. Lo que sobresale lleva --relieve y lo que se hunde, --hundido. */
+:root {
+  --base: #efe6f5;
+  --luz: #ffffff;
+  --sombra: #c9b6d9;
+  --trazo: #4a2f7d;
+  --error: #a01a49;
+  /* Cuánto se tiñe la superficie con el color de cada participante */
+  --tinte: 42%;
+  --brillo: 60%;
+  --oscuridad: 20%;
+
+  --rosa: color-mix(in srgb, #ffafcc var(--tinte), var(--base));
+  --azul: color-mix(in srgb, #a2d2ff var(--tinte), var(--base));
+  --lila: color-mix(in srgb, #cdb4db var(--tinte), var(--base));
+}
+
+/* Aquí y no en :root, para que cada pieza use su propia luz y su sombra */
+* {
+  --relieve: 9px 9px 20px var(--sombra), -9px -9px 20px var(--luz);
+  --relieve-bajo: 4px 4px 9px var(--sombra), -4px -4px 9px var(--luz);
+  --hundido: inset 4px 4px 9px var(--sombra), inset -4px -4px 9px var(--luz);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --base: #33284a;
+    --luz: #45375f;
+    --sombra: #1f1730;
+    --trazo: #e3d0ee;
+    --error: #ffb3cd;
+    --tinte: 20%;
+    --brillo: 12%;
+    --oscuridad: 45%;
+  }
 }
 
 * {
   box-sizing: border-box;
+  min-width: 0;
 }
 
 body {
+  min-height: 100vh;
   margin: 0;
-  background: var(--fondo);
-  color: var(--texto);
-  font: 1rem/1.6 system-ui, sans-serif;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+body.plop-surface {
+  background: var(--base);
 }
 
 main {
-  max-width: 52rem;
+  max-width: 64rem;
   margin: 0 auto;
-  padding: 2.5rem 1rem 4rem;
+  padding: 2rem 1rem 4rem;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--trazo);
+  outline-offset: 4px;
+}
+
+/* Cabecera */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 1rem;
+  text-align: center;
 }
 
 h1 {
   margin: 0;
-  font-size: 2.2rem;
-  line-height: 1.2;
+  font-size: clamp(1.8rem, 9.4vw, 4.6rem);
+  line-height: 1.1;
+}
+
+/* El tamaño lo marca el h1, para que se adapte al móvil */
+h1 > span {
+  font-size: 1em !important;
 }
 
 header p {
-  margin: 0.25rem 0 2rem;
-  color: var(--suave);
-}
-
-h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1.1rem;
-}
-
-h2 span {
-  margin-left: 0.4rem;
-  color: var(--suave);
-  font-size: 0.9rem;
-  font-weight: 400;
-}
-
-h3 {
-  margin: 0.8rem 0 0.2rem;
-  font-size: 1rem;
-}
-
-form,
-.turnos li,
-.sintesis {
-  background: var(--panel);
-  border: 1px solid var(--borde);
-  border-radius: 10px;
-  padding: 1.25rem;
-}
-
-label {
-  display: block;
-  margin-bottom: 0.3rem;
-  font-weight: 600;
-}
-
-textarea,
-select {
   width: 100%;
-  padding: 0.6rem;
-  background: var(--fondo);
-  color: inherit;
-  border: 1px solid var(--borde);
-  border-radius: 6px;
-  font: inherit;
+  margin: 0.6rem 0 1.6rem;
+  font-size: 1.25rem;
 }
 
-textarea {
-  resize: vertical;
+/* Tarjeta y controles */
+
+.tarjeta {
+  padding: clamp(1rem, 3.5vw, 2.2rem);
+  border-radius: 2.4rem 2rem 2.6rem 1.9rem;
+  background: var(--base);
+  box-shadow: var(--relieve);
 }
 
-small {
-  color: var(--suave);
+.configuracion {
+  display: grid;
+  gap: 1.8rem;
 }
 
-:focus-visible {
-  outline: 2px solid var(--deepseek);
+.tarjeta :is(label, legend) {
+  font-size: 1.05rem;
+}
+
+/* Los campos de Plop UI, hundidos en la tarjeta y con su contorno a mano */
+.campo,
+.perfiles {
+  --plop-ink: var(--trazo);
+  --plop-paper: transparent;
+  --plop-ink-text: var(--plop-on);
+  --plop-placeholder: var(--plop-on-soft);
+  --plop-tomato-text: var(--error);
+  --plop-shadow: transparent;
+}
+
+/* El foco ya lo marcan el contorno, que engorda, y la etiqueta subrayada */
+.campo textarea:focus-visible {
+  outline: none;
+}
+
+.campo textarea {
+  field-sizing: content;
+  min-height: 5rem;
+  border-radius: 1rem;
+  box-shadow: var(--hundido);
+}
+
+.boton {
+  padding: 0.7rem 1.3rem;
+  border: 2px solid transparent;
+  border-radius: 1.2rem 1rem 1.3rem 1.05rem;
+  background: var(--base);
+  color: var(--plop-on);
+  box-shadow: var(--relieve-bajo);
+  font: italic 700 1.05rem var(--plop-font-letter);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: box-shadow 0.15s, background-color 0.15s;
+}
+
+.boton:hover {
+  background: var(--lila);
+}
+
+.boton:active,
+.boton[aria-pressed="true"] {
+  background: var(--lila);
+  box-shadow: var(--hundido);
+}
+
+.boton[aria-pressed="true"] {
+  border-color: var(--trazo);
+}
+
+/* Desactivado: pierde el relieve y queda dibujado en la superficie */
+.boton[aria-disabled] {
+  border: 2px dashed color-mix(in srgb, var(--plop-on-soft) 55%, transparent);
+  background: none;
+  color: var(--plop-on-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.salida,
+.moderadora {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+}
+
+.moderadora {
+  flex-wrap: nowrap;
+  gap: 1rem;
+}
+
+.moderadora .robot {
+  --lado: 6rem;
+}
+
+.principal {
+  padding: 1rem 2.4rem;
+  background: var(--plop-ink);
+  color: #fffdf9;
+  font-size: 1.4rem;
+}
+
+.principal:is(:hover, :active) {
+  background: #5d3f97;
+}
+
+/* Robots */
+
+.filtros-svg {
+  position: absolute;
+}
+
+.trazo-papel {
+  flood-color: var(--plop-paper);
+}
+
+.trazo-tinta {
+  flood-color: var(--plop-ink);
+}
+
+.robot {
+  --lado: clamp(6.5rem, 24vw, 8.5rem);
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--lado);
+  height: var(--lado);
+}
+
+.avatar,
+.avatar boop-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.avatar {
+  filter: url(#trazo-1);
+  transform-origin: 50% 85%;
+}
+
+.accesorio {
+  position: absolute;
+  right: -10%;
+  top: -2%;
+  width: 40%;
+  height: 40%;
+  overflow: visible;
+  filter: url(#trazo);
+  pointer-events: none;
+}
+
+.accesorio .linea {
+  stroke: var(--plop-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* El contorno tiembla como en una animación dibujada a mano, y cada
+   personalidad mueve la cabeza y su accesorio a su manera. */
+@media (prefers-reduced-motion: no-preference) {
+  .avatar {
+    animation:
+      temblar 0.7s steps(1) infinite,
+      var(--cabeza, quieta) var(--ritmo, 4s) ease-in-out infinite;
+  }
+
+  .accesorio {
+    animation: var(--objeto, quieta) var(--ritmo-objeto, 3s) ease-in-out infinite;
+  }
+
+  [data-perfil="analitica"] {
+    --cabeza: ladear;
+    --ritmo: 6s;
+    --objeto: rastrear;
+    --ritmo-objeto: 5s;
+  }
+
+  [data-perfil="esceptica"] {
+    --cabeza: desconfiar;
+    --ritmo: 5s;
+    --objeto: balancear;
+    --ritmo-objeto: 2.4s;
+  }
+
+  [data-perfil="pragmatica"] {
+    --cabeza: asentir;
+    --ritmo: 2.4s;
+    --objeto: girar;
+    --ritmo-objeto: 6s;
+  }
+
+  [data-perfil="creativa"] {
+    --cabeza: botar;
+    --ritmo: 1.8s;
+    --objeto: encender;
+    --ritmo-objeto: 1.8s;
+  }
+
+  [data-perfil="empatica"] {
+    --cabeza: mecer;
+    --ritmo: 4s;
+    --objeto: latir;
+    --ritmo-objeto: 1.4s;
+  }
+
+  [data-perfil="estratega"] {
+    --cabeza: erguir;
+    --ritmo: 5s;
+    --objeto: avanzar;
+    --ritmo-objeto: 4s;
+  }
+
+  [data-perfil="pedagogica"] {
+    --cabeza: asentir;
+    --ritmo: 3.2s;
+    --objeto: balancear;
+    --ritmo-objeto: 3.2s;
+  }
+
+  [data-perfil="conciliadora"] {
+    --cabeza: mecer;
+    --ritmo: 5s;
+  }
+
+  .izquierda {
+    animation: acercar-izquierda 3s ease-in-out infinite;
+  }
+
+  .derecha {
+    animation: acercar-derecha 3s ease-in-out infinite;
+  }
+
+  .turno,
+  .sintesis {
+    animation: aparecer 0.35s ease-out;
+  }
+
+}
+
+@keyframes quieta {
+}
+@keyframes temblar {
+  50% {
+    filter: url(#trazo-2);
+  }
+}
+@keyframes ladear {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg) translateY(-2%); }
+}
+@keyframes desconfiar {
+  0%, 12%, 88%, 100% { transform: none; }
+  20%, 48% { transform: rotate(-9deg) translateX(-4%); }
+  56%, 80% { transform: rotate(5deg) scale(1.04); }
+}
+@keyframes asentir {
+  0%, 40%, 100% { transform: none; }
+  10%, 30% { transform: translateY(5%) scaleY(0.95); }
+  20% { transform: translateY(-2%); }
+}
+@keyframes botar {
+  0%, 100% { transform: rotate(-4deg) scale(1.04, 0.94); }
+  25% { transform: rotate(0) translateY(-8%) scale(0.97, 1.04); }
+  50% { transform: rotate(4deg) scale(1.04, 0.94); }
+  75% { transform: rotate(0) translateY(-8%) scale(0.97, 1.04); }
+}
+@keyframes mecer {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes erguir {
+  0%, 25%, 100% { transform: none; }
+  45%, 80% { transform: translateY(-4%) scale(1.06) rotate(3deg); }
+}
+@keyframes rastrear {
+  0%, 100% { transform: translate(0, 30%); }
+  50% { transform: translate(-135%, 95%) rotate(-12deg); }
+}
+@keyframes balancear {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(12deg) translateY(-8%); }
+}
+@keyframes girar {
+  to { transform: rotate(1turn); }
+}
+@keyframes encender {
+  0%, 100% { transform: rotate(-6deg); opacity: 0.75; }
+  50% { transform: rotate(6deg) scale(1.2); opacity: 1; }
+}
+@keyframes latir {
+  0%, 40%, 100% { transform: none; }
+  15% { transform: scale(1.25); }
+  25% { transform: scale(1.05); }
+  32% { transform: scale(1.2); }
+}
+@keyframes avanzar {
+  0%, 20%, 100% { transform: none; }
+  30% { transform: translate(10%, -30%); }
+  40%, 65% { transform: translate(22%, 0); }
+  80% { transform: translate(10%, -20%); }
+}
+@keyframes acercar-izquierda {
+  0%, 100% { transform: translateX(-3px); }
+  50%, 70% { transform: translateX(4px); }
+}
+@keyframes acercar-derecha {
+  0%, 100% { transform: translateX(3px); }
+  50%, 70% { transform: translateX(-4px); }
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(0.6rem); }
+}
+@keyframes llenar {
+  from { transform: scaleX(0); }
+}
+
+/* Configuración */
+
+.mesa {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1.6rem;
+}
+
+.participante {
+  display: grid;
+  align-content: start;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  border-radius: 1.8rem 1.5rem 1.9rem 1.6rem;
+  box-shadow: var(--relieve-bajo);
+}
+
+.openai {
+  --propio: var(--rosa);
+}
+
+.mistral {
+  --propio: var(--azul);
+}
+
+.participante,
+.turno .nota {
+  background: var(--propio);
+}
+
+/* Dentro de una pieza de color, la luz y la sombra salen de ese color */
+.participante > *,
+.sintesis > * {
+  --luz: color-mix(in srgb, var(--propio), white var(--brillo));
+  --sombra: color-mix(in srgb, var(--propio), #2a1747 var(--oscuridad));
+}
+
+.presentacion {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.presentacion p {
+  min-height: 4.5em;
+  margin-top: 0.5rem;
+}
+
+.perfiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.perfiles label {
+  gap: 0.6rem;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid transparent;
+  border-radius: 1rem 0.8rem 1.1rem 0.9rem;
+  box-shadow: 3px 3px 7px var(--sombra), -3px -3px 7px var(--luz);
+  transition: box-shadow 0.15s;
+}
+
+.perfiles label:has(:checked) {
+  border-color: var(--trazo);
+  box-shadow: var(--hundido);
+}
+
+/* El foco se marca en toda la opción, no solo en el círculo */
+.perfiles label input:focus-visible + [class] {
+  outline: none;
+}
+
+.perfiles label:has(:focus-visible) {
+  outline: 3px solid var(--trazo);
   outline-offset: 2px;
+}
+
+/* Resultado */
+
+.resultado {
+  scroll-margin: 1rem;
+}
+
+.resultado > * {
+  margin-top: 2.2rem;
+}
+
+.espera {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.6rem 1rem;
+  border-radius: 1.8rem;
+  box-shadow: var(--hundido);
+}
+
+.espera p {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.trio {
+  display: flex;
+  align-items: end;
+  gap: clamp(0.2rem, 3vw, 2rem);
+}
+
+.trio .robot {
+  --lado: clamp(5rem, 22vw, 8.5rem);
+}
+
+.trio :nth-child(2).robot {
+  --lado: clamp(4.2rem, 18vw, 7rem);
+}
+
+.fallo {
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+}
+
+/* El debate es un hueco en la tarjeta, del que sobresale la nota de cada turno */
+.debate {
+  display: grid;
+  gap: 1.4rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 2rem 1.7rem 2.1rem 1.8rem;
+  box-shadow: var(--hundido);
+}
+
+.debate h2 {
+  justify-self: start;
+}
+
+.pregunta {
+  font-size: 1.25rem;
+}
+
+.filtros,
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.navegacion > :last-child {
+  margin-left: auto;
+}
+
+.contador {
+  min-width: 8.5rem;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.pista {
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: inset 2px 2px 4px var(--sombra), inset -2px -2px 4px var(--luz);
+}
+
+.pista span {
+  display: block;
+  height: 100%;
+  background: var(--trazo);
+  transform-origin: left;
+  animation: llenar linear;
+}
+
+.turno {
+  display: flex;
+  align-items: start;
+  gap: 1.8rem;
+}
+
+.turno.mistral {
+  flex-direction: row-reverse;
+}
+
+.nota {
+  flex: 1;
+  padding: 1.3rem 1.5rem 1.5rem;
+  border-radius: 0.5rem 1.7rem 1.9rem 1.6rem;
+  box-shadow: var(--relieve-bajo);
+}
+
+.mistral .nota {
+  border-radius: 1.7rem 0.5rem 1.6rem 1.9rem;
+}
+
+.nota > p {
+  font-size: 1.2rem;
+  white-space: pre-line;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  margin-bottom: 0.7rem;
+}
+
+.nota .cabecera > :last-child {
+  margin-left: auto;
+}
+
+/* Síntesis: la pieza con más relieve, con marco propio */
+.sintesis {
+  --propio: var(--lila);
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 3px solid var(--trazo);
+  border-radius: 2rem 1.6rem 2.1rem 1.7rem;
+  background: var(--propio);
+  box-shadow: var(--relieve);
 }
 
 .columnas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 0 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.2rem;
 }
 
-form .columnas {
-  margin: 1rem 0;
-  gap: 1rem 1.5rem;
+.lista {
+  padding: 1rem 1.2rem 1.2rem;
+  border-radius: 1.4rem;
+  box-shadow: var(--hundido);
 }
 
-button {
-  padding: 0.7rem 1.4rem;
-  background: var(--texto);
-  color: var(--panel);
-  border: 0;
-  border-radius: 6px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-.turnos {
+.lista ul {
   display: grid;
-  gap: 1rem;
-  margin: 2rem 0 1rem;
+  gap: 0.8rem;
+  margin: 0.8rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.turnos li {
-  width: min(100%, 42rem);
+.lista li {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.6rem;
 }
 
-.turnos p,
-.sintesis p {
-  margin: 0;
-  white-space: pre-line;
+.lista svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.2rem;
 }
 
-.turnos .mistral {
-  justify-self: end;
+.cuestion {
+  padding: 1rem 1.2rem 1.2rem;
+  border-radius: 1.4rem;
+  box-shadow: var(--relieve-bajo);
 }
 
-.openai label,
-.openai h2 {
-  color: var(--openai);
+.cuestion p {
+  margin-top: 0.4rem;
+  font-size: 1.35rem;
 }
 
-.mistral label,
-.mistral h2 {
-  color: var(--mistral);
-}
+@media (max-width: 40rem) {
+  .garabato {
+    display: none;
+  }
 
-.sintesis {
-  border: 2px solid var(--deepseek);
-}
+  .turno,
+  .turno.mistral {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
 
-.sintesis > h2 {
-  color: var(--deepseek);
-}
+  .turno.mistral .robot {
+    align-self: end;
+    margin-right: 1rem;
+  }
 
-.sintesis ul {
-  margin: 0;
-  padding-left: 1.2rem;
-}
+  .nota {
+    width: 100%;
+  }
 
-.aviso {
-  margin: 1.5rem 0;
-  color: var(--suave);
-}
+  .tarjeta,
+  .debate {
+    padding: 0.9rem;
+  }
 
-.aviso.error {
-  color: var(--error);
+  .participante {
+    padding: 1rem 0.8rem;
+  }
+
+  .perfiles {
+    gap: 0.6rem;
+  }
+
+  .perfiles label {
+    gap: 0.5rem;
+    padding: 0.4rem;
+  }
+
+  .filtros,
+  .navegacion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+  }
+
+  .filtros .boton,
+  .navegacion .boton {
+    margin: 0;
+    padding: 0.55rem;
+  }
+
+  .contador,
+  .navegacion > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .contador {
+    order: -1;
+  }
 }

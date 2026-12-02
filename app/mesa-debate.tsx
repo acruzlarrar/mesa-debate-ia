@@ -1,6 +1,16 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import {
+  Callout,
+  Heading,
+  Radio,
+  RadioGroup,
+  Spinner,
+  Tag,
+  TextArea,
+  type TagProps,
+} from "@plop-ui/react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 
 import {
   MAX_PREGUNTA,
@@ -10,151 +20,233 @@ import {
   type Participante,
   type PerfilId,
   type RespuestaDebate,
-  type Sintesis,
 } from "@/lib/debate"
+import { Avatar, COLORES, type Hablante } from "./avatar"
+import { Boton } from "./boton"
+import { FiltrosDeTrazo } from "./trazo"
+import { Visor } from "./visor"
 
 const PARTICIPANTES: Participante[] = ["openai", "mistral"]
 const IDS = Object.keys(PERFILES) as PerfilId[]
 
+// En globals.css, estos tonos de Plop UI son el rosa, el azul y el lila
+const TONOS: Record<Hablante, TagProps["tone"]> = {
+  openai: "bubblegum",
+  mistral: "mint",
+  deepseek: "periwinkle",
+}
+
+type Estado =
+  | { fase: "inicial" | "cargando" | "sin-conexion" }
+  | { fase: "terminado"; pregunta: string; respuesta: RespuestaDebate }
+
 export function MesaDebate() {
   const [pregunta, setPregunta] = useState("")
+  const [faltaPregunta, setFaltaPregunta] = useState(false)
   const [perfiles, setPerfiles] = useState<Configuracion["perfiles"]>({
-    openai: "optimista",
-    mistral: "esceptico",
+    openai: "creativa",
+    mistral: "esceptica",
   })
-  const [cargando, setCargando] = useState(false)
-  const [respuesta, setRespuesta] = useState<RespuestaDebate | null>(null)
-  const [sinConexion, setSinConexion] = useState(false)
+  const [estado, setEstado] = useState<Estado>({ fase: "inicial" })
+  const campo = useRef<HTMLTextAreaElement>(null)
+  const resultado = useRef<HTMLDivElement>(null)
+  const cargando = estado.fase === "cargando"
 
-  async function debatir(e: FormEvent) {
-    e.preventDefault()
-    setCargando(true)
-    setRespuesta(null)
-    setSinConexion(false)
+  // Lleva a la espera y, cuando llega, al principio del debate
+  useEffect(() => {
+    if (estado.fase === "inicial") return
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches
+    resultado.current?.scrollIntoView({
+      block: estado.fase === "terminado" ? "start" : "nearest",
+      behavior: quieto ? "auto" : "smooth",
+    })
+  }, [estado])
+
+  /** También sirve para reintentar: la pregunta y los perfiles no se borran. */
+  async function debatir() {
+    if (cargando) return
+    const enviada = pregunta.trim()
+    if (!enviada) {
+      setFaltaPregunta(true)
+      campo.current?.focus()
+      return
+    }
+    setEstado({ fase: "cargando" })
     try {
       const res = await fetch("/api/debate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pregunta, perfiles } satisfies Configuracion),
+        body: JSON.stringify({
+          pregunta: enviada,
+          perfiles,
+        } satisfies Configuracion),
       })
-      setRespuesta(await res.json())
+      const respuesta: RespuestaDebate = await res.json()
+      setEstado({ fase: "terminado", pregunta: enviada, respuesta })
     } catch {
-      setSinConexion(true)
-    } finally {
-      setCargando(false)
+      setEstado({ fase: "sin-conexion" })
     }
   }
 
   return (
-    <>
-      <form onSubmit={debatir}>
-        <label htmlFor="pregunta">Pregunta</label>
-        <textarea
+    <div className="tarjeta">
+      <FiltrosDeTrazo />
+      <form
+        className="configuracion"
+        noValidate
+        onSubmit={(e: FormEvent) => {
+          e.preventDefault()
+          debatir()
+        }}
+      >
+        <TextArea
+          ref={campo}
           id="pregunta"
+          className="campo"
+          label="¿Sobre qué debaten?"
           rows={2}
+          ruled={false}
           required
           maxLength={MAX_PREGUNTA}
-          placeholder="¿Debería prohibirse el móvil en clase?"
+          placeholder="¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?"
+          error={faltaPregunta ? "Escribe una pregunta para empezar." : undefined}
           value={pregunta}
-          onChange={(e) => setPregunta(e.target.value)}
+          onChange={(e) => {
+            setPregunta(e.target.value)
+            setFaltaPregunta(false)
+          }}
         />
-        <div className="columnas">
+
+        <div className="mesa">
           {PARTICIPANTES.map((p) => (
-            <div key={p} className={p}>
-              <label htmlFor={`perfil-${p}`}>Personalidad de {NOMBRES[p]}</label>
-              <select
-                id={`perfil-${p}`}
+            <div key={p} className={`participante ${p}`}>
+              <div className="presentacion">
+                <Avatar quien={p} perfil={perfiles[p]} />
+                <div>
+                  <Tag tone={TONOS[p]} seed={p}>
+                    {NOMBRES[p]}
+                  </Tag>
+                  <p aria-live="polite">{PERFILES[perfiles[p]].descripcion}</p>
+                </div>
+              </div>
+              <RadioGroup
+                legend={`Personalidad de ${NOMBRES[p]}`}
+                name={`perfil-${p}`}
+                className="perfiles"
+                vertical={false}
                 value={perfiles[p]}
-                onChange={(e) =>
-                  setPerfiles({ ...perfiles, [p]: e.target.value as PerfilId })
+                onValueChange={(id) =>
+                  setPerfiles({ ...perfiles, [p]: id as PerfilId })
                 }
               >
                 {IDS.map((id) => (
-                  <option key={id} value={id}>
+                  <Radio key={id} value={id} dotColor={COLORES[p]}>
                     {PERFILES[id].nombre}
-                  </option>
+                  </Radio>
                 ))}
-              </select>
-              <small>{PERFILES[perfiles[p]].descripcion}</small>
+              </RadioGroup>
             </div>
           ))}
         </div>
-        <button disabled={cargando}>
-          {cargando ? "Debatiendo…" : "Empezar el debate"}
-        </button>
+
+        <div className="salida">
+          <div className="moderadora">
+            <Avatar quien="deepseek" accion="observe" />
+            <div>
+              <Tag tone={TONOS.deepseek} seed="deepseek">
+                DeepSeek
+              </Tag>
+              <p>Modera y cierra el debate.</p>
+            </div>
+          </div>
+          <Boton type="submit" className="boton principal" inactivo={cargando}>
+            {cargando ? "Debatiendo…" : "Empezar el debate"}
+          </Boton>
+        </div>
       </form>
 
-      <div aria-live="polite">
-        {cargando && (
-          <p className="aviso">
-            Puede tardar un par de minutos: la moderadora se ejecuta en local.
-          </p>
+      <div ref={resultado} className="resultado" aria-live="polite">
+        {cargando && <Espera />}
+        {estado.fase === "sin-conexion" && (
+          <Fallo
+            titulo="Sin conexión"
+            mensaje="No se ha podido contactar con el servidor."
+            reintentar={debatir}
+          />
         )}
-        {sinConexion && (
-          <p className="aviso error">No se ha podido contactar con el servidor.</p>
-        )}
-        {respuesta && (
+        {estado.fase === "terminado" && (
           <>
-            {respuesta.turnos.length > 0 && (
-              <ol className="turnos">
-                {respuesta.turnos.map((t) => (
-                  <li key={t.orden} className={t.hablante}>
-                    <h2>
-                      {t.nombre} <span>{PERFILES[t.perfil].nombre}</span>
-                    </h2>
-                    <p>{t.texto}</p>
-                  </li>
-                ))}
-              </ol>
+            {!estado.respuesta.ok && (
+              <Fallo
+                titulo={
+                  estado.respuesta.error.proveedor
+                    ? `Ha fallado ${NOMBRES[estado.respuesta.error.proveedor]}`
+                    : "No se puede debatir"
+                }
+                mensaje={estado.respuesta.error.mensaje}
+                reintentar={debatir}
+              />
             )}
-            {respuesta.ok ? (
-              <PanelSintesis sintesis={respuesta.sintesis} />
-            ) : (
-              <p className="aviso error">
-                {respuesta.error.proveedor && (
-                  <strong>
-                    Ha fallado {NOMBRES[respuesta.error.proveedor]}.{" "}
-                  </strong>
-                )}
-                {respuesta.error.mensaje}
-              </p>
+            {estado.respuesta.turnos.length > 0 && (
+              <Visor
+                pregunta={estado.pregunta}
+                turnos={estado.respuesta.turnos}
+                sintesis={
+                  estado.respuesta.ok ? estado.respuesta.sintesis : undefined
+                }
+              />
             )}
           </>
         )}
       </div>
-    </>
+    </div>
   )
 }
 
-function PanelSintesis({ sintesis }: { sintesis: Sintesis }) {
+/**
+ * La respuesta llega entera al final: mientras tanto, los robots se turnan para
+ * hablar como ambientación, sin seguir las llamadas reales.
+ */
+function Espera() {
+  const [turno, setTurno] = useState(0)
+
+  useEffect(() => {
+    const reloj = setInterval(() => setTurno((t) => t + 1), 3500)
+    return () => clearInterval(reloj)
+  }, [])
+
   return (
-    <section className="sintesis">
-      <h2>
-        DeepSeek <span>Moderadora</span>
-      </h2>
-      <div className="columnas">
-        <Lista titulo="Acuerdos" elementos={sintesis.acuerdos} />
-        <Lista titulo="Desacuerdos" elementos={sintesis.desacuerdos} />
+    <div className="espera">
+      <div className="trio">
+        <Avatar quien="openai" accion={turno % 2 ? "waiting-wave" : "speaking"} />
+        <Avatar quien="deepseek" accion="waiting-spin" />
+        <Avatar quien="mistral" accion={turno % 2 ? "speaking" : "waiting-wave"} />
       </div>
-      <h3>Cuestión abierta</h3>
-      <p>{sintesis.cuestionAbierta}</p>
-    </section>
+      <Heading level={2} scribble={false} writeOn={false}>
+        Debatiendo…
+      </Heading>
+      <p>
+        <Spinner kind="scribble" label="" /> Suele tardar medio minuto.
+      </p>
+    </div>
   )
 }
 
-function Lista({ titulo, elementos }: { titulo: string; elementos: string[] }) {
+function Fallo({
+  titulo,
+  mensaje,
+  reintentar,
+}: {
+  titulo: string
+  mensaje: string
+  reintentar: () => void
+}) {
   return (
-    <div>
-      <h3>{titulo}</h3>
-      {elementos.length ? (
-        <ul>
-          {elementos.map((texto, i) => (
-            <li key={i}>{texto}</li>
-          ))}
-        </ul>
-      ) : (
-        <p>No se ha señalado ninguno.</p>
-      )}
+    <div className="fallo">
+      <Callout tone="error" headingLevel={2} title={titulo}>
+        {mensaje}
+      </Callout>
+      <Boton onClick={reintentar}>Reintentar</Boton>
     </div>
   )
 }

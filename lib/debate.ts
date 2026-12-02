@@ -2,25 +2,71 @@
 // Las instrucciones de cada perfil NO están aquí: viven en lib/server/perfiles.ts.
 
 export const PERFILES = {
-  optimista: {
-    nombre: "Optimista",
-    descripcion: "Busca oportunidades y confía en el progreso",
+  analitica: {
+    nombre: "Analítica",
+    descripcion: "Divide el problema en partes y explica los supuestos de su argumento.",
   },
-  esceptico: {
-    nombre: "Escéptico",
-    descripcion: "Duda de todo y pide pruebas",
+  esceptica: {
+    nombre: "Escéptica",
+    descripcion: "Cuestiona las afirmaciones, pide evidencias y busca contraejemplos.",
   },
-  pragmatico: {
-    nombre: "Pragmático",
-    descripcion: "Mira costes, plazos y qué se puede hacer mañana",
+  pragmatica: {
+    nombre: "Pragmática",
+    descripcion: "Propone soluciones aplicables y explica cómo llevarlas a la práctica.",
   },
-  filosofo: {
-    nombre: "Filósofo",
-    descripcion: "Cuestiona los conceptos y las implicaciones éticas",
+  creativa: {
+    nombre: "Creativa",
+    descripcion: "Explora alternativas poco habituales y las ilustra con ejemplos.",
+  },
+  empatica: {
+    nombre: "Empática",
+    descripcion: "Examina cómo afectaría cada decisión a las personas implicadas.",
+  },
+  estratega: {
+    nombre: "Estratega",
+    descripcion: "Compara las consecuencias a corto y largo plazo y establece prioridades.",
+  },
+  pedagogica: {
+    nombre: "Pedagógica",
+    descripcion: "Explica las ideas con ejemplos sencillos y preguntas que ayudan a entenderlas.",
+  },
+  conciliadora: {
+    nombre: "Conciliadora",
+    descripcion: "Busca puntos en común y propone acuerdos entre posturas distintas.",
   },
 } as const
 
 export type PerfilId = keyof typeof PERFILES
+
+/** Gestos que puede elegir cada modelo para acompañar lo que dice. */
+export const GESTOS = {
+  entusiasmo: "Con entusiasmo",
+  orgullo: "Con orgullo",
+  ironia: "Con ironía",
+  acuerdo: "Dando la razón",
+  empatia: "Con empatía",
+  sorpresa: "Con sorpresa",
+  duda: "Con recelo",
+  examen: "Examinando los datos",
+  reflexion: "Pensándolo",
+  desacuerdo: "En desacuerdo",
+  enfado: "Con enfado",
+  confusion: "Con confusión",
+} as const
+
+export type GestoId = keyof typeof GESTOS
+
+/** Gesto de cada perfil, por si el modelo no elige ninguno válido. */
+export const GESTO_DE_PERFIL: Record<PerfilId, GestoId> = {
+  analitica: "examen",
+  esceptica: "duda",
+  pragmatica: "examen",
+  creativa: "entusiasmo",
+  empatica: "empatia",
+  estratega: "reflexion",
+  pedagogica: "entusiasmo",
+  conciliadora: "acuerdo",
+}
 
 export const MAX_PREGUNTA = 500
 
@@ -45,6 +91,8 @@ export type Turno = {
   perfil: PerfilId
   modelo: string
   texto: string
+  /** Expresión que ha elegido el modelo para esta intervención */
+  gesto: GestoId
 }
 
 export type Sintesis = {

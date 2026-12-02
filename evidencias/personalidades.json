@@ -1,108 +1,119 @@
 [
   {
     "peticion": {
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "perfiles": {
-        "openai": "optimista",
-        "mistral": "esceptico"
+        "openai": "analitica",
+        "mistral": "esceptica"
       }
     },
     "estadoHttp": 200,
     "respuesta": {
       "ok": true,
-      "id": "4f31a0f4",
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "id": "8dbb08ed",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "turnos": [
         {
           "orden": 1,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "optimista",
+          "perfil": "analitica",
           "modelo": "gpt-5.4-mini",
-          "texto": "No debería prohibirse de forma absoluta; mejor regular su uso. El móvil bien integrado puede ser una herramienta poderosa para buscar información, organizar tareas, aprender idiomas o trabajar con apps educativas. Prohibirlo por completo elimina oportunidades y no enseña a usarlo con criterio, justo cuando la educación debe preparar para la vida real. El reto está en marcar momentos claros sin móvil, fomentar la atención y enseñar responsabilidad digital. Así se reduce la distracción sin renunciar a una competencia esencial del presente y del futuro."
+          "texto": "No debería prohibirse de forma absoluta. La cuestión es qué se quiere medir: si la prueba evalúa razonamiento, diseño y depuración, la IA puede ser una herramienta legítima, como lo es un compilador o la documentación. Prohibirla solo tendría sentido si el objetivo es medir trabajo sin asistencia, y eso debe declararse explícitamente. Esto vale si la prueba está bien diseñada; si no, se castiga el uso de herramientas reales y se premia la memorización. Mi postura es regular su uso y pedir transparencia, no una prohibición general.",
+          "gesto": "examen"
         },
         {
           "orden": 2,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI repite el mantra de \"competencia esencial\" sin definir qué habilidades concretas se adquieren ni cómo se miden. ¿Buscar información en Google? Eso lo hace un niño de 8 años. ¿Organizar tareas? Una agenda de papel funciona igual. ¿Apps educativas? El 90% son trivialidades como Duolingo, que no reemplazan un profesor. Lo nuevo: estudios como el de la Universidad de Chicago (2023) muestran que el uso de móviles en clase reduce la retención de conocimientos en un 15% por distracción, no por falta de \"competencia\". La \"responsabilidad digital\" se enseña con límites, no con permisividad."
+          "texto": "Dices que la IA puede ser como un compilador o la documentación, pero un compilador no resuelve problemas por ti: solo traduce código que ya has escrito. La IA genera soluciones completas a partir de un enunciado ambiguo, sin que el alumno demuestre haber entendido los pasos intermedios. ¿Dónde está el límite cuando un estudiante copia código de GitHub Copilot sin modificarlo? ¿O cuando usa IA para depurar errores que ni siquiera sabe explicar? Eso no mide competencia, sino habilidad para formular prompts. Un ejemplo concreto: en un examen de estructuras de datos, ¿aceptarías que un alumno entregue un árbol binario generado por IA y diga que lo entendió porque \"le pregunté al chatbot\"?",
+          "gesto": "duda"
         },
         {
           "orden": 3,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "optimista",
+          "perfil": "analitica",
           "modelo": "gpt-5.4-mini",
-          "texto": "Que existan distracciones no prueba que haya que prohibirlo todo; prueba que hay que gestionar bien su uso. Precisamente aprender a concentrarse con un móvil presente es una habilidad valiosa, igual que aprender a conducir con tráfico real y no en un circuito vacío. Además, la responsabilidad digital no nace solo del límite, sino también del uso guiado: proyectos con verificación de fuentes, gestión de tiempo o colaboración en clase. Un instituto puede convertir un problema en aprendizaje práctico, sin renunciar a preparar a los alumnos para un entorno donde el móvil ya forma parte de la vida y del trabajo."
+          "texto": "Respondo al argumento del límite: sí, copiar sin entender sería problemático, pero eso no justifica prohibir toda IA. El criterio no debe ser si la herramienta genera código, sino si el examen exige evidencias de comprensión. Esto vale si se pide justificar decisiones, explicar errores o defender el diseño en una breve defensa oral o escrita. Así, usar IA no equivale a no entenderla. Lo nuevo es que la prohibición total también impide evaluar una competencia real del mercado: revisar, adaptar y validar código asistido por IA.",
+          "gesto": "reflexion"
         },
         {
           "orden": 4,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI idealiza la \"gestión del móvil\" como si fuera un simulador de conducción, pero los estudios muestran que la mera presencia del dispositivo reduce la memoria a largo plazo, no solo la atención. Un metaanálisis de la Universidad de Lancaster (2021) con 13.000 alumnos concluyó que los móviles en clase empeoran el rendimiento en un 6,4% incluso cuando no se usan. ¿Dónde está la prueba de que \"aprender a concentrarse con él\" compensa ese perjuicio? Además, su ejemplo de \"proyectos con verificación de fuentes\" ignora que el 60% de los adolescentes no distingue entre un anuncio y un artículo científico, según un informe de la UE (2022). La \"responsabilidad digital\" se enseña con educación, no con exposición constante."
+          "texto": "Si la justificación oral o escrita es suficiente para validar la comprensión, ¿por qué no exigir que el código se escriba a mano en un papel sin herramientas? Si un alumno usa IA para generar código y luego lo explica, ¿no estamos midiendo su capacidad para interpretar soluciones ajenas en lugar de crearlas? Además, ¿qué pasa si el alumno no sabe detectar errores en el código generado por IA porque no lo escribió? Un ejemplo hipotético: un estudiante entrega un algoritmo de ordenamiento correcto pero con una complejidad innecesaria, y al preguntarle, responde: \"La IA me dijo que era eficiente\". ¿Eso demuestra competencia o fe ciega en la máquina?",
+          "gesto": "examen"
         }
       ],
       "sintesis": {
         "hablante": "deepseek",
         "rol": "moderadora",
         "modelo": "deepseek-r1:8b",
-        "acuerdos": [],
-        "desacuerdos": [
-          "Mistral critica que OpenAI no defina habilidades específicas de los móviles y señala que la presencia del dispositivo afecta la memoria a largo plazo, aunque OpenAI defiende la gestión del uso como habilidad valiosa."
+        "acuerdos": [
+          "Ambas reconocen que la IA puede ser una herramienta útil en la evaluación de pruebas prácticas si se usa con transparencia y el examen está bien diseñado para medir competencias específicas."
         ],
-        "cuestionAbierta": "¿Debería prohibirse el uso del móvil en institutos o deberían implementarse estrategias de gestión para aprovecharlo sin los efectos negativos de la distracción?"
+        "desacuerdos": [
+          "Mistral defiende que la IA no debe permitirse porque genera soluciones completas sin que el estudiante demuestre comprensión de los pasos intermedios, mientras que OpenAI cree que la prohibición total no es justificada y que se puede evaluar la comprensión mediante justificaciones adicionales.",
+          "Mistral argumenta que usar IA para generar código y explicarlo mide más la capacidad de interpretar soluciones que la competencia de crear, mientras que OpenAI señala que si el examen exige explicaciones o defensas del diseño, se puede evaluar adecuadamente el conocimiento."
+        ],
+        "cuestionAbierta": "¿Debería permitirse el uso de IA en pruebas prácticas de programación siempre que el estudiante demuestre comprensión mediante justificaciones, o es necesario mantener una prohibición total para garantizar la evaluación de competencias originales?"
       }
     }
   },
   {
     "peticion": {
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "perfiles": {
-        "openai": "filosofo",
-        "mistral": "esceptico"
+        "openai": "creativa",
+        "mistral": "esceptica"
       }
     },
     "estadoHttp": 200,
     "respuesta": {
       "ok": true,
-      "id": "55a9e381",
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "id": "9efa802a",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "turnos": [
         {
           "orden": 1,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "filosofo",
+          "perfil": "creativa",
           "modelo": "gpt-5.4-mini",
-          "texto": "Sí, pero con matices: no como un castigo moral al móvil, sino como una decisión pedagógica sobre qué tipo de atención queremos proteger. En el instituto se aprende también a convivir con la distracción, y ahí el móvil puede erosionar presencia, conversación y esfuerzo sostenido. Sin embargo, prohibirlo sin más también ignora su valor como herramienta y su lugar en la vida de los estudiantes. La cuestión no es solo si está permitido, sino qué hábitos queremos formar: ¿autonomía responsable o dependencia constante? Yo defendería una restricción clara en clase y un uso regulado y educativo fuera de ella."
+          "texto": "No lo prohibiría en bloque; pondría un modo “cocina abierta”. En una prueba de programación, la IA puede ser como una calculadora en un examen de matemáticas: inútil si no entiendes el problema, valiosa si demuestra que sabes pensar. Prohibirla toda sería como vetar los destornilladores por miedo a los tornillos. Yo evaluaría el criterio: permitir IA para tareas concretas, pero exigir explicar decisiones, depurar errores y justificar el código. Así medimos al programador, no solo al tecleador. La trampa no es usar IA, sino esconder el cerebro.",
+          "gesto": "reflexion"
         },
         {
           "orden": 2,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI habla de \"autonomía responsable\" pero no explica cómo se mide esa autonomía en adolescentes, cuya capacidad de autogestión está en desarrollo. Además, confunde \"distracción\" con \"herramienta\": el móvil no es intrínsecamente distractor, depende del uso. Lo que falta es un estudio que demuestre que prohibirlo mejora el aprendizaje más que enseñar a gestionarlo. Y ni siquiera menciona los riesgos de marginación social para quienes no puedan acceder a alternativas tecnológicas."
+          "texto": "Dices que la IA es como una calculadora, pero en programación el problema no es resolver operaciones, sino diseñar soluciones desde cero. ¿Dónde está el ejemplo de un estudiante que use IA para generar código complejo, lo entregue sin entenderlo y aún así apruebe? En matemáticas, la calculadora no te da el enunciado; en programación, la IA sí te da la respuesta entera. ¿O es que confías en que siempre pedirás explicaciones detalladas que revelen si el alumno copió sin más?",
+          "gesto": "duda"
         },
         {
           "orden": 3,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "filosofo",
+          "perfil": "creativa",
           "modelo": "gpt-5.4-mini",
-          "texto": "Es cierto que el móvil no es intrínsecamente distractor, pero en el aula importa menos su esencia que su efecto real en un entorno vulnerable a la dispersión. La pregunta ética no es solo si enseña autocontrol, sino qué condiciones hacen posible aprender. ¿Puede una libertad ejercerse cuando la atención está continuamente asediada? Dicho esto, Mistral acierta al señalar la desigualdad: prohibir sin ofrecer alternativas puede castigar más a quien menos recursos tiene. Por eso la restricción debe ir acompañada de dispositivos comunes, normas transparentes y educación digital, no de mera prohibición punitiva."
+          "texto": "Tocas un punto real: sí, la IA puede dar “la respuesta entera”. Pero precisamente por eso yo no la trataría como ladrón, sino como fuego en la cocina: peligrosa si la dejas sola, útil si sabes cocinar. Un alumno que pegue código sin entenderlo se delata al modificarlo, depurarlo o defenderlo en vivo. Lo nuevo aquí es que la prueba no debería medir solo producción, sino interacción: pedirle que cambie una condición, explique por qué falló y adapte el diseño. Ahí la IA deja de ser muleta y se vuelve lupa.",
+          "gesto": "examen"
         },
         {
           "orden": 4,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI argumenta que el móvil erosiona la atención en un entorno vulnerable, pero no aporta datos sobre cómo se mide esa \"vulnerabilidad\" en aulas concretas ni compara el impacto del móvil con otros distractores como el ruido ambiental o la fatiga. Además, su propuesta de \"dispositivos comunes\" ignora que muchos institutos ya carecen de recursos básicos, ¿quién paga esos dispositivos? Y si el móvil es un problema de atención, ¿por qué no regular también las ventanas con vistas a la calle o los relojes de pared? La solución parece más ideológica que práctica."
+          "texto": "Si la IA es \"fuego en la cocina\", ¿por qué no se incendian todos los exámenes donde se usa? Un alumno que copia código sin entenderlo puede aprobar en un ejercicio sencillo, pero si le pides que modifique una condición compleja o depure un error que no generó, ¿qué pasa? ¿Que la IA le da la solución exacta de nuevo? Si el fuego es útil \"si sabes cocinar\", pero en programación el 90% de los estudiantes no saben ni encender el fogón, ¿no estamos normalizando el fraude bajo la excusa de \"evaluar interacción\"? ¿O es que confías en que los profesores detectarán cada trampa en tiempo real?",
+          "gesto": "examen"
         }
       ],
       "sintesis": {
@@ -111,9 +122,11 @@
         "modelo": "deepseek-r1:8b",
         "acuerdos": [],
         "desacuerdos": [
-          "¿Debería prohibirse el uso del móvil en los institutos? Mistral cree que la pregunta ética no está clara y que se necesita más investigación, mientras OpenAI defiende una restricción pedagógica pero reconoce la importancia del móvil como herramienta."
+          "Mistral defiende que la IA no debería ser permitida en pruebas prácticas porque puede generar la solución completa sin que el estudiante entienda el código.",
+          "OpenAI cree que la IA puede ser una herramienta útil si se evalúa la interacción del estudiante, como modificar condiciones o depurar errores, mientras Mistral duda de que esto sea suficiente para evitar fraudes.",
+          "Mistral señala que la mayoría de los estudiantes no tienen la capacidad de usar la IA correctamente, lo que podría normalizar el fraude, mientras OpenAI la ve como una herramienta que requiere un enfoque diferente en la evaluación."
         ],
-        "cuestionAbierta": "¿Debería prohibirse el uso del móvil en los institutos o debería enseñarse a gestionarlo, y cómo afecta esto a la desigualdad tecnológica?"
+        "cuestionAbierta": "¿Debería permitirse el uso de IA en pruebas prácticas de programación siempre que los estudiantes demuestren su comprensión a través de la interacción y la explicación?"
       }
     }
   }

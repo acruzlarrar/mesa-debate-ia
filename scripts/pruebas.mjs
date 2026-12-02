@@ -4,8 +4,8 @@
 import { mkdir, writeFile } from "node:fs/promises"
 
 const URL_API = process.env.URL_API ?? "http://localhost:3000/api/debate"
-const pregunta = "¿Debería prohibirse el uso del móvil en los institutos?"
-const base = { pregunta, perfiles: { openai: "optimista", mistral: "esceptico" } }
+const pregunta = "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?"
+const base = { pregunta, perfiles: { openai: "analitica", mistral: "esceptica" } }
 const debate = { peticion: base, estado: 200 }
 
 const PRUEBAS = {
@@ -13,7 +13,7 @@ const PRUEBAS = {
   personalidades: [
     debate,
     // Solo cambia el perfil de OpenAI
-    { peticion: { ...base, perfiles: { ...base.perfiles, openai: "filosofo" } }, estado: 200 },
+    { peticion: { ...base, perfiles: { ...base.perfiles, openai: "creativa" } }, estado: 200 },
   ],
   invalida: [
     { peticion: { ...base, pregunta: "" }, estado: 400 },

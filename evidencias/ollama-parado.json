@@ -1,53 +1,57 @@
 [
   {
     "peticion": {
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "perfiles": {
-        "openai": "optimista",
-        "mistral": "esceptico"
+        "openai": "analitica",
+        "mistral": "esceptica"
       }
     },
     "estadoHttp": 503,
     "respuesta": {
       "ok": false,
-      "id": "46f20d6e",
+      "id": "c2db6a62",
       "error": {
         "codigo": "no_disponible",
         "proveedor": "ollama",
-        "mensaje": "No se puede conectar con Ollama. Comprueba que está en marcha en el servidor."
+        "mensaje": "No se puede conectar con Ollama. Comprueba que está en marcha y, si se usa un túnel, que sigue abierto."
       },
       "turnos": [
         {
           "orden": 1,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "optimista",
+          "perfil": "analitica",
           "modelo": "gpt-5.4-mini",
-          "texto": "No debería prohibirse de forma total, sino regularse con sentido educativo. El móvil puede distraer, sí, pero también es una herramienta potentísima para aprender: buscar información al instante, usar apps educativas, practicar idiomas o resolver dudas con rapidez. Prohibirlo por completo sería perder una oportunidad de enseñar responsabilidad digital, que es una habilidad clave para la vida real. Mejor establecer momentos y espacios de uso, como clase guiada o recreos, y formar al alumnado en autocontrol. Así convertimos un posible problema en una oportunidad para educar mejor y prepararles para un mundo cada vez más conectado."
+          "texto": "No creo que deba prohibirse en bloque. La cuestión real es qué se evalúa: si se busca medir razonamiento, diseño y depuración, entonces usar IA sin declarar sí distorsiona la prueba; eso sí debe limitarse. Pero si la tarea se parece al trabajo real, donde la IA ya existe, prohibirla por completo evalúa una habilidad artificial. Esto vale si la prueba define claramente qué asistencia es aceptable. Mi postura es regular su uso, exigir transparencia y separar ejercicios “sin IA” de otros “con IA” para evitar tanto fraude como una evaluación irrelevante.",
+          "gesto": "examen"
         },
         {
           "orden": 2,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI habla de \"oportunidad de enseñar responsabilidad digital\", pero ¿dónde está la prueba de que los institutos tienen programas efectivos para eso? La mayoría no forma al profesorado en gestión de aulas con móviles, ni evalúa si los alumnos aplican lo aprendido. Además, ¿qué pasa con los estudios que muestran que el uso de móviles en clase reduce la retención de información un 30%? Regular no es educar; es parchear. Y si el móvil es \"herramienta potentísima\", ¿por qué no se exige que los centros demuestren que su uso mejora los resultados académicos antes de imponerlo?"
+          "texto": "Dices que si la prueba simula el trabajo real, prohibir la IA es evaluar una habilidad artificial. Pero ¿qué pasa cuando un programador usa IA para tareas rutinarias y luego comete errores en pasos críticos que la IA no detectó? Un ejemplo hipotético: un junior usa IA para escribir código de una API, pero no revisa los límites de entrada, y en producción falla por un desbordamiento. ¿Esa \"habilidad artificial\" que mides incluye detectar esos fallos? Si no, tu argumento se desmorona. Además, ¿quién define qué es \"trabajo real\"? ¿Un equipo que usa IA sin protocolos de revisión? Eso no es real, es negligente.",
+          "gesto": "duda"
         },
         {
           "orden": 3,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "optimista",
+          "perfil": "analitica",
           "modelo": "gpt-5.4-mini",
-          "texto": "Que falte formación no invalida la idea, la refuerza: precisamente por eso hay que acompañar la regulación con apoyo al profesorado y normas claras, no caer en la prohibición automática. Además, un dato de rendimiento en clase no lo explica todo; también importa aprender a convivir con una tecnología que ya forma parte de su vida. El reto no es esconder el móvil, sino enseñar cuándo suma y cuándo resta. Si lo integramos bien, puede servir para personalizar aprendizaje, incluir a alumnos con distintas necesidades y convertir la distracción en criterio."
+          "texto": "El punto decisivo es que su ejemplo no refuta mi postura, sino que muestra por qué hace falta una prueba bien diseñada. Si el junior no revisa límites de entrada, el problema no es solo la IA, sino la ausencia de verificación humana; eso vale si la prueba pretende medir criterio, no solo velocidad. Y sobre “quién define” el trabajo real: lo definen los requisitos del puesto, no una intuición. Lo nuevo es esto: una evaluación útil puede exigir declarar IA, justificar cada cambio y defender decisiones técnicas; así se mide comprensión, no simple producción de código.",
+          "gesto": "reflexion"
         },
         {
           "orden": 4,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI repite el mismo error: asumir que \"integrar bien\" el móvil mejorará algo sin datos. ¿Dónde están los estudios controlados que demuestren que su uso en clase aumenta el rendimiento en matemáticas o lengua? Lo único que hay son correlaciones débiles y autoinformes de alumnos, fácilmente manipulables. Y ese \"criterio\" que menciona: ¿quién lo evalúa? ¿Los profesores, que ya tienen sobrecarga, o algoritmos opacos de apps educativas? La realidad es que el móvil en el aula es un experimento sin consentimiento informado."
+          "texto": "Dices que la prueba debe exigir declarar el uso de IA y justificar cambios, pero eso asume que el evaluado tiene criterio para detectar errores introducidos por la IA. ¿Y si el error no es obvio? Imagina un junior que usa IA para optimizar un algoritmo: la IA genera código más rápido, pero con un bug en el manejo de excepciones que solo aparece en condiciones de carrera. El candidato, confiado en la IA, no lo detecta y lo justifica como \"optimización válida\". Tu propuesta de \"defender decisiones técnicas\" falla cuando el candidato no tiene la experiencia para cuestionar lo que la IA le dio. La IA no solo acelera, también oculta fallos que requieren años de práctica para ver.",
+          "gesto": "examen"
         }
       ]
     }

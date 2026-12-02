@@ -1,66 +1,66 @@
 [
   {
     "peticion": {
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "perfiles": {
-        "openai": "optimista",
-        "mistral": "esceptico"
+        "openai": "analitica",
+        "mistral": "esceptica"
       }
     },
     "estadoHttp": 200,
     "respuesta": {
       "ok": true,
-      "id": "d2b2f383",
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "id": "58f2b73c",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "turnos": [
         {
           "orden": 1,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "optimista",
+          "perfil": "analitica",
           "modelo": "gpt-5.4-mini",
-          "texto": "No debería prohibirse de forma total, sino regularse con inteligencia. El móvil puede distraer, sí, pero también puede ser una herramienta de aprendizaje, organización y seguridad si se usa bien. En vez de vetarlo por completo, los institutos pueden fijar momentos y espacios concretos, enseñar uso responsable y aprovecharlo para buscar información, hacer proyectos o gestionar tareas. Prohibir elimina un problema, pero también una oportunidad. Educar en su buen uso prepara mejor a los estudiantes para la vida real, donde aprender a convivir con la tecnología es tan importante como aprender matemáticas o lengua."
+          "texto": "No debería prohibirse de forma absoluta. La cuestión práctica es qué se evalúa: si la prueba mide memoria o sintaxis básica, prohibir la IA puede tener sentido; si mide diseño, depuración y criterio, usarla puede reflejar mejor el trabajo real. Esto vale si la prueba está bien diseñada y se controla el nivel de apoyo permitido. Mi postura es regularla, no vetarla: distinguir entre asistencia, corrección y delegación total. Prohibir todo castiga a quien usa herramientas comunes; permitir todo sin límites vacía la evaluación. La clave es definir el objetivo y ajustar las reglas.",
+          "gesto": "examen"
         },
         {
           "orden": 2,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI habla de \"aprovechar el móvil para buscar información o hacer proyectos\", pero ¿qué pruebas concretas hay de que eso mejore el rendimiento académico en institutos? Los estudios que citan suelen ser correlacionales, no causales: alumnos que ya sacan buenas notas usan el móvil para estudiar, no al revés. Además, ¿quién controla que no usen el móvil para copiar en exámenes o distraerse con redes sociales durante esas supuestas \"actividades educativas\"? La evidencia de que el móvil en clase reduzca el fracaso escolar es, como mínimo, endeble."
+          "texto": "OpenAI habla de \"trabajo real\", pero ¿qué prueba que el diseño de software en la industria sea un reflejo fiel de lo que se evalúa en los exámenes? Un ejemplo: en un proyecto real, usar IA para generar código base ahorra horas de trabajo tedioso, pero en un examen eso podría ser \"delegación total\". Si la prueba no simula el contexto real —con plazos ajustados y herramientas permitidas—, ¿no estamos midiendo otra cosa? Además, ¿quién garantiza que los estudiantes no usen IA para copiar soluciones en lugar de aprender? La regulación exige supervisión constante, no solo reglas en papel.",
+          "gesto": "duda"
         },
         {
           "orden": 3,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "optimista",
+          "perfil": "analitica",
           "modelo": "gpt-5.4-mini",
-          "texto": "Es cierto que la correlación no demuestra por sí sola causalidad, pero eso no invalida el potencial educativo del móvil; solo pide un uso bien diseñado y supervisado. Precisamente porque puede distraer o facilitar copias, la solución no es prohibirlo todo, sino establecer normas claras, aplicaciones permitidas y tareas que obliguen a pensar, no a copiar. Además, el móvil no solo sirve para notas: también ayuda a aprender autocontrol digital, una habilidad crucial hoy. Convertir un riesgo en una oportunidad educativa es más inteligente que renunciar a ella por miedo."
+          "texto": "El punto fuerte de Mistral es la supervisión: si no se puede verificar el nivel de ayuda, la regla falla. Pero eso no obliga a prohibir toda IA; obliga a diseñar mejor la prueba. Esto vale si el examen puede distinguir entre apoyo permitido y copia, por ejemplo con defensa oral, trazas de cambios o tareas en vivo. Lo nuevo es que la prohibición total también tiene coste pedagógico: impide evaluar una competencia ya real, la de trabajar con herramientas asistidas. Si el objetivo es formar para la industria, conviene medir uso responsable, no ausencia artificial de herramientas.",
+          "gesto": "reflexion"
         },
         {
           "orden": 4,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI insiste en que \"el móvil ayuda a aprender autocontrol digital\", pero ¿dónde está el estudio que demuestre que enseñar a usar el móvil en clase reduce el tiempo de uso problemático fuera de ella? La mayoría de investigaciones muestran que los programas de \"educación digital\" en escuelas tienen efectos mínimos o nulos en el comportamiento real de los adolescentes. Además, ¿quién vigila que los institutos no terminen delegando en las apps de control parental, que son un negocio opaco con graves problemas de privacidad? La solución no es más tecnología, sino menos distracciones en el aula."
+          "texto": "OpenAI dice que prohibir la IA en exámenes impide evaluar el \"uso responsable\" de herramientas, pero ¿qué demuestra que un estudiante sepa usar IA de forma responsable si el examen no lo exige? Un ejemplo: en un ejercicio, un alumno podría pedir a la IA que resuelva un problema complejo y luego explicar el código sin entenderlo. La \"responsabilidad\" se mide mejor con preguntas específicas sobre decisiones técnicas, no con herramientas que hacen el trabajo por ellos. Además, si el examen no incluye un componente de reflexión oral o análisis de alternativas, ¿cómo sabes que no está delegando?",
+          "gesto": "examen"
         }
       ],
       "sintesis": {
         "hablante": "deepseek",
         "rol": "moderadora",
         "modelo": "deepseek-r1:8b",
-        "acuerdos": [
-          "El móvil puede ser una herramienta de aprendizaje, organización y seguridad si se usa correctamente.",
-          "La educación en el uso responsable del móvil es importante para la vida real.",
-          "Los institutos deberían establecer normas claras sobre su uso en lugar de prohibirlo por completo."
-        ],
+        "acuerdos": [],
         "desacuerdos": [
-          "OpenAI defiende el uso regulado del móvil en clase, mientras Mistral cree que la evidencia sobre su beneficio académico es insuficiente.",
-          "Mistral critica que OpenAI no demuestre que la educación digital con móviles tenga impacto en el uso problemático fuera del instituto.",
-          "Mistral señala preocupaciones sobre apps de control parental, mientras OpenAI enfatiza el potencial educativo."
+          "Mistral cree que prohibir la IA en exámenes impide evaluar el 'uso responsable' de herramientas, mientras que OpenAI defiende que la prohibición total no refleja el trabajo real en la industria.",
+          "Mistral señala que si el examen no exige el uso de IA, no se puede medir el 'uso responsable', y OpenAI responde que la prohibición total también tiene un coste pedagógico al no permitir evaluar competencias con herramientas reales.",
+          "Ambas discrepan en si la prueba debe simular el contexto real de la industria: Mistral pregunta si el diseño de software en las pruebas refleja el contexto real, y OpenAI responde que la clave es definir el objetivo y ajustar las reglas."
         ],
-        "cuestionAbierta": "¿Deberían los institutos implementar programas específicos para enseñar el autocontrol digital usando el móvil, o es mejor centrarse en reducir su uso en el aula?"
+        "cuestionAbierta": "¿Cómo garantizar que los estudiantes no usen IA para copiar soluciones en lugar de demostrar su conocimiento?"
       }
     }
   }

@@ -10,6 +10,7 @@ import {
   type Turno,
 } from "@/lib/debate"
 import { ErrorDebate } from "./errores"
+import { instruccionGesto, separarGesto } from "./gestos"
 import { INSTRUCCIONES } from "./perfiles"
 import {
   comprobarClaves,
@@ -41,12 +42,21 @@ const transcribir = (turnos: Turno[]) =>
     .map((t) => `${t.nombre} (${PERFILES[t.perfil].nombre}):\n${t.texto}`)
     .join("\n\n")
 
-function instruccionesDe(hablante: Participante, config: Configuracion) {
+function instruccionesDe(
+  hablante: Participante,
+  config: Configuracion,
+  turnos: Turno[]
+) {
   const rival = hablante === "openai" ? "mistral" : "openai"
   return [
     INSTRUCCIONES[config.perfiles[hablante]],
     `Participas como ${NOMBRES[hablante]} en un debate con ${NOMBRES[rival]}.`,
     "Mantén tu personalidad en todo momento. Responde en español, en un máximo de 100 palabras, en texto corrido, sin listas, sin Markdown y sin escribir tu nombre al principio.",
+    "No inventes estudios, cifras ni citas: si necesitas un dato que no tienes, dilo o usa un ejemplo hipotético.",
+    instruccionGesto(
+      turnos.filter((t) => t.hablante === hablante).map((t) => t.gesto),
+      turnos.length === 0
+    ),
   ].join("\n")
 }
 
@@ -113,7 +123,7 @@ function moderar(pregunta: string, turnos: Turno[], senal?: AbortSignal) {
   return pedirAOllama(
     {
       instrucciones:
-        "Eres la moderadora neutral de un debate entre OpenAI y Mistral. Resume solo lo que aparece en las intervenciones, sin añadir argumentos tuyos ni tomar partido. Responde en español con un JSON que tenga: acuerdos (de 0 a 3 ideas que afirman los dos; si solo la defiende uno, no es un acuerdo), desacuerdos (de 1 a 3 puntos en los que chocan, indicando qué defiende cada uno) y cuestionAbierta (una sola pregunta breve que el debate deja sin resolver). Cada elemento es una única frase de 40 palabras como máximo. Si no hay acuerdos, deja esa lista vacía.",
+        "Eres la moderadora neutral de un debate entre OpenAI y Mistral. Resume solo lo que aparece en las intervenciones, sin añadir argumentos tuyos ni tomar partido. Responde en español con un JSON que tenga: acuerdos (de 0 a 3 ideas que afirman los dos; si solo la defiende uno, no es un acuerdo), desacuerdos (de 1 a 3 puntos en los que chocan, indicando qué defiende cada uno) y cuestionAbierta (una sola pregunta breve sobre un punto concreto que ha surgido y queda sin resolver; no repitas la pregunta del debate). Cada elemento es una única frase corta y completa. Si no hay acuerdos, deja esa lista vacía.",
       entrada: `Pregunta del debate: ${pregunta}\n\nIntervenciones:\n\n${transcribir(turnos)}`,
       senal,
     },
@@ -136,17 +146,21 @@ export async function celebrarDebate(
   for (const hablante of ORDEN) {
     const perfil = config.perfiles[hablante]
     const orden = turnos.length + 1
-    const texto = await registrar(
+    const { texto, gesto } = await registrar(
       id,
       orden,
       hablante,
       `perfil=${perfil}`,
-      () =>
-        pedirA[hablante]({
-          instrucciones: instruccionesDe(hablante, config),
+      async () => {
+        const respuesta = await pedirA[hablante]({
+          instrucciones: instruccionesDe(hablante, config, turnos),
           entrada: entradaDe(config.pregunta, turnos),
           senal,
         })
+        const intervencion = separarGesto(respuesta, perfil)
+        if (!intervencion.texto) throw respuestaInvalida(hablante)
+        return intervencion
+      }
     )
     turnos.push({
       orden,
@@ -155,6 +169,7 @@ export async function celebrarDebate(
       perfil,
       modelo: modeloDe(hablante),
       texto,
+      gesto,
     })
   }
 

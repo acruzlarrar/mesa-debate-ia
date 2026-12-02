@@ -42,10 +42,19 @@ export function comprobarClaves() {
   }
 }
 
+const SIN_OLLAMA =
+  "No se puede conectar con Ollama. Comprueba que está en marcha y, si se usa un túnel, que sigue abierto."
+
+// Lo que devuelven el túnel o Cloudflare cuando no llegan a Ollama
+const TUNEL_CAIDO = [502, 503, 530]
+
 function mensajeHttp(proveedor: Proveedor, estado: number) {
   const nombre = NOMBRES[proveedor]
   if (proveedor === "ollama" && estado === 404) {
     return `Ollama no tiene descargado el modelo ${entorno.modelo("ollama")}.`
+  }
+  if (proveedor === "ollama" && TUNEL_CAIDO.includes(estado)) {
+    return SIN_OLLAMA
   }
   if (estado === 401 || estado === 403) {
     return `${nombre} ha rechazado las credenciales del servidor.`
@@ -80,7 +89,13 @@ async function postJson(
     })
     if (!res.ok) {
       throw new ErrorDebate(
-        "error_proveedor",
+        proveedor !== "ollama"
+          ? "error_proveedor"
+          : TUNEL_CAIDO.includes(res.status)
+            ? "no_disponible"
+            : res.status === 524 // Cloudflare corta a los 100 s
+              ? "tiempo_agotado"
+              : "error_proveedor",
         proveedor,
         mensajeHttp(proveedor, res.status)
       )
@@ -100,7 +115,7 @@ async function postJson(
       "no_disponible",
       proveedor,
       proveedor === "ollama"
-        ? "No se puede conectar con Ollama. Comprueba que está en marcha en el servidor."
+        ? SIN_OLLAMA
         : `No se puede conectar con ${NOMBRES[proveedor]}.`
     )
   }
@@ -195,7 +210,8 @@ export async function pedirAOllama(
       raw: true,
       prompt: `<｜begin▁of▁sentence｜>${sinMarcas(instrucciones)}<｜User｜>${sinMarcas(entrada)}<｜Assistant｜><think>\n\n</think>\n\n`,
     },
-    { senal }
+    // Solo hace falta si Ollama está detrás del túnel (scripts/tunel.mjs)
+    { clave: process.env.OLLAMA_TOKEN, senal }
   )) as { response?: unknown } | null
   return exigirTexto("ollama", datos?.response)
 }

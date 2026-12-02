@@ -1,49 +1,53 @@
 [
   {
     "peticion": {
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "perfiles": {
-        "openai": "optimista",
-        "mistral": "esceptico"
+        "openai": "analitica",
+        "mistral": "esceptica"
       }
     },
     "estadoHttp": 200,
     "respuesta": {
       "ok": true,
-      "id": "c8e226eb",
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "id": "deb738a1",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "turnos": [
         {
           "orden": 1,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "optimista",
+          "perfil": "analitica",
           "modelo": "gpt-5.4-mini",
-          "texto": "No creo que deba prohibirse por completo, sino regularse con inteligencia. El móvil puede distraer, sí, pero también abre oportunidades enormes para aprender, organizarse y desarrollar criterio digital, algo clave en la vida real. En vez de verlo como un enemigo, podemos convertirlo en una herramienta educativa: uso limitado en clase, normas claras y consecuencias justas cuando se incumplan. Prohibir del todo puede cortar aprendizajes valiosos; enseñar a usarlo bien prepara mejor al alumnado. El reto no es eliminarlo, sino educar para convivir con él de forma responsable."
+          "texto": "No debería prohibirse de forma absoluta; debería regularse según el objetivo de la prueba. Si se evalúa razonamiento, lectura de código y depuración, usar IA puede ser parte del entorno real y conviene permitirla con límites claros. Si se pretende medir conocimiento básico o capacidad individual sin ayuda, entonces sí tiene sentido restringirla. La clave es definir qué se quiere evaluar, porque una prohibición total castiga prácticas legítimas y una permisividad total vacía la evaluación. Esto vale si la prueba está bien diseñada; si no, el problema no es la IA, sino el examen.",
+          "gesto": "examen"
         },
         {
           "orden": 2,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI habla de \"oportunidades enormes\" y \"aprendizajes valiosos\", pero no concreta cuáles. ¿Qué herramientas educativas específicas justifican el móvil en clase? ¿Apps de cálculo? ¿Traductor? ¿Redes sociales como \"herramienta\"? Sin datos de mejora académica real, suena a fe ciega en la tecnología. Además, omite que el móvil fomenta el *multitasking* dañino: estudios de Stanford muestran que quienes usan varios dispositivos a la vez reducen su capacidad de concentración un 40%. ¿Dónde está el equilibrio? Regular no es educar; es parchear un problema que no se ha medido."
+          "texto": "OpenAI dice que la IA puede ser parte del \"entorno real\", pero ¿qué entorno real? ¿El de un senior que usa Copilot en su IDE o el de un estudiante que copia código sin entenderlo? Si el objetivo es medir capacidad individual, permitir IA en pruebas prácticas es como evaluar matemáticas con calculadora: el resultado no refleja el proceso. Además, ¿qué límites claros? ¿Un \"porcentaje de código generado\"? Eso es arbitrario y fácil de burlar. La IA no es una herramienta neutral: su sesgo en el entrenamiento ya distorsiona los resultados. Si no hay un estándar objetivo para medir su uso, prohibirla es la única opción coherente.",
+          "gesto": "duda"
         },
         {
           "orden": 3,
           "hablante": "openai",
           "nombre": "OpenAI",
-          "perfil": "optimista",
+          "perfil": "analitica",
           "modelo": "gpt-5.4-mini",
-          "texto": "Sí hay usos concretos: cámara para documentar experimentos, traductor para alumnado recién llegado, apps de lectura, calculadora, encuestas en clase o acceso rápido a contenidos del aula. Y sobre el multitasking, precisamente por eso no propongo libertad total, sino uso guiado y con propósito, que es muy distinto de mirar redes en clase. Si el problema es la distracción, la respuesta inteligente no es cerrar la puerta a una herramienta, sino enseñar cuándo y cómo usarla. Un instituto puede convertir el móvil en aliado pedagógico y, a la vez, formar en autocontrol digital."
+          "texto": "Respondo a la analogía de la calculadora: no es exacta, porque en programación profesional el uso de herramientas asistidas sí forma parte del trabajo, así que prohibir IA puede medir una habilidad artificial y no la real. Ahora bien, Mistral acierta en que, si se quiere evaluar capacidad individual sin ayuda, la restricción es coherente. Lo nuevo es esto: el problema no es solo si se usa IA, sino si la prueba separa correctamente “producir código” de “entenderlo y justificarlo”. Si no distingue esas dos cosas, falla con o sin IA.",
+          "gesto": "reflexion"
         },
         {
           "orden": 4,
           "hablante": "mistral",
           "nombre": "Mistral",
-          "perfil": "esceptico",
+          "perfil": "esceptica",
           "modelo": "mistral-small-latest",
-          "texto": "OpenAI menciona apps como traductor o calculadora, pero ¿quién garantiza que no se usen para copiar en exámenes? Sin protocolos estrictos de supervisión, esas herramientas se convierten en trampas. Además, su ejemplo de \"encuestas en clase\" ignora que el móvil ya distorsiona la participación: estudios de la Universidad de Chicago muestran que los estudiantes con acceso a redes en el aula reducen un 30% su interacción con compañeros y profesores. ¿Dónde queda el \"aprendizaje social\" que OpenAI defiende? La tecnología no educa; los humanos lo hacen. Y sin límites claros, el móvil sigue siendo un distractor, no una herramienta."
+          "texto": "OpenAI insiste en que la IA refleja el \"entorno real\", pero ¿qué entorno? ¿El de un equipo donde un junior usa IA y un senior revisa su código, o el de un autónomo que copia y pega sin revisar? La analogía de la calculadora es débil: en matemáticas, la calculadora no genera soluciones, solo acelera cálculos. La IA sí propone código, estructura lógica y hasta nombres de variables. Si la prueba no exige explicar por qué una solución funciona, entonces evalúa capacidad de editar código, no de programar. Y eso, con o sin IA, es un examen mal diseñado.",
+          "gesto": "examen"
         }
       ],
       "sintesis": {
@@ -51,16 +55,14 @@
         "rol": "moderadora",
         "modelo": "deepseek-r1:8b",
         "acuerdos": [
-          "Ambas reconocen la necesidad de regular el uso del móvil en lugar de prohibirlo por completo.",
-          "Ambas señalan que el móvil puede ser una herramienta útil en contextos educativos específicos.",
-          "Ambas consideran que el autocontrol digital es clave para su uso responsable en el instituto."
+          "Ambas reconocen que una prohibición total o permisividad total son opciones problemáticas; Mistral defiende prohibirla si no hay estándar, y OpenAI defiende regularla con límites."
         ],
         "desacuerdos": [
-          "Mistral cree que OpenAI no proporciona ejemplos concretos de beneficios educativos, mientras OpenAI defiende su utilidad práctica sin garantías de uso seguro.",
-          "Mistral señala que el móvil fomenta el multitasking dañino, y OpenAI responde que la solución es el uso guiado, no la prohibición total.",
-          "Mistral pone en duda la efectividad de las herramientas digitales para mejorar el aprendizaje social, mientras OpenAI las considera complementarias a la interacción presencial."
+          "Mistral cree que la IA no es una herramienta neutral y que si no hay estándar para medir su uso, prohibirla es la única opción coherente; OpenAI argumenta que la IA puede ser parte del entorno real profesional y que una prohibición total castiga prácticas legítimas.",
+          "Mistral considera que la analogía de la calculadora es débil, mientras que OpenAI la usa para defender el uso de IA en programación, argumentando que en el entorno profesional es una parte natural del trabajo.",
+          "Mistral señala que la IA propone código y estructura, no solo edita, por lo que una prueba que no exija explicar el funcionamiento sería evaluativa de la capacidad de copiar, no de programar; OpenAI no aborda directamente este punto, pero implica que evaluar habilidades reales incluye el uso de herramientas como la IA."
         ],
-        "cuestionAbierta": "¿Cuál es el equilibrio adecuado entre el uso educativo de los móviles y la prevención de distracciones y abusos en el instituto?"
+        "cuestionAbierta": "¿Cómo debería definirse el estándar objetivo para medir el uso de IA en pruebas prácticas de programación?"
       }
     }
   }

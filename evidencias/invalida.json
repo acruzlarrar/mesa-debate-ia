@@ -3,14 +3,14 @@
     "peticion": {
       "pregunta": "",
       "perfiles": {
-        "openai": "optimista",
-        "mistral": "esceptico"
+        "openai": "analitica",
+        "mistral": "esceptica"
       }
     },
     "estadoHttp": 400,
     "respuesta": {
       "ok": false,
-      "id": "4d0d32ab",
+      "id": "4b14e872",
       "error": {
         "codigo": "entrada_invalida",
         "proveedor": null,
@@ -21,20 +21,20 @@
   },
   {
     "peticion": {
-      "pregunta": "¿Debería prohibirse el uso del móvil en los institutos?",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "perfiles": {
         "openai": "pirata",
-        "mistral": "esceptico"
+        "mistral": "esceptica"
       }
     },
     "estadoHttp": 400,
     "respuesta": {
       "ok": false,
-      "id": "d7e43676",
+      "id": "ca6017b7",
       "error": {
         "codigo": "entrada_invalida",
         "proveedor": null,
-        "mensaje": "Perfil desconocido para OpenAI. Valores permitidos: optimista, esceptico, pragmatico, filosofo."
+        "mensaje": "Perfil desconocido para OpenAI. Valores permitidos: analitica, esceptica, pragmatica, creativa, empatica, estratega, pedagogica, conciliadora."
       },
       "turnos": []
     }

@@ -3,6 +3,9 @@ import { celebrarDebate } from "@/lib/server/debate"
 import { ErrorDebate } from "@/lib/server/errores"
 import { validarConfiguracion } from "@/lib/server/validar"
 
+// Segundos que Vercel deja trabajar a la función
+export const maxDuration = 300
+
 export async function POST(request: Request) {
   const id = crypto.randomUUID().slice(0, 8)
   const turnos: Turno[] = []
