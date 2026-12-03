@@ -74,6 +74,8 @@ El fondo es una hoja de cuaderno en la que se van escribiendo frases entre los r
 
 El papel claro es siempre el color de partida. El botón de la luna, arriba a la derecha, activa el modo nocturno, y el navegador recuerda la elección. No depende del modo oscuro del sistema.
 
+El cursor es un lápiz: lila en general, rosa y con chispas sobre lo que se puede pulsar, y gris con un aspa sobre lo desactivado. En el campo de la pregunta se queda el de texto.
+
 Cada zona usa un papel distinto: la configuración son dos notas adhesivas, rosa para OpenAI y azul para Mistral; las intervenciones van en un hueco de papel cuadriculado, en una nota del color de quien habla; y la síntesis es la única hoja rayada con marco, pegada con cinta lila.
 
 Se puede usar entera con el teclado. Los botones desactivados usan `aria-disabled` en vez de `disabled` para no perder el foco al llegar al último turno. Con «reducir movimiento» activado en el sistema, las animaciones en bucle se paran y el fondo aparece ya dibujado.

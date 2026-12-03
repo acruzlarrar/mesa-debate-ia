@@ -198,3 +198,16 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 **Limitaciones:** algún acuerdo sigue siendo impreciso y DeepSeek repite bastante `ponder`.
 
 **Comprobado:** 96 pruebas automáticas, las evidencias con los modelos reales y un debate completo con el teclado en Chrome.
+
+## 14. Cursor de lápiz
+
+**Pedido:** un cursor que pegue con la página.
+
+**Hecho:** un lápiz dibujado en SVG con los colores de la paleta, en `app/globals.css`. Es lila en general, rosa con chispas sobre lo que se puede pulsar y gris con un aspa sobre lo desactivado. El borde claro hace que se vea en todos los papeles y de noche.
+
+**Decisiones:**
+- Solo CSS, sin JavaScript: no va con retraso y, si el navegador no admite el dibujo, sale el cursor normal.
+- El campo de la pregunta conserva el cursor de texto, que ayuda a colocarse entre las letras.
+- Con los colores de contraste del sistema se usa el cursor del sistema.
+
+**Comprobado:** en Chrome, qué cursor tiene cada zona de la página, y los tres dibujos sobre cada color de papel.

@@ -78,6 +78,34 @@
   --cuadricula: rgb(162 210 255 / 0.1);
 }
 
+/* Cursores: un lápiz como los del fondo, con la punta en el punto exacto de
+   clic. El borde claro hace que se vea en todos los papeles y de noche. En el
+   campo de la pregunta se queda el de texto. */
+:root {
+  --lapiz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='translate(3 3)rotate(-45)'%3E%3Cpath d='M0 0L4 9V31Q4 33 2 33H-2Q-4 33-4 31V9Z' fill='%23fffdf9' stroke='%23fffdf9' stroke-width='4.5'/%3E%3Cpath d='M0 0L4 9V31Q4 33 2 33H-2Q-4 33-4 31V9Z' fill='%23cdb4db'/%3E%3Cpath d='M0 0L4 9Q2 7.5 0 9T-4 9Z' fill='%23fffdf9'/%3E%3Cpath d='M-4 27H4V31Q4 33 2 33H-2Q-4 33-4 31Z' fill='%23ffafcc'/%3E%3Cpath d='M1.5 11V24' stroke='%23fffdf9' stroke-width='1.5' fill='none'/%3E%3Cpath d='M0 0L4 9V31Q4 33 2 33H-2Q-4 33-4 31V9ZM-4 9Q-2 7.5 0 9T4 9M-4 27H4' fill='none' stroke='%234a2f7d' stroke-width='1.7'/%3E%3Cpath d='M0 0L1.7 4H-1.7Z' fill='%234a2f7d' stroke='%234a2f7d'/%3E%3C/g%3E%3C/svg%3E") 3 3, auto;
+  --lapiz-pulsar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='translate(3 3)rotate(-45)'%3E%3Cpath d='M0 0L4 9V31Q4 33 2 33H-2Q-4 33-4 31V9Z' fill='%23fffdf9' stroke='%23fffdf9' stroke-width='4.5'/%3E%3Cpath d='M0 0L4 9V31Q4 33 2 33H-2Q-4 33-4 31V9Z' fill='%23ffafcc'/%3E%3Cpath d='M0 0L4 9Q2 7.5 0 9T-4 9Z' fill='%23fffdf9'/%3E%3Cpath d='M-4 27H4V31Q4 33 2 33H-2Q-4 33-4 31Z' fill='%23a2d2ff'/%3E%3Cpath d='M1.5 11V24' stroke='%23fffdf9' stroke-width='1.5' fill='none'/%3E%3Cpath d='M0 0L4 9V31Q4 33 2 33H-2Q-4 33-4 31V9ZM-4 9Q-2 7.5 0 9T4 9M-4 27H4' fill='none' stroke='%234a2f7d' stroke-width='1.7'/%3E%3Cpath d='M0 0L1.7 4H-1.7Z' fill='%234a2f7d' stroke='%234a2f7d'/%3E%3C/g%3E%3Cpath d='M15 3L18.5 1.5M16.5 8H20.5M3 15L1.5 18.5M8 16.5V20.5' fill='none' stroke='%23fffdf9' stroke-width='4'/%3E%3Cpath d='M15 3L18.5 1.5M16.5 8H20.5M3 15L1.5 18.5M8 16.5V20.5' fill='none' stroke='%234a2f7d' stroke-width='1.8'/%3E%3C/svg%3E") 3 3, pointer;
+  --lapiz-no: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='translate(3 3)rotate(-45)'%3E%3Cpath d='M0 0L4 9V31Q4 33 2 33H-2Q-4 33-4 31V9Z' fill='%23fffdf9' stroke='%23fffdf9' stroke-width='4.5'/%3E%3Cpath d='M0 0L4 9V31Q4 33 2 33H-2Q-4 33-4 31V9Z' fill='%23e4dfe8'/%3E%3Cpath d='M0 0L4 9Q2 7.5 0 9T-4 9Z' fill='%23fffdf9'/%3E%3Cpath d='M-4 27H4V31Q4 33 2 33H-2Q-4 33-4 31Z' fill='%23d3ccd9'/%3E%3Cpath d='M1.5 11V24' stroke='%23fffdf9' stroke-width='1.5' fill='none'/%3E%3Cpath d='M0 0L4 9V31Q4 33 2 33H-2Q-4 33-4 31V9ZM-4 9Q-2 7.5 0 9T4 9M-4 27H4' fill='none' stroke='%2377658c' stroke-width='1.7'/%3E%3Cpath d='M0 0L1.7 4H-1.7Z' fill='%2377658c' stroke='%2377658c'/%3E%3C/g%3E%3Cpath d='M4 22L10 28M10 22L4 28' fill='none' stroke='%23fffdf9' stroke-width='5'/%3E%3Cpath d='M4 22L10 28M10 22L4 28' fill='none' stroke='%2377658c' stroke-width='2.2'/%3E%3C/svg%3E") 3 3, not-allowed;
+}
+
+/* Con los colores de contraste del sistema, también su cursor */
+@media (forced-colors: active) {
+  :root {
+    --lapiz: auto;
+    --lapiz-pulsar: pointer;
+    --lapiz-no: not-allowed;
+  }
+}
+
+html {
+  cursor: var(--lapiz);
+}
+
+boop-face,
+.perfiles label,
+.tarjeta .principal {
+  cursor: var(--lapiz-pulsar);
+}
+
 * {
   box-sizing: border-box;
   min-width: 0;
@@ -292,7 +320,7 @@ header p {
   box-shadow: var(--relieve-bajo);
   font: italic 700 1.05rem var(--plop-font-letter);
   letter-spacing: 0.03em;
-  cursor: pointer;
+  cursor: var(--lapiz-pulsar);
   transition: box-shadow 0.15s, background-color 0.15s;
 }
 
@@ -352,7 +380,7 @@ header p {
   background: none;
   color: var(--plop-on-soft);
   box-shadow: none;
-  cursor: not-allowed;
+  cursor: var(--lapiz-no);
 }
 
 .salida,
@@ -378,9 +406,9 @@ header p {
   outline: none;
 }
 
-.principal[aria-busy="true"] {
+.tarjeta .principal[aria-busy="true"] {
   opacity: 0.6;
-  cursor: not-allowed;
+  cursor: var(--lapiz-no);
 }
 
 /* Robots */
