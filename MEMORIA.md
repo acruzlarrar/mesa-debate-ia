@@ -165,3 +165,18 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 - En anchos intermedios, como 1024 px, los bocetos quedaban detrás del título y de la tarjeta. Ahora tienen hueco encima y debajo, como en el móvil.
 
 **Comprobado:** 92 pruebas automáticas y, en Chrome con el sistema en oscuro, la primera visita, el cambio y la recarga, además de 1440, 1024, 375 y 320 px sin desplazamiento lateral.
+
+## 12. Repaso general
+
+**Pedido:** repasar todo el programa, lo que piden las entregas y los avisos de Vercel.
+
+**Hecho:**
+- **Datos inventados:** Mistral citaba estudios «hipotéticos» con porcentajes, porque las instrucciones permitían ejemplos hipotéticos. Ahora se piden situaciones cotidianas sin resultados numéricos.
+- **Síntesis:** DeepSeek llegó a poner como desacuerdo una pregunta copiada del debate. Ahora cada desacuerdo tiene que decir qué defiende cada uno.
+- **Túnel:** `npm run tunel` se cerraba si la primera carga del modelo tardaba demasiado. Ahora lo intenta hasta tres veces.
+
+**Avisos de Vercel, que no afectan a la web:**
+- `Unknown env config "cache-dir"`: no sale de este proyecto, que no tiene esa opción en ningún archivo.
+- `eslint@9.39.5` sin soporte: solo se usa en desarrollo. No se pasa a la 10 porque los complementos de React, importaciones y accesibilidad que trae `eslint-config-next` aún no la admiten.
+
+**Comprobado:** 92 pruebas automáticas, un debate real en Vercel antes de estos cambios y cinco en local después, sin datos inventados. Ninguna clave está en el historial de Git ni en el código del navegador. Después se han repetido las evidencias de entrega con los modelos reales; las capturas son anteriores al botón del modo nocturno.

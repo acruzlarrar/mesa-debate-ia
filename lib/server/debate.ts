@@ -63,7 +63,7 @@ function instruccionesDe(
     INSTRUCCIONES[config.perfiles[hablante]],
     `Participas como ${NOMBRES[hablante]} en un debate con ${NOMBRES[rival]}.`,
     "Mantén tu personalidad en todo momento. Responde en español, en un máximo de 100 palabras, en texto corrido, sin listas, sin Markdown y sin escribir tu nombre al principio.",
-    "No inventes estudios, cifras ni citas: si necesitas un dato que no tienes, dilo o usa un ejemplo hipotético.",
+    "No inventes estudios, experimentos, porcentajes ni citas, tampoco presentándolos como hipotéticos. Si te falta un dato, dilo. Los ejemplos tienen que ser situaciones cotidianas, sin resultados numéricos.",
     "Contesta con un JSON con los campos texto (tu intervención) y expresion.",
     instruccionExpresion(
       turnos.filter((t) => t.modelo === hablante).map((t) => t.expresion)
@@ -135,7 +135,7 @@ function leerSintesis(texto: string): Sintesis {
 
 const INSTRUCCIONES_MODERADORA = [
   "Eres la moderadora neutral de un debate entre OpenAI y Mistral. Resume solo lo que aparece en las intervenciones, sin añadir argumentos tuyos ni tomar partido.",
-  "Responde en español con un JSON que tenga: acuerdos (de 0 a 3 ideas que afirman los dos; si solo la defiende uno, no es un acuerdo), desacuerdos (de 1 a 3 puntos en los que chocan, indicando qué defiende cada uno), cuestionAbierta (una sola pregunta breve sobre un punto concreto que ha surgido y queda sin resolver; no repitas la pregunta del debate) y expresion. Cada elemento es una única frase corta y completa. Si no hay acuerdos, deja esa lista vacía.",
+  "Responde en español con un JSON que tenga: acuerdos (de 0 a 3 ideas que afirman los dos; si solo la defiende uno, no es un acuerdo), desacuerdos (de 1 a 3 puntos en los que chocan; cada uno es una afirmación con la forma «OpenAI defiende que…, mientras que Mistral defiende que…», nunca una pregunta ni una frase copiada del debate), cuestionAbierta (una sola pregunta breve sobre un punto concreto que ha surgido y queda sin resolver; no repitas la pregunta del debate) y expresion. Cada elemento es una única frase corta y completa. Si no hay acuerdos, deja esa lista vacía.",
   instruccionExpresion(),
 ].join("\n")
 

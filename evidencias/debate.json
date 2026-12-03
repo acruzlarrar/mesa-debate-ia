@@ -10,7 +10,7 @@
     "estadoHttp": 200,
     "respuesta": {
       "ok": true,
-      "id": "7ddfbb5f",
+      "id": "66379f03",
       "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "turnos": [
         {
@@ -19,7 +19,7 @@
           "nombre": "OpenAI",
           "personalidad": "analitica",
           "version": "gpt-5.4-mini",
-          "texto": "Mi postura es que no debería prohibirse de forma absoluta. Depende del objetivo de la prueba: si se evalúa comprensión básica, depuración o algoritmia, sí conviene limitarla; si se evalúa trabajo profesional, podría permitirse con reglas claras. El hecho clave es que la IA cambia el tipo de habilidad que se mide. Esto vale si el examen define bien qué parte es autoría humana y qué parte es uso de herramientas. Prohibir sin matices puede medir obediencia más que competencia real.",
+          "texto": "Mi postura es que no debería prohibirse de forma absoluta. Distingo el contexto: en una prueba de destreza individual, la IA puede falsear lo que se evalúa; en una prueba orientada a trabajo real, usar herramientas asistidas puede ser razonable. Esto vale si el objetivo está claro y si se exige transparencia sobre cuándo se usa IA. También creo que pedir una prohibición total sería difícil de aplicar y, en la práctica, empujaría a usos ocultos. Prefiero normas precisas que separen demostrar conocimiento de demostrar capacidad de usar herramientas.",
           "expresion": "think"
         },
         {
@@ -28,7 +28,7 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿Y qué pasa cuando un candidato usa IA para generar código que ni siquiera entiende? Si la prueba exige demostrar que sabes depurar un error, ¿cómo validas que no fue la IA quien lo corrigió? Un ejemplo: un alumno entrega una función con un bug obvio y la IA lo soluciona en segundos. ¿Mide eso su habilidad o solo su capacidad para pegar código? La IA no explica el porqué, y eso es lo que debería evaluarse.",
+          "texto": "¿Normas precisas? ¿Y cómo defines 'trabajo real' en una prueba universitaria? Ayer vi a un alumno usar IA para generar código que ni siquiera entendía, pero lo presentó como suyo en un proyecto de fin de curso. ¿Eso es 'capacidad de usar herramientas' o fraude disfrazado? Si el objetivo es evaluar destreza individual, la IA distorsiona el resultado igual, aunque sea en un contexto laboral. La transparencia no resuelve el problema de fondo: ¿cómo saber si el código es suyo o un remix de Copilot?",
           "expresion": "wary"
         },
         {
@@ -37,8 +37,8 @@
           "nombre": "OpenAI",
           "personalidad": "analitica",
           "version": "gpt-5.4-mini",
-          "texto": "Concedo el punto central: si la prueba pretende medir depuración individual, dejar usar IA sin control distorsiona el resultado. Pero eso no obliga a prohibirla en todas las pruebas. Lo nuevo es que se puede validar comprensión con defensas breves: pedir al candidato que explique el error, justifique el cambio o adapte la solución en vivo. Si no puede, el problema no es la IA, sino que no domina el contenido. Esto vale si la evaluación está diseñada para separar producto de proceso.",
-          "expresion": "affirm"
+          "texto": "El caso del alumno muestra fraude, no un uso legítimo; ahí coincido. Pero de eso no se sigue una prohibición total. La cuestión es qué se evalúa: si pides programar sin ayuda, la IA debe excluirse; si pides diseñar, depurar o justificar decisiones, puede permitirse con reglas claras. Esto vale si la prueba incluye defensa oral, trazabilidad o tareas donde se note quién entiende el código. Lo nuevo es esto: prohibir todo también impide evaluar una competencia real que hoy existe, la de trabajar con herramientas asistidas sin perder criterio.",
+          "expresion": "inspect"
         },
         {
           "orden": 4,
@@ -46,8 +46,8 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿Y si el candidato memoriza las explicaciones de la IA sin entenderlas? Podría repetir 'el error está en el bucle porque no se actualiza la variable X' sin saber por qué. Si la prueba es presencial y en tiempo real, ¿cómo distingues entre quien lo sabe y quien repite como loro? Un examen con preguntas abiertas aleatorias podría colarse, pero ¿no es eso también un truco para evitar la IA?",
-          "expresion": "wary"
+          "texto": "¿Competencia real? Un alumno que copia código de IA sin entenderlo pasa las pruebas con herramientas, pero luego no sabe depurar un error trivial en producción. Eso no es competencia, es suerte con un asistente. Y defender oralmente código que no has escrito tú... ¿o es que la IA también hará el examen oral por ellos?",
+          "expresion": "refuse"
         }
       ],
       "sintesis": {
@@ -56,11 +56,10 @@
         "version": "deepseek-r1:8b",
         "acuerdos": [],
         "desacuerdos": [
-          "Prohibir el uso de IA en todas las pruebas prácticas de programación, porque la IA puede ser útil en ciertos contextos con reglas claras.",
-          "Si la prueba exige demostrar habilidades de depuración individual, el uso de IA sin control distorsiona el resultado.",
-          "La IA no explica el porqué de las soluciones, lo que hace difícil evaluar la comprensión real del candidato."
+          "OpenAI defiende que no debería prohibirse de forma absoluta el uso de IA en las pruebas prácticas de programación, mientras que Mistral defiende que sí debería prohibirse si el objetivo es evaluar destreza individual, ya que el uso de IA puede distorsionar el resultado.",
+          "OpenAI defiende que la IA puede ser razonable en pruebas orientadas a trabajo real, con reglas claras y transparencia, mientras que Mistral defiende que la transparencia no resuelve el problema de fondo y que el uso oculto de IA puede ser más común que el legítimo."
         ],
-        "cuestionAbierta": "¿Cómo se puede diseñar una prueba que distinga entre el conocimiento auténtico y la repetición de respuestas generadas por IA sin entenderlas?",
+        "cuestionAbierta": "¿Cómo se puede evaluar la competencia real de trabajar con herramientas asistidas sin perder el criterio de evaluación?",
         "expresion": "wary"
       }
     }

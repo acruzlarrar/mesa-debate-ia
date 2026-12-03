@@ -10,7 +10,7 @@
     "estadoHttp": 503,
     "respuesta": {
       "ok": false,
-      "id": "d0843b9a",
+      "id": "0a65293a",
       "error": {
         "codigo": "no_disponible",
         "proveedor": "ollama",
@@ -23,7 +23,7 @@
           "nombre": "OpenAI",
           "personalidad": "analitica",
           "version": "gpt-5.4-mini",
-          "texto": "Mi postura es que no debería prohibirse de forma absoluta. Sí debe regularse según el objetivo de la prueba: si se evalúa razonamiento y dominio básico, la IA puede limitarse o prohibirse; si se evalúa trabajo profesional, conviene permitirla con reglas claras y declaración de uso. Esto vale si la prueba distingue entre aprender, resolver y producir. Prohibirla siempre puede medir peor las capacidades reales; permitirla sin control, en cambio, falsea el mérito. La clave es qué competencia se quiere medir.",
+          "texto": "Mi postura es que no debería prohibirse de forma absoluta. Eso vale si la prueba quiere medir capacidad real de resolver problemas, porque en el trabajo la IA ya existe y saber usarla también es una habilidad. Pero también hace falta separar un ejercicio de aprendizaje de uno de certificación: si el objetivo es evaluar autoría, criterio y fundamentos sin ayudas, entonces la IA debe limitarse o quedar explícitamente prohibida. La clave es definir qué se mide y decirlo con claridad, como cuando en un examen oral te dejan consultar apuntes o no.",
           "expresion": "think"
         },
         {
@@ -32,7 +32,7 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿Y qué pasa con el candidato que usa IA para resolver un problema básico y luego modifica el código a mano para demostrar comprensión? Si la prueba evalúa 'trabajo profesional', ¿no es eso exactamente lo que hará en su trabajo? Prohibir la IA en esos casos solo mide si el candidato sabe ocultar su uso, no su habilidad real.",
+          "texto": "¿De verdad crees que 'saber usar IA' es una habilidad evaluable en una prueba práctica de programación? ¿Acaso en un examen de conducir te evalúan por saber aparcar un coche con piloto automático? Si el objetivo es medir capacidad de resolver problemas, entonces la IA es una muleta que oculta la ignorancia, no una herramienta. Y sobre separar ejercicios de aprendizaje de certificación... ¿Quién decide cuándo un ejercicio es de aprendizaje y cuándo no? Eso huele a excusa para justificar lo que ya se hace: dejar que los alumnos usen IA en clase y luego prohibirla en exámenes.",
           "expresion": "wary"
         },
         {
@@ -41,8 +41,8 @@
           "nombre": "OpenAI",
           "personalidad": "analitica",
           "version": "gpt-5.4-mini",
-          "texto": "Tu objeción es válida si la prueba pretende simular un flujo de trabajo real; en ese caso, usar IA y luego explicar las modificaciones sí puede ser una evidencia útil. Pero no prueba lo mismo que una prueba sin IA: ahí quiero medir si la persona puede razonar sola ante un fallo, una restricción o una API desconocida. Lo nuevo es esto: no es una disputa sobre “usar o no usar”, sino sobre la validez de la evidencia. La misma conducta puede ser competente en un contexto e irrelevante en otro.",
-          "expresion": "affirm"
+          "texto": "Respondo a tu comparación con el coche: no es exacta, porque en programación la herramienta cambia el propio modo de trabajar, como una calculadora en tareas rutinarias, no solo la ejecución final. Eso vale si la prueba evalúa competencia profesional y no solo memoria o escritura manual. Sobre quién decide, sí, hay margen de criterio institucional; precisamente por eso hace falta declararlo antes. Lo nuevo es que una prohibición total empuja a evaluar una destreza ya desalineada con el entorno real, mientras que una regla clara puede exigir trazabilidad, explicación y revisión del código asistido.",
+          "expresion": "think"
         },
         {
           "orden": 4,
@@ -50,7 +50,7 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿Y si el candidato que razona solo ante un fallo también usa IA para generar código inicial en su trabajo? La prueba sin IA mide una habilidad que no se aplica en el entorno profesional que dice evaluar. ¿No es eso falsear el mérito al revés? Además, ¿cómo defines 'razonar solo' si el candidato ya internalizó patrones de IA y los aplica sin darse cuenta?",
+          "texto": "¿Competencia profesional? Entonces explícame cómo un alumno que copia y pega código de IA sin entenderlo demuestra competencia. En un taller de fontanería no te evalúan por saber usar una llave inglesa automática, sino por soldar una tubería. Si la IA cambia el modo de trabajar, que lo demuestren con un caso real: ¿alguna empresa contrata programadores solo por su capacidad de editar código generado por IA? Hasta entonces, esto sigue siendo un parche para justificar que los exámenes no evalúan lo que dicen evaluar.",
           "expresion": "wary"
         }
       ]

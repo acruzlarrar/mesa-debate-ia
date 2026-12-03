@@ -115,10 +115,10 @@ Ejemplo real, en `evidencias/personalidades.json`: la misma pregunta («¿Deber�
 
 | OpenAI | Cómo abre el debate |
 | --- | --- |
-| `analitica` | «La pregunta clave es qué se evalúa: si se mide programación básica en un entorno controlado, limitar la IA puede tener sentido […]. Esto vale si la prueba define con precisión qué ayuda externa está permitida» |
-| `creativa` | «No la prohibiría en bloque: me parece más útil cambiar la prueba que perseguir al fantasma. […] Es como dejar usar calculadora en un taller de carpintería» |
+| `analitica` | «Mi postura es que no debería prohibirse de forma absoluta, pero sí limitarse según el objetivo de la prueba. […] Esto vale si la prueba distingue entre competencia básica y uso responsable de herramientas» |
+| `creativa` | «No la prohibiría de forma ciega: la IA en una prueba práctica puede ser como una calculadora en una cocina, útil si quieres ver si sabes cocinar, pero engañosa si solo miras el plato final» |
 
-Las dos rechazan la prohibición total, pero argumentan distinto. La analítica separa qué se mide y declara sus supuestos («esto vale si…»). La creativa propone cambiar la prueba y lo explica con comparaciones. También cambia la expresión con la que abren: `think` la analítica y `bounce` la creativa.
+Las dos rechazan la prohibición total, pero argumentan distinto. La analítica separa qué se mide y declara sus supuestos («esto vale si…»). La creativa lo explica con comparaciones y, en su segundo turno, propone cambiar la prueba. También cambia la expresión con la que abren: `think` la analítica y `bounce` la creativa.
 
 Las instrucciones piden no inventar estudios ni cifras, pero son modelos de lenguaje: cualquier dato que aparezca en un debate hay que comprobarlo.
 
@@ -213,4 +213,5 @@ Limitaciones:
 
 - La moderadora solo funciona mientras el ordenador, Ollama y el túnel estén en marcha. Si no, el servicio responde con un error 503 y conserva las intervenciones.
 - La dirección cambia cada vez que se abre el túnel: hay que actualizar `OLLAMA_URL` en Vercel y volver a desplegar.
+- Al abrir el túnel, la dirección puede tardar unos minutos en funcionar. Con el ordenador recién encendido, cargar el modelo también puede tardar más de 5 minutos.
 - Cloudflare corta las respuestas que tardan más de 100 segundos. Por eso `npm run tunel` deja el modelo cargado.

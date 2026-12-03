@@ -81,7 +81,14 @@ async function cargarModelo() {
 }
 
 console.log(`Cargando ${MODELO}…`)
-if (!(await cargarModelo())) process.exit(1)
+// Recién encendido el ordenador, la primera carga puede pasar de los 5 minutos
+// que espera fetch. Ollama sigue cargando, así que se vuelve a intentar.
+let cargado = false
+for (let intento = 1; intento <= 3 && !cargado; intento++) {
+  if (intento > 1) await new Promise((seguir) => setTimeout(seguir, 5000))
+  cargado = await cargarModelo()
+}
+if (!cargado) process.exit(1)
 setInterval(cargarModelo, 20 * 60_000)
 
 filtro.on("error", (e) => {
