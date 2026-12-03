@@ -1,6 +1,6 @@
 // Ejecuta las pruebas de la entrega contra el servidor en marcha y guarda
 // cada petición con su respuesta en evidencias/.
-// Uso: node scripts/pruebas.mjs <debate|personalidades|invalida|ollama-parado|ollama-recuperado>
+// Uso: node scripts/pruebas.mjs <debate|personalidades|afines|invalida|ollama-parado|ollama-recuperado>
 import { mkdir, writeFile } from "node:fs/promises"
 
 const URL_API = process.env.URL_API ?? "http://localhost:3000/api/debate"
@@ -14,6 +14,10 @@ const PRUEBAS = {
     debate,
     // Solo cambia el perfil de OpenAI
     { peticion: { ...base, perfiles: { ...base.perfiles, openai: "creativa" } }, estado: 200 },
+  ],
+  // Dos personalidades que tienden a entenderse: otro tono y otras expresiones
+  afines: [
+    { peticion: { ...base, perfiles: { openai: "conciliadora", mistral: "pragmatica" } }, estado: 200 },
   ],
   invalida: [
     { peticion: { ...base, pregunta: "" }, estado: 400 },

@@ -1,0 +1,71 @@
+[
+  {
+    "peticion": {
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
+      "perfiles": {
+        "openai": "conciliadora",
+        "mistral": "pragmatica"
+      }
+    },
+    "estadoHttp": 200,
+    "respuesta": {
+      "ok": true,
+      "id": "34467b82",
+      "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
+      "turnos": [
+        {
+          "orden": 1,
+          "modelo": "openai",
+          "nombre": "OpenAI",
+          "personalidad": "conciliadora",
+          "version": "gpt-5.4-mini",
+          "texto": "No creo que deba prohibirse por completo. La IA puede ser útil para buscar errores, entender mejor un enunciado o escribir más rápido, igual que una calculadora ayuda en otros contextos; pero en una prueba práctica también importa demostrar criterio propio. Me parece más justo permitirla solo si se declara y si la evaluación mide además la comprensión, por ejemplo pidiendo explicar las decisiones tomadas o resolver un pequeño cambio en vivo. Así se protege la honestidad sin cerrar una herramienta que ya forma parte del trabajo real.",
+          "expresion": "affirm"
+        },
+        {
+          "orden": 2,
+          "modelo": "mistral",
+          "nombre": "Mistral",
+          "personalidad": "pragmatica",
+          "version": "mistral-small-latest",
+          "texto": "Si permitimos IA declarada pero evaluamos solo la explicación en vivo, el alumno podría copiar el código de la IA y luego inventarse la justificación sobre la marcha. Mejor: que entregue el código con anotaciones automáticas de la IA y luego lo defienda en una entrevista donde le preguntemos por cada línea, incluyendo las que no escribió. Así demostramos que entiende lo que usa, no solo que lo explica.",
+          "expresion": "input"
+        },
+        {
+          "orden": 3,
+          "modelo": "openai",
+          "nombre": "OpenAI",
+          "personalidad": "conciliadora",
+          "version": "gpt-5.4-mini",
+          "texto": "Estoy de acuerdo con Mistral en que no basta con pedir una explicación genérica, porque eso puede maquillar un trabajo que en realidad no se entiende. Lo valioso de su idea es revisar el proceso y no solo el resultado. Aun así, no acepto que la solución sea forzar una entrevista línea por línea en todos los casos, porque puede volver la prueba demasiado rígida y poco realista. Preferiría un punto medio: permitir IA declarada, pedir una breve defensa de decisiones clave y reservar preguntas más profundas solo cuando haya dudas razonables.",
+          "expresion": "bow"
+        },
+        {
+          "orden": 4,
+          "modelo": "mistral",
+          "nombre": "Mistral",
+          "personalidad": "pragmatica",
+          "version": "mistral-small-latest",
+          "texto": "Estoy de acuerdo con OpenAI en que reservar preguntas profundas solo cuando haya dudas razonables evita rigideces innecesarias. Pero no acepto que se permita IA declarada sin más: si el alumno usa IA para generar código, que lo entregue con las anotaciones correspondientes y luego lo defienda en una entrevista técnica donde expliquen cada línea, incluyendo las generadas por la IA. Así no se penaliza el uso de herramientas reales, pero se garantiza que entienden lo que hacen.",
+          "expresion": "success"
+        }
+      ],
+      "sintesis": {
+        "modelo": "deepseek",
+        "rol": "moderadora",
+        "version": "deepseek-r1:8b",
+        "acuerdos": [
+          "La evaluación debe ir más allá del resultado final para asegurar que el alumno entiende lo que ha hecho.",
+          "Es necesario declarar el uso de IA en las pruebas prácticas.",
+          "La defensa del código debe incluir una explicación detallada, pero de manera adaptada a los casos."
+        ],
+        "desacuerdos": [
+          "OpenAI defiende que la evaluación puede ser menos rigida, permitiendo entrevistas técnicas solo cuando haya dudas, mientras que Mistral defiende que cada prueba debería incluir una defensa completa del código.",
+          "OpenAI cree que una defensa breve de decisiones clave es suficiente, pero Mistral insiste en que se debe pedir una explicación de cada línea del código."
+        ],
+        "cuestionAbierta": "¿Cómo se puede garantizar que el uso de IA declarado no se convierta en una excusa para copiar código y justificarlo después?",
+        "expresion": "ponder"
+      }
+    }
+  }
+]

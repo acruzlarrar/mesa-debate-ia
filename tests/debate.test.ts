@@ -121,6 +121,26 @@ describe("debate completo", () => {
   })
 })
 
+describe("acuerdos", () => {
+  it("se piden solo en la última intervención de cada uno", async () => {
+    await enviar(valida)
+    const pide = llamadas.slice(0, 4).map((l) => JSON.stringify(l.cuerpo).includes("Es tu última intervención"))
+    expect(pide).toEqual([false, false, true, true])
+  })
+
+  it.each([
+    ["Estoy de acuerdo con Mistral en que hay que definirlo.", 1],
+    ["No estoy de acuerdo con Mistral.", 0],
+    ["No comparto nada.", 0],
+  ])("%s: la síntesis exige al menos %i", async (texto, minimo) => {
+    intervencion = () => JSON.stringify({ texto, expresion: "think" })
+    await enviar(valida)
+    expect(llamadas[4].cuerpo.format).toMatchObject({
+      properties: { acuerdos: { minItems: minimo } },
+    })
+  })
+})
+
 describe("personalidades", () => {
   it.each(Object.keys(PERFILES))("%s llega solo a quien la tiene", async (perfil) => {
     await enviar({ ...valida, perfiles: { openai: perfil, mistral: "esceptica" } })

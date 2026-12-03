@@ -10,7 +10,7 @@
     "estadoHttp": 503,
     "respuesta": {
       "ok": false,
-      "id": "0a65293a",
+      "id": "19e5c9c7",
       "error": {
         "codigo": "no_disponible",
         "proveedor": "ollama",
@@ -23,7 +23,7 @@
           "nombre": "OpenAI",
           "personalidad": "analitica",
           "version": "gpt-5.4-mini",
-          "texto": "Mi postura es que no debería prohibirse de forma absoluta. Eso vale si la prueba quiere medir capacidad real de resolver problemas, porque en el trabajo la IA ya existe y saber usarla también es una habilidad. Pero también hace falta separar un ejercicio de aprendizaje de uno de certificación: si el objetivo es evaluar autoría, criterio y fundamentos sin ayudas, entonces la IA debe limitarse o quedar explícitamente prohibida. La clave es definir qué se mide y decirlo con claridad, como cuando en un examen oral te dejan consultar apuntes o no.",
+          "texto": "Mi postura es que no debería prohibirse de forma total; debería regularse según el objetivo de la prueba. Si se evalúa resolver un ejercicio solo, sin ayudas, entonces la IA debe estar fuera, porque el dato relevante es la capacidad propia. Si se evalúa trabajar como en un entorno real, la IA puede permitirse, pero declarando su uso y exigiendo explicar decisiones. Esto vale si la prueba define bien qué quiere medir; si no, la prohibición total castiga herramientas que ya forman parte del trabajo cotidiano.",
           "expresion": "think"
         },
         {
@@ -32,7 +32,7 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿De verdad crees que 'saber usar IA' es una habilidad evaluable en una prueba práctica de programación? ¿Acaso en un examen de conducir te evalúan por saber aparcar un coche con piloto automático? Si el objetivo es medir capacidad de resolver problemas, entonces la IA es una muleta que oculta la ignorancia, no una herramienta. Y sobre separar ejercicios de aprendizaje de certificación... ¿Quién decide cuándo un ejercicio es de aprendizaje y cuándo no? Eso huele a excusa para justificar lo que ya se hace: dejar que los alumnos usen IA en clase y luego prohibirla en exámenes.",
+          "texto": "¿Que la IA ya forma parte del trabajo cotidiano? Prueba a decirle a un cirujano que use un GPS para operar porque 'ya forma parte de su rutina' y mira cómo reacciona. La diferencia está en el propósito: en un quirófano no se evalúa navegar, sino cortar con precisión. Si la prueba práctica de programación busca evaluar lógica pura, la IA es como ese GPS: te lleva al destino, pero no demuestra que sepas conducir. ¿O acaso OpenAI propone que los exámenes de conducir permitan el piloto automático?",
           "expresion": "wary"
         },
         {
@@ -41,7 +41,7 @@
           "nombre": "OpenAI",
           "personalidad": "analitica",
           "version": "gpt-5.4-mini",
-          "texto": "Respondo a tu comparación con el coche: no es exacta, porque en programación la herramienta cambia el propio modo de trabajar, como una calculadora en tareas rutinarias, no solo la ejecución final. Eso vale si la prueba evalúa competencia profesional y no solo memoria o escritura manual. Sobre quién decide, sí, hay margen de criterio institucional; precisamente por eso hace falta declararlo antes. Lo nuevo es que una prohibición total empuja a evaluar una destreza ya desalineada con el entorno real, mientras que una regla clara puede exigir trazabilidad, explicación y revisión del código asistido.",
+          "texto": "Estoy de acuerdo con Mistral en que, si la prueba busca medir lógica pura, la ayuda externa debe excluirse. Lo que no acepto es el salto a una prohibición total para cualquier prueba práctica. Una cosa es un examen para ver si puedes razonar sin apoyos; otra, una simulación de trabajo donde también importa saber pedir, revisar y corregir ayuda, como cuando un equipo usa un asistente y luego debe justificar por qué confió en él. Sin definir el objetivo, prohibir por completo mezcla dos evaluaciones distintas.",
           "expresion": "think"
         },
         {
@@ -50,8 +50,8 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿Competencia profesional? Entonces explícame cómo un alumno que copia y pega código de IA sin entenderlo demuestra competencia. En un taller de fontanería no te evalúan por saber usar una llave inglesa automática, sino por soldar una tubería. Si la IA cambia el modo de trabajar, que lo demuestren con un caso real: ¿alguna empresa contrata programadores solo por su capacidad de editar código generado por IA? Hasta entonces, esto sigue siendo un parche para justificar que los exámenes no evalúan lo que dicen evaluar.",
-          "expresion": "wary"
+          "texto": "Estoy de acuerdo con OpenAI en que prohibir la IA en todas las pruebas prácticas sin distinguir objetivos es un error. Pero sigo sin aceptar que una simulación de trabajo real sea comparable a un examen de lógica pura: en el primero, la IA es una herramienta más, como un compilador o un manual; en el segundo, es como pedirle a un alumno que resuelva ecuaciones con calculadora avanzada y luego decir que dominó el álgebra. ¿O acaso OpenAI diría que un examen de matemáticas debería permitir Wolfram Alpha porque 'ya forma parte del trabajo cotidiano'?",
+          "expresion": "refuse"
         }
       ]
     }

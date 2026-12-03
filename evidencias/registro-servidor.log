@@ -5,57 +5,67 @@
 ▲ Next.js 16.4.6
 - Local:         http://localhost:3000
 - Network:       http://localhost:3000
-✓ Ready in 145ms
-✓ Running next.config.ts took 22ms
-[debate 66379f03] 1/5 openai -> modelo=gpt-5.4-mini perfil=analitica
-[debate 66379f03] 1/5 openai <- OK en 2.1 s expresion=think
-[debate 66379f03] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate 66379f03] 2/5 mistral <- OK en 1.6 s expresion=wary
-[debate 66379f03] 3/5 openai -> modelo=gpt-5.4-mini perfil=analitica
-[debate 66379f03] 3/5 openai <- OK en 2.0 s expresion=inspect
-[debate 66379f03] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate 66379f03] 4/5 mistral <- OK en 1.4 s expresion=refuse
-[debate 66379f03] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
-[debate 66379f03] 5/5 ollama <- OK en 17.9 s expresion=wary
-[debate ba4998c7] 1/5 openai -> modelo=gpt-5.4-mini perfil=analitica
-[debate ba4998c7] 1/5 openai <- OK en 2.0 s expresion=think
-[debate ba4998c7] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate ba4998c7] 2/5 mistral <- OK en 1.8 s expresion=wary
-[debate ba4998c7] 3/5 openai -> modelo=gpt-5.4-mini perfil=analitica
-[debate ba4998c7] 3/5 openai <- OK en 2.0 s expresion=inspect
-[debate ba4998c7] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate ba4998c7] 4/5 mistral <- OK en 1.6 s expresion=wary
-[debate ba4998c7] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
-[debate ba4998c7] 5/5 ollama <- OK en 19.1 s expresion=wary
-[debate 89e3451d] 1/5 openai -> modelo=gpt-5.4-mini perfil=creativa
-[debate 89e3451d] 1/5 openai <- OK en 1.4 s expresion=bounce
-[debate 89e3451d] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate 89e3451d] 2/5 mistral <- OK en 1.8 s expresion=wary
-[debate 89e3451d] 3/5 openai -> modelo=gpt-5.4-mini perfil=creativa
-[debate 89e3451d] 3/5 openai <- OK en 1.4 s expresion=think
-[debate 89e3451d] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate 89e3451d] 4/5 mistral <- OK en 1.6 s expresion=wary
-[debate 89e3451d] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
-[debate 89e3451d] 5/5 ollama <- OK en 17.4 s expresion=wary
-[debate 5ac51acc] petición rechazada sin llamar a los modelos: La pregunta no puede estar vacía.
-[debate 6974abeb] petición rechazada sin llamar a los modelos: Perfil desconocido para OpenAI. Valores permitidos: analitica, esceptica, pragmatica, creativa, empatica, estratega, pedagogica, conciliadora.
-[debate 0a65293a] 1/5 openai -> modelo=gpt-5.4-mini perfil=analitica
-[debate 0a65293a] 1/5 openai <- OK en 2.0 s expresion=think
-[debate 0a65293a] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate 0a65293a] 2/5 mistral <- OK en 1.7 s expresion=wary
-[debate 0a65293a] 3/5 openai -> modelo=gpt-5.4-mini perfil=analitica
-[debate 0a65293a] 3/5 openai <- OK en 2.0 s expresion=think
-[debate 0a65293a] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate 0a65293a] 4/5 mistral <- OK en 1.7 s expresion=wary
-[debate 0a65293a] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
-[debate 0a65293a] 5/5 ollama <- FALLO no_disponible en 0.0 s
-[debate 22532658] 1/5 openai -> modelo=gpt-5.4-mini perfil=analitica
-[debate 22532658] 1/5 openai <- OK en 1.8 s expresion=think
-[debate 22532658] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate 22532658] 2/5 mistral <- OK en 1.5 s expresion=wary
-[debate 22532658] 3/5 openai -> modelo=gpt-5.4-mini perfil=analitica
-[debate 22532658] 3/5 openai <- OK en 2.5 s expresion=input
-[debate 22532658] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
-[debate 22532658] 4/5 mistral <- OK en 1.4 s expresion=wary
-[debate 22532658] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
-[debate 22532658] 5/5 ollama <- OK en 30.5 s expresion=wary
+✓ Ready in 138ms
+✓ Running next.config.ts took 21ms
+[debate ad86f7d3] 1/5 openai -> modelo=gpt-5.4-mini perfil=analitica
+[debate ad86f7d3] 1/5 openai <- OK en 1.6 s expresion=think
+[debate ad86f7d3] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate ad86f7d3] 2/5 mistral <- OK en 1.7 s expresion=wary
+[debate ad86f7d3] 3/5 openai -> modelo=gpt-5.4-mini perfil=analitica
+[debate ad86f7d3] 3/5 openai <- OK en 1.9 s expresion=think
+[debate ad86f7d3] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate ad86f7d3] 4/5 mistral <- OK en 1.1 s expresion=wary
+[debate ad86f7d3] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate ad86f7d3] 5/5 ollama <- OK en 22.9 s expresion=ponder
+[debate 7f744fd3] 1/5 openai -> modelo=gpt-5.4-mini perfil=analitica
+[debate 7f744fd3] 1/5 openai <- OK en 1.9 s expresion=think
+[debate 7f744fd3] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate 7f744fd3] 2/5 mistral <- OK en 1.9 s expresion=wary
+[debate 7f744fd3] 3/5 openai -> modelo=gpt-5.4-mini perfil=analitica
+[debate 7f744fd3] 3/5 openai <- OK en 2.4 s expresion=think
+[debate 7f744fd3] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate 7f744fd3] 4/5 mistral <- OK en 1.5 s expresion=refuse
+[debate 7f744fd3] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate 7f744fd3] 5/5 ollama <- OK en 24.5 s expresion=ponder
+[debate c5dba337] 1/5 openai -> modelo=gpt-5.4-mini perfil=creativa
+[debate c5dba337] 1/5 openai <- OK en 1.8 s expresion=think
+[debate c5dba337] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate c5dba337] 2/5 mistral <- OK en 1.4 s expresion=wary
+[debate c5dba337] 3/5 openai -> modelo=gpt-5.4-mini perfil=creativa
+[debate c5dba337] 3/5 openai <- OK en 1.4 s expresion=wink
+[debate c5dba337] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate c5dba337] 4/5 mistral <- OK en 1.7 s expresion=refuse
+[debate c5dba337] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate c5dba337] 5/5 ollama <- OK en 21.2 s expresion=wary
+[debate 34467b82] 1/5 openai -> modelo=gpt-5.4-mini perfil=conciliadora
+[debate 34467b82] 1/5 openai <- OK en 1.5 s expresion=affirm
+[debate 34467b82] 2/5 mistral -> modelo=mistral-small-latest perfil=pragmatica
+[debate 34467b82] 2/5 mistral <- OK en 1.6 s expresion=input
+[debate 34467b82] 3/5 openai -> modelo=gpt-5.4-mini perfil=conciliadora
+[debate 34467b82] 3/5 openai <- OK en 1.6 s expresion=bow
+[debate 34467b82] 4/5 mistral -> modelo=mistral-small-latest perfil=pragmatica
+[debate 34467b82] 4/5 mistral <- OK en 1.5 s expresion=success
+[debate 34467b82] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate 34467b82] 5/5 ollama <- OK en 21.0 s expresion=ponder
+[debate a0a21d9a] petición rechazada sin llamar a los modelos: La pregunta no puede estar vacía.
+[debate 768923a6] petición rechazada sin llamar a los modelos: Perfil desconocido para OpenAI. Valores permitidos: analitica, esceptica, pragmatica, creativa, empatica, estratega, pedagogica, conciliadora.
+[debate 19e5c9c7] 1/5 openai -> modelo=gpt-5.4-mini perfil=analitica
+[debate 19e5c9c7] 1/5 openai <- OK en 1.6 s expresion=think
+[debate 19e5c9c7] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate 19e5c9c7] 2/5 mistral <- OK en 1.6 s expresion=wary
+[debate 19e5c9c7] 3/5 openai -> modelo=gpt-5.4-mini perfil=analitica
+[debate 19e5c9c7] 3/5 openai <- OK en 1.5 s expresion=think
+[debate 19e5c9c7] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate 19e5c9c7] 4/5 mistral <- OK en 1.4 s expresion=refuse
+[debate 19e5c9c7] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate 19e5c9c7] 5/5 ollama <- FALLO no_disponible en 0.0 s
+[debate d92b49f6] 1/5 openai -> modelo=gpt-5.4-mini perfil=analitica
+[debate d92b49f6] 1/5 openai <- OK en 1.5 s expresion=think
+[debate d92b49f6] 2/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate d92b49f6] 2/5 mistral <- OK en 1.4 s expresion=wary
+[debate d92b49f6] 3/5 openai -> modelo=gpt-5.4-mini perfil=analitica
+[debate d92b49f6] 3/5 openai <- OK en 1.8 s expresion=think
+[debate d92b49f6] 4/5 mistral -> modelo=mistral-small-latest perfil=esceptica
+[debate d92b49f6] 4/5 mistral <- OK en 1.6 s expresion=wary
+[debate d92b49f6] 5/5 ollama -> modelo=deepseek-r1:8b rol=moderadora
+[debate d92b49f6] 5/5 ollama <- OK en 35.8 s expresion=ponder

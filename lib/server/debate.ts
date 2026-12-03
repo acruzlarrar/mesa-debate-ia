@@ -34,16 +34,19 @@ const TOTAL_LLAMADAS = ORDEN.length + 1
 // Los límites evitan que el modelo encadene frases sin fin
 const FRASE = { type: "string", maxLength: 400 }
 const LISTA = { type: "array", maxItems: 3, items: FRASE }
-const ESQUEMA_SINTESIS = {
+const COINCIDE = /(?<!no )estoy de acuerdo con/i
+
+const esquemaSintesis = (turnos: Turno[]) => ({
   type: "object",
   properties: {
-    acuerdos: LISTA,
+    // Si alguien ha dicho en qué coincide, DeepSeek no puede dejarlos vacíos
+    acuerdos: { ...LISTA, minItems: turnos.some((t) => COINCIDE.test(t.texto)) ? 1 : 0 },
     desacuerdos: LISTA,
     cuestionAbierta: FRASE,
     expresion: { type: "string", enum: CATALOGO },
   },
   required: ["acuerdos", "desacuerdos", "cuestionAbierta", "expresion"],
-}
+})
 
 const transcribir = (turnos: Turno[]) =>
   turnos
@@ -76,7 +79,12 @@ function entradaDe(pregunta: string, turnos: Turno[]) {
   if (!ultimo) {
     return `Pregunta del debate: ${pregunta}\n\nAbres el debate: expón tu postura.`
   }
-  return `Pregunta del debate: ${pregunta}\n\nIntervenciones hasta ahora:\n\n${transcribir(turnos)}\n\nTe toca: responde a un argumento concreto de la última intervención de ${ultimo.nombre} y aporta algo nuevo.`
+  // En la última ronda dicen en qué coinciden, y DeepSeek solo tiene que recogerlo
+  const cierre =
+    turnos.length >= ORDEN.length - 2
+      ? ` Es tu última intervención: incluye una frase que empiece por «Estoy de acuerdo con ${ultimo.nombre} en que» con un punto concreto que ${ultimo.nombre} haya defendido y que de verdad compartas, aunque sea pequeño, y deja claro qué sigues sin aceptar. Si no compartes nada, dilo.`
+      : ""
+  return `Pregunta del debate: ${pregunta}\n\nIntervenciones hasta ahora:\n\n${transcribir(turnos)}\n\nTe toca: responde a un argumento concreto de la última intervención de ${ultimo.nombre} y aporta algo nuevo, sin cifras, porcentajes ni estudios.${cierre}`
 }
 
 /** Registra cada llamada sin incluir claves, cabeceras ni textos. */
@@ -139,15 +147,18 @@ const INSTRUCCIONES_MODERADORA = [
   instruccionExpresion(),
 ].join("\n")
 
-// Va al final de la entrada: con el resto de instrucciones, DeepSeek no la tiene en cuenta
-const EXPRESION_FINAL =
-  "Ahora escribe el JSON. Decide expresion por cómo ha acabado este debate concreto: success si han llegado a una solución común; affirm si uno le ha dado la razón al otro; refuse si ninguno ha cedido; wary si se han pedido pruebas que nadie ha dado; love si les han preocupado sobre todo las personas; wink si ha habido humor; surprise si ha salido una idea inesperada; dizzy si ha sido confuso."
+// Va al final de la entrada: con el resto de instrucciones, DeepSeek no lo tiene en cuenta
+const RECORDATORIO = [
+  "Ahora escribe el JSON. Los acuerdos están en las frases «Estoy de acuerdo con…» de las últimas intervenciones: pon en acuerdos la idea de cada una, como una afirmación, sin decir quién la acepta y sin añadir nada.",
+  "La cuestionAbierta trata de un detalle concreto que uno ha planteado y el otro no ha resuelto. No vuelve a preguntar lo mismo que la pregunta del debate.",
+  "Decide expresion por lo que más destaca en este debate concreto: success si acaban proponiendo casi la misma solución; love si les han preocupado sobre todo las personas; wink si ha habido bromas o comparaciones graciosas; wary si uno no ha dejado de pedir pruebas o garantías; refuse si ninguno ha cedido en nada; surprise si ha salido una idea inesperada; dizzy si ha sido confuso; affirm si se han dado la razón en lo importante. Como eres neutral, no uses smug ni smug-bounce.",
+].join("\n")
 
 function moderar(pregunta: string, turnos: Turno[], senal?: AbortSignal) {
   return pedirAOllama({
     instrucciones: INSTRUCCIONES_MODERADORA,
-    entrada: `Pregunta del debate: ${pregunta}\n\nIntervenciones:\n\n${transcribir(turnos)}\n\n${EXPRESION_FINAL}`,
-    esquema: ESQUEMA_SINTESIS,
+    entrada: `Pregunta del debate: ${pregunta}\n\nIntervenciones:\n\n${transcribir(turnos)}\n\n${RECORDATORIO}`,
+    esquema: esquemaSintesis(turnos),
     senal,
   }).then(leerSintesis)
 }

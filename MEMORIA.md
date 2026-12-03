@@ -7,7 +7,7 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 ## Estado actual
 
 - Actividad 0613, su ampliación y la extensión de los avatares: terminadas y probadas con los modelos reales, en local y en Vercel.
-- Pruebas automáticas: 92, todas correctas (`npm test`).
+- Pruebas automáticas: 96, todas correctas (`npm test`).
 - Publicada en https://mesa-debate-ia-five.vercel.app. Vercel despliega solo cada cambio que se sube a `main`. La moderadora necesita que el ordenador, Ollama y el túnel estén en marcha, y si se reabre el túnel (por ejemplo, tras apagar el ordenador) hay que cambiar `OLLAMA_URL` en Vercel y volver a desplegar.
 - Recomendado: renovar las claves de OpenAI y Mistral, porque se pegaron en un chat durante el desarrollo.
 
@@ -180,3 +180,21 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 - `eslint@9.39.5` sin soporte: solo se usa en desarrollo. No se pasa a la 10 porque los complementos de React, importaciones y accesibilidad que trae `eslint-config-next` aún no la admiten.
 
 **Comprobado:** 92 pruebas automáticas, un debate real en Vercel antes de estos cambios y cinco en local después, sin datos inventados. Ninguna clave está en el historial de Git ni en el código del navegador. Después se han repetido las evidencias de entrega con los modelos reales; las capturas son anteriores al botón del modo nocturno.
+
+## 13. Acuerdos, expresiones y evidencias
+
+**Pedido:** tras comparar el proyecto con los tres enunciados, que la síntesis recoja acuerdos, que haya más variedad de expresiones y repetir las capturas. La estética no se toca.
+
+**Hecho:**
+- **Acuerdos:** en todas las evidencias salían vacíos. Ahora, en su última intervención, cada participante dice en qué está de acuerdo con el otro, si comparte algo. DeepSeek lo recoge y, si alguien lo ha dicho, el esquema exige al menos un acuerdo.
+- **Cuestión abierta:** se le pide un detalle concreto sin resolver, en lugar de repetir la pregunta.
+- **Expresiones:** DeepSeek la elige por lo que más destaca del debate y, como es neutral, sin `smug` ni `smug-bounce`.
+- **Evidencias:** repetidas, con una prueba nueva (`npm run pruebas afines`) de dos personalidades que tienden a entenderse. Capturas de la 1 a la 7 repetidas con un debate real.
+
+**Descartado:**
+- Pedir a DeepSeek que buscara él los puntos en común: se los inventaba o confundía quién daba la razón a quién.
+- Llamar a Ollama desde el navegador, como propone una guía para Vercel: el enunciado pide que modere y valide el servidor.
+
+**Limitaciones:** algún acuerdo sigue siendo impreciso y DeepSeek repite bastante `ponder`.
+
+**Comprobado:** 96 pruebas automáticas, las evidencias con los modelos reales y un debate completo con el teclado en Chrome.

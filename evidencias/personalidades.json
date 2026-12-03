@@ -10,7 +10,7 @@
     "estadoHttp": 200,
     "respuesta": {
       "ok": true,
-      "id": "ba4998c7",
+      "id": "7f744fd3",
       "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "turnos": [
         {
@@ -19,7 +19,7 @@
           "nombre": "OpenAI",
           "personalidad": "analitica",
           "version": "gpt-5.4-mini",
-          "texto": "Mi postura es que no debería prohibirse de forma absoluta, pero sí limitarse según el objetivo de la prueba. Si lo que se evalúa es escribir código sin ayuda, entonces la IA debe estar fuera; si se evalúa resolver problemas como en el trabajo real, puede permitirse con reglas claras. Esto vale si la prueba distingue entre competencia básica y uso responsable de herramientas. La clave es saber qué capacidad se quiere medir, porque no es lo mismo corregir un algoritmo a mano que usar un asistente para avanzar con criterio.",
+          "texto": "Mi postura es que no debería prohibirse de forma absoluta. La pregunta clave es qué se quiere evaluar: si la prueba mide escritura autónoma de código, entonces la IA debe limitarse o declararse; si mide capacidad para resolver problemas con herramientas reales, puede permitirse con reglas claras. Esto vale si el examen define bien el objetivo y controla el contexto. Prohibirla del todo confunde honestidad con capacidad. Yo la regularía: uso permitido cuando se explicita, trazabilidad de ayudas y tareas donde la comprensión propia siga siendo imprescindible.",
           "expresion": "think"
         },
         {
@@ -28,7 +28,7 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿Reglas claras? ¿Distinguir entre competencia básica y uso responsable? Perfecto, dime: ¿cómo evalúas que un alumno no ha copiado si el código que entrega es idéntico al que genera la IA con una sola orden? ¿O acaso vamos a confiar en que el profesor revise cada línea como si fuera un detector de plagio de los 2000? Eso sin contar con que, en el mundo real, nadie escribe código desde cero ni revisa cada coma de un asistente. La prueba práctica ya es un simulacro artificial; añadir IA sin delimitarlo es como permitir calculadoras en un examen de aritmética básica: al final, mides la capacidad de usar herramientas, no la de pensar.",
+          "texto": "¿Capacidad para resolver problemas con herramientas reales? Prueba esto: en un examen práctico, un alumno usa IA para generar código que él no entiende, pero que resuelve el problema. ¿Evaluas su capacidad para usar herramientas o su habilidad para engañar al sistema? Si la IA hace el trabajo, el problema no era resolverlo, sino detectar quién lo hizo. Eso no mide competencia, mide acceso a recursos.",
           "expresion": "wary"
         },
         {
@@ -37,8 +37,8 @@
           "nombre": "OpenAI",
           "personalidad": "analitica",
           "version": "gpt-5.4-mini",
-          "texto": "Respondo a tu ejemplo de la calculadora: sirve solo si la prueba pretende medir cálculo manual. Aquí la pregunta es programación, y en muchos entornos reales sí se usan asistentes. Lo nuevo es esto: prohibir la IA de forma absoluta puede castigar a quien sabe leer, corregir y guiar el resultado, que también es una habilidad útil. La cuestión no es confiar ciegamente, sino diseñar pruebas con partes en vivo, explicación de decisiones y cambios sobre el código entregado. Así se mide comprensión, no solo producción textual.",
-          "expresion": "inspect"
+          "texto": "Estoy de acuerdo con Mistral en que, si el alumno usa IA para entregar código que no entiende, la prueba pierde valor como medida de competencia propia. Eso es un problema real. Pero no acepto que la única salida sea prohibirla: también se puede diseñar la prueba para exigir explicación oral, cambios sobre el código generado o decisiones justificadas durante el ejercicio. Eso vale si el objetivo es evaluar comprensión y no solo producción manual. Lo que no comparto es equiparar cualquier uso de IA con engaño; depende de las reglas y de lo que se quiera medir.",
+          "expresion": "think"
         },
         {
           "orden": 4,
@@ -46,21 +46,24 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿Partes en vivo y explicación de decisiones? Excelente, supongamos que un alumno entrega código generado por IA, lo explica con soltura y hasta lo modifica sobre la marcha. ¿Qué pasa si su explicación es un copiapega de la documentación oficial? ¿O si el profesor no tiene tiempo para desmontar cada justificación en tiempo real? Al final, mides la capacidad de vender respuestas, no la de programar. Y eso, sin contar con que en entornos reales muchos equipos usan IA sin que nadie revise cada línea.",
-          "expresion": "wary"
+          "texto": "Estoy de acuerdo con OpenAI en que exigir explicaciones orales o justificaciones sobre el código generado puede ser un parche útil para evaluar comprensión, pero sigue sin convencerme que eso elimine el problema de fondo: si la IA escribe el código, la prueba se convierte en un examen de qué preguntas hacerle y no de cómo programar. Un alumno que no sabe programar pero sabe pedirle a la IA que arregle sus errores seguirá pasando el filtro, y eso no es evaluar competencia real.",
+          "expresion": "refuse"
         }
       ],
       "sintesis": {
         "modelo": "deepseek",
         "rol": "moderadora",
         "version": "deepseek-r1:8b",
-        "acuerdos": [],
-        "desacuerdos": [
-          "OpenAI defiende que la IA debería permitirse en pruebas prácticas de programación si el objetivo es evaluar la capacidad de resolver problemas en el contexto real, mientras que Mistral defiende que añadir IA en pruebas prácticas es como permitir calculadoras en un examen de aritmética básica, y que esto mide más la capacidad de usar herramientas que la de pensar.",
-          "OpenAI defiende que las pruebas deben diseñarse con partes en vivo y explicación de decisiones para medir la comprensión, mientras que Mistral defiende que esto puede medir más la capacidad de vender respuestas que la de programar."
+        "acuerdos": [
+          "La prueba pierde valor si el alumno usa la IA para entregar código que no comprende, por lo que es necesario evaluar la comprensión mediante explicaciones orales o justificaciones.",
+          "La IA no debería prohibirse de forma absoluta, sino regularse, permitiendo su uso con reglas claras cuando se explicita, y con trazabilidad de ayudas, especialmente en tareas donde la comprensión propia es imprescindible."
         ],
-        "cuestionAbierta": "¿Cómo se puede diseñar una prueba práctica de programación que incorpore IA sin que la evaluación quede comprometida por la verificación de la originalidad del código y las explicaciones?",
-        "expresion": "wary"
+        "desacuerdos": [
+          "OpenAI defiende que la IA puede permitirse en pruebas prácticas con reglas claras, mientras que Mistral defiende que el único modo de evaluar competencia real es prohibirla o exigir que el alumno realice el trabajo manualmente.",
+          "OpenAI cree que se puede evaluar la comprensión exigiendo explicaciones orales o justificaciones sobre el código, pero Mistral considera que esto no elimina el problema fundamental, ya que la prueba se convierte en un examen de qué preguntas hacer a la IA en lugar de en la capacidad real de programación."
+        ],
+        "cuestionAbierta": "¿Cómo se puede diseñar una prueba que evalúe la competencia real de programación sin descartar por completo el uso de IA, y qué tipo de justificaciones o limitaciones son necesarias para hacerlo válido?",
+        "expresion": "ponder"
       }
     }
   },
@@ -75,7 +78,7 @@
     "estadoHttp": 200,
     "respuesta": {
       "ok": true,
-      "id": "89e3451d",
+      "id": "c5dba337",
       "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
       "turnos": [
         {
@@ -84,8 +87,8 @@
           "nombre": "OpenAI",
           "personalidad": "creativa",
           "version": "gpt-5.4-mini",
-          "texto": "No la prohibiría de forma ciega: la IA en una prueba práctica puede ser como una calculadora en una cocina, útil si quieres ver si sabes cocinar, pero engañosa si solo miras el plato final. Yo la permitiría con reglas claras: declarar cuándo se usa y evaluar también el criterio, la depuración y la explicación del código. Si el objetivo es contratar gente que programe en el mundo real, esconder la IA es pelearse con el clima; mejor enseñar a navegarlo. Si quieres, sigo con el contraargumento más fuerte.",
-          "expresion": "bounce"
+          "texto": "No lo prohibiría a ciegas; haría dos carriles. En una prueba práctica, la IA puede estar permitida si el objetivo es programar con herramientas reales, como quien cocina con una batidora en vez de fingir que no existe. Pero si quieres medir razonamiento puro, entonces sí, fuera de la mesa, igual que dejarías el móvil en la entrada de un examen oral. La clave no es solo prohibir o permitir, sino declarar qué se evalúa: escribir código a mano o resolver problemas con criterio y revisión.",
+          "expresion": "think"
         },
         {
           "orden": 2,
@@ -93,7 +96,7 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿Reglas claras? ¿Declarar cuándo se usa? Eso es como pedir a un alumno que levante la mano cada vez que mira un apunte en un examen de historia. ¿Y si la IA no solo sugiere código, sino que lo escribe entero? ¿O si el candidato miente al declararlo? No hay forma de verificar eso en tiempo real. Además, evaluar 'criterio y depuración' con IA de por medio es como juzgar si alguien sabe nadar mientras flota en un flotador automático.",
+          "texto": "¿'Herramientas reales'? Una batidora no escribe código por ti en un examen. Si el alumno pulsa 'generar' y copia sin entender, ¿mide eso su habilidad? En un taller de mecánica no dejan usar un torno automático en un examen básico, porque el objetivo es que sepan manejar el torno manual. ¿O acaso OpenAI confunde 'herramienta' con 'atajo'?",
           "expresion": "wary"
         },
         {
@@ -102,8 +105,8 @@
           "nombre": "OpenAI",
           "personalidad": "creativa",
           "version": "gpt-5.4-mini",
-          "texto": "Tienes razón en que vigilar el uso en tiempo real puede ser difícil, pero prohibirlo todo por esa grieta sería como cerrar la panadería porque alguien podría esconder una barra en el abrigo. La alternativa poco habitual es cambiar la prueba: permitir IA, sí, pero diseñar tareas donde lo importante sea justificar decisiones, corregir errores y defender trade-offs delante del evaluador. Así no compites contra un fantasma, sino contra la forma en que la persona piensa con herramientas reales. Si alguien miente, el problema no es la IA: es la entrevista, que debe hacer visible el razonamiento.",
-          "expresion": "think"
+          "texto": "Estoy de acuerdo con Mistral en que, si el alumno solo pulsa “generar” y copia, no demuestra su habilidad. Lo que no acepto es la conclusión de prohibirlo entero: eso sería como vetar una calculadora porque alguien podría usarla para esconder que no sabe multiplicar. En una prueba práctica, la pregunta útil no es solo “¿puedes escribir esto?”, sino “¿puedes elegir, revisar y corregir bien?”. La IA puede ser parte del entorno, pero entonces hay que evaluar también la traza de decisiones y la defensa del código.",
+          "expresion": "wink"
         },
         {
           "orden": 4,
@@ -111,20 +114,23 @@
           "nombre": "Mistral",
           "personalidad": "esceptica",
           "version": "mistral-small-latest",
-          "texto": "¿Justificar decisiones con IA? Eso es como pedir a un chef que explique por qué su salsa sabe a cartón: el evaluador no sabrá si la IA escribió la receta o el chef probó el resultado. Y si el candidato miente, ¿qué harás? ¿Ponerlo a escribir a mano en una pizarra? Eso no mide habilidades reales, solo obediencia. La IA no es una herramienta neutra: distorsiona lo que evalúas. ¿Dónde está el límite entre 'usar IA' y 'ser un fraude'?",
-          "expresion": "wary"
+          "texto": "Estoy de acuerdo con OpenAI en que evaluar solo el resultado final —el código en pantalla— es tan útil como corregir un ensayo por su tipografía. Pero sigo sin aceptar que la IA sea comparable a una calculadora en programación: esta no solo resuelve, sino que oculta el proceso. Si el alumno no puede explicar por qué su función hace X en vez de Y, ¿dónde queda el 'razonamiento puro' que OpenAI mismo invoca? Que la IA sea 'parte del entorno' no justifica que el alumno delegue el 90% del trabajo en ella.",
+          "expresion": "refuse"
         }
       ],
       "sintesis": {
         "modelo": "deepseek",
         "rol": "moderadora",
         "version": "deepseek-r1:8b",
-        "acuerdos": [],
-        "desacuerdos": [
-          "OpenAI defiende que la IA en pruebas prácticas puede ser útil si se usa como herramienta, mientras que Mistral defiende que evaluar el razonamiento con IA presentes es engañoso y no garantiza la honestidad.",
-          "OpenAI defiende que permitir la IA con reglas claras y evaluar el criterio y la depuración es una solución, mientras que Mistral defiende que dichas evaluaciones pueden ser manipuladas por la IA y no reflejan habilidades reales."
+        "acuerdos": [
+          "Evaluar el resultado final del código no es suficiente para medir la habilidad del alumno.",
+          "La IA no debe ser prohibida por completo, sino regulada y evaluada en función del aprendizaje y la comprensión."
         ],
-        "cuestionAbierta": "¿Cómo se puede garantizar la honestidad del candidato cuando se permite el uso de IA en pruebas prácticas?",
+        "desacuerdos": [
+          "OpenAI defiende que la IA puede ser permitida en pruebas prácticas como una herramienta adicional, mientras que Mistral defiende que la IA es comparable a una calculadora y no debería ser utilizada en absoluto en un examen básico de programación.",
+          "OpenAI cree que la IA puede ser parte del entorno si el alumno la utiliza para elegir, revisar y corregir, mientras que Mistral insiste en que la IA oculta el proceso y no garantiza el razonamiento puro."
+        ],
+        "cuestionAbierta": "¿Cómo se puede evaluar el razonamiento puro del alumno si utiliza IA en pruebas prácticas?",
         "expresion": "wary"
       }
     }

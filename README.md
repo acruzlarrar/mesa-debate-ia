@@ -90,7 +90,7 @@ Se puede usar entera con el teclado. Los botones desactivados usan `aria-disable
 ```
 
 1. **Valida** la pregunta (no vacía, 500 caracteres como máximo) y que los dos perfiles existan. Si algo falla, responde 400 sin llamar a ningún modelo.
-2. **Debate** en dos rondas: OpenAI, Mistral, OpenAI, Mistral. Cada modelo recibe las instrucciones de su perfil y todas las intervenciones anteriores.
+2. **Debate** en dos rondas: OpenAI, Mistral, OpenAI, Mistral. Cada modelo recibe las instrucciones de su perfil y todas las intervenciones anteriores. En la segunda ronda se le pide que diga en qué está de acuerdo con el otro, si comparte algo, y qué sigue sin aceptar.
 3. **Modera**: envía el diálogo completo a DeepSeek y comprueba que devuelve el formato pedido. Si la síntesis llega cortada o mal formada, lo intenta una vez más.
 
 Son cinco llamadas a tres proveedores: dos a OpenAI, dos a Mistral y una a Ollama (dos si hay reintento). El registro del servidor muestra cada una con su proveedor, modelo, perfil, duración y expresión elegida, sin claves.
@@ -115,10 +115,10 @@ Ejemplo real, en `evidencias/personalidades.json`: la misma pregunta («¿Deber�
 
 | OpenAI | Cómo abre el debate |
 | --- | --- |
-| `analitica` | «Mi postura es que no debería prohibirse de forma absoluta, pero sí limitarse según el objetivo de la prueba. […] Esto vale si la prueba distingue entre competencia básica y uso responsable de herramientas» |
-| `creativa` | «No la prohibiría de forma ciega: la IA en una prueba práctica puede ser como una calculadora en una cocina, útil si quieres ver si sabes cocinar, pero engañosa si solo miras el plato final» |
+| `analitica` | «La pregunta clave es qué se quiere evaluar: si la prueba mide escritura autónoma de código, entonces la IA debe limitarse o declararse […]. Esto vale si el examen define bien el objetivo y controla el contexto» |
+| `creativa` | «No lo prohibiría a ciegas; haría dos carriles. En una prueba práctica, la IA puede estar permitida si el objetivo es programar con herramientas reales, como quien cocina con una batidora en vez de fingir que no existe» |
 
-Las dos rechazan la prohibición total, pero argumentan distinto. La analítica separa qué se mide y declara sus supuestos («esto vale si…»). La creativa lo explica con comparaciones y, en su segundo turno, propone cambiar la prueba. También cambia la expresión con la que abren: `think` la analítica y `bounce` la creativa.
+Las dos rechazan la prohibición total, pero argumentan distinto. La analítica separa qué se mide y declara sus supuestos («esto vale si…»). La creativa propone «dos carriles» y lo explica con comparaciones. También cambia la expresión de su segundo turno: `think` la analítica y `wink` la creativa.
 
 Las instrucciones piden no inventar estudios ni cifras, pero son modelos de lenguaje: cualquier dato que aparezca en un debate hay que comprobarlo.
 
@@ -134,7 +134,9 @@ La personalidad la elige el usuario y marca cómo argumenta cada participante. L
 
 ### La moderadora
 
-`deepseek-r1:8b` razona antes de contestar y en las pruebas a menudo no paraba hasta agotar el límite de tokens. Por eso el servidor le envía el bloque de razonamiento ya cerrado (modo `raw` de Ollama) y limita la respuesta con un JSON Schema. Así tarda unos 15-20 segundos. Es un modelo pequeño: a veces da por acordado algo que uno de los dos solo ha matizado.
+`deepseek-r1:8b` razona antes de contestar y en las pruebas a menudo no paraba hasta agotar el límite de tokens. Por eso el servidor le envía el bloque de razonamiento ya cerrado (modo `raw` de Ollama) y limita la respuesta con un JSON Schema. Así tarda unos 15-20 segundos. Los acuerdos los saca de lo que cada participante ha dicho compartir en su última intervención; si alguno lo ha hecho, el esquema exige al menos uno.
+
+Es un modelo pequeño: a veces da por acordado algo que uno de los dos solo ha matizado, o su cuestión abierta se parece a la pregunta inicial.
 
 ### Errores
 
@@ -186,6 +188,7 @@ Las pruebas con los modelos reales necesitan la aplicación y Ollama en marcha. 
 | --- | --- |
 | Debate completo | `npm run pruebas debate` |
 | Personalidades (solo cambia el perfil de OpenAI) | `npm run pruebas personalidades` |
+| Personalidades afines (conciliadora y pragmática) | `npm run pruebas afines` |
 | Entrada inválida | `npm run pruebas invalida` |
 | Ollama no disponible | Detén Ollama (Ctrl+C en su terminal) y ejecuta `npm run pruebas ollama-parado` |
 | Ollama recuperado | Arranca Ollama y ejecuta `npm run pruebas ollama-recuperado` |
