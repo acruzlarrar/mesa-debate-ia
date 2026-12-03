@@ -151,3 +151,17 @@ Registro de lo que se ha ido haciendo en la Mesa de debate IA, con las decisione
 - 92 pruebas automáticas y las evidencias de entrega repetidas con los modelos reales.
 - 223 comprobaciones en Chrome de las 28 expresiones con los tres robots, al avanzar y al retroceder.
 - Las pruebas de teclado y de voz, con movimiento reducido, en claro y en oscuro, y a 1920, 1280, 375 y 320 px.
+
+## 11. Modo nocturno con botón
+
+**Pedido:** recuperar el fondo con color de folio y dejar el morado oscuro como modo nocturno.
+
+**Causa:** el papel claro seguía ahí, pero la página pasaba sola al morado cuando el navegador o el sistema estaban en modo oscuro, y no se podía elegir.
+
+**Hecho:**
+- El papel claro es siempre el color de partida, aunque el sistema esté en oscuro.
+- Un botón con una luna, arriba a la derecha, activa el modo nocturno. La elección se guarda en el navegador y se aplica antes de mostrar la página.
+- En pantallas estrechas, el fondo no dibuja nada debajo del botón.
+- En anchos intermedios, como 1024 px, los bocetos quedaban detrás del título y de la tarjeta. Ahora tienen hueco encima y debajo, como en el móvil.
+
+**Comprobado:** 92 pruebas automáticas y, en Chrome con el sistema en oscuro, la primera visita, el cambio y la recarga, además de 1440, 1024, 375 y 320 px sin desplazamiento lateral.

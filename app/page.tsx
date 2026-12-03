@@ -2,12 +2,14 @@ import { Doodle, WordSticker } from "@plop-ui/react"
 
 import { Fondo } from "./fondo"
 import { MesaDebate } from "./mesa-debate"
+import { BotonNocturno } from "./tema"
 
 export default function Pagina() {
   return (
     <>
       <Fondo />
       <main>
+        <BotonNocturno />
         <header>
           <Doodle kind="star" tone="mustard" size={54} tilt={-14} className="garabato" />
           <h1>

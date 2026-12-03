@@ -72,6 +72,8 @@ Las voces dependen del navegador y del sistema. Las de Windows avisan de cada pa
 
 El fondo es una hoja de cuaderno en la que se van escribiendo frases entre los renglones y dibujando bocetos (`app/fondo.tsx`). Van en los márgenes, a lápiz y más claros que la tarjeta, para no quitarle protagonismo; en pantallas estrechas, encima y debajo de ella. La tarjeta es un bloc con espiral del mismo papel. El relieve sale de dos sombras, una clara y otra oscura. Lo que se puede pulsar sobresale; lo seleccionado se hunde y su contorno se engrosa; lo desactivado pierde el relieve y queda con borde discontinuo.
 
+El papel claro es siempre el color de partida. El botón de la luna, arriba a la derecha, activa el modo nocturno, y el navegador recuerda la elección. No depende del modo oscuro del sistema.
+
 Cada zona usa un papel distinto: la configuración son dos notas adhesivas, rosa para OpenAI y azul para Mistral; las intervenciones van en un hueco de papel cuadriculado, en una nota del color de quien habla; y la síntesis es la única hoja rayada con marco, pegada con cinta lila.
 
 Se puede usar entera con el teclado. Los botones desactivados usan `aria-disabled` en vez de `disabled` para no perder el foco al llegar al último turno. Con «reducir movimiento» activado en el sistema, las animaciones en bucle se paran y el fondo aparece ya dibujado.
@@ -168,6 +170,7 @@ Las claves se leen de variables de entorno en módulos marcados con `server-only
 - `app/reparto.tsx`: los tres robots con su nombre, y quién tiene la palabra.
 - `app/avatar.tsx`: robot de [BoopFace](https://boopface.com), de CX ArtLab (código con licencia MIT). Reproduce la expresión del turno o, en la configuración, la secuencia de la personalidad.
 - `app/fondo.tsx`: apuntes y bocetos del cuaderno.
+- `app/tema.tsx` y `app/guion-tema.ts`: botón del modo nocturno y guion que lo aplica antes de mostrar la página.
 - `app/accesorios.tsx`: dibujo que acompaña a cada personalidad y a la moderadora.
 - `app/trazo.tsx`: filtros SVG que redibujan los robots a mano, con contorno de tinta y relleno de cera.
 - `app/globals.css`: colores, relieve, distribución y animaciones. Cambia los colores de [Plop UI](https://plopui.com) (licencia MIT), de donde salen las notas, las hojas, los campos, los títulos, las etiquetas y los avisos.

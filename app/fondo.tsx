@@ -210,7 +210,8 @@ function buscarHuecos(principal: HTMLElement): Hueco[] {
   const columnas = Math.floor((pagina - 24) / 112)
   const ancho = (pagina - 24) / columnas
   for (const [fila, y] of [0, Math.floor(height / RENGLON) * RENGLON - 4 * RENGLON].entries()) {
-    for (let n = 0; n < columnas; n++) {
+    // Arriba, la última columna es para el botón del modo nocturno
+    for (let n = 0; n < (fila ? columnas : columnas - 1); n++) {
       huecos.push({
         id: `fila${fila}-${n}`,
         x: 12 + n * ancho,

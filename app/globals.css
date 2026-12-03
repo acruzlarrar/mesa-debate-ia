@@ -68,15 +68,14 @@
   --hundido: inset 4px 4px 9px var(--sombra), inset -4px -4px 9px var(--luz);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --base: #33284a;
-    --luz: #45375f;
-    --sombra: #1f1730;
-    --trazo: #e3d0ee;
-    --error: #ffb3cd;
-    --cuadricula: rgb(162 210 255 / 0.1);
-  }
+/* Modo nocturno: se elige con el botón de tema.tsx */
+[data-plop-theme="dark"] {
+  --base: #33284a;
+  --luz: #45375f;
+  --sombra: #1f1730;
+  --trazo: #e3d0ee;
+  --error: #ffb3cd;
+  --cuadricula: rgb(162 210 255 / 0.1);
 }
 
 * {
@@ -166,14 +165,12 @@ p {
     0 0 / 100% 100% no-repeat;
 }
 
-@media (prefers-color-scheme: dark) {
-  .apunte p > span {
-    background: none;
-  }
+[data-plop-theme="dark"] .apunte p > span {
+  background: none;
+}
 
-  .mancha {
-    opacity: 0.45;
-  }
+[data-plop-theme="dark"] .mancha {
+  opacity: 0.45;
 }
 
 /* Cabecera */
@@ -322,6 +319,28 @@ header p {
 
 .boton[aria-pressed="true"]::before {
   border-width: 3px;
+}
+
+/* En la esquina de la página, encima del título */
+.nocturno {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.6rem;
+}
+
+.nocturno svg {
+  display: block;
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.nocturno[aria-pressed="true"] svg {
+  fill: #ffc8dd;
 }
 
 /* Desactivado: pierde el relieve y queda dibujado en la superficie */
@@ -1068,15 +1087,18 @@ header p {
   bottom: -1rem;
 }
 
-@media (max-width: 40rem) {
-  .garabato {
-    display: none;
-  }
-
-  /* Sitio para los apuntes del fondo, que aquí no tienen márgenes */
+/* Sin sitio a los lados, fondo.tsx dibuja encima del título y debajo de la
+   tarjeta: se le deja hueco */
+@media (max-width: 77.5rem) {
   main {
     padding-top: 5.5rem;
     padding-bottom: 10rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .garabato {
+    display: none;
   }
 
   .saltos {
